@@ -1,0 +1,66 @@
+:root{--paper:#f6f6ff;--accent:#4933bc;--ink-main:#111125;--body:#383851}
+html.dark{--accent:#b5aeff;--ink-main:#faf9ff;--body:#c1c2d6;--rule:#ffffff22}
+html.dark body{--paper:#080912}
+body{--hot:#a49aff}
+header{background:color-mix(in srgb,var(--paper) 86%,transparent)}
+#brand{letter-spacing:-.08em}
+#opener{background:var(--ink-main);color:var(--paper)}
+#theme:hover,#opener:hover{background:var(--hot);color:#111}
+#clock:before,.identity small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;background:#45dea5;margin-right:12px;box-shadow:0 0 13px #45dea58a}
+.identity small:before{background:var(--accent);box-shadow:0 0 16px var(--hot)}
+#hero{background:radial-gradient(ellipse at 74% 46%,#6850ec35,transparent 48%),var(--paper)}
+#silk{inset:0;transform:none;width:100%;height:100%;aspect-ratio:auto;opacity:.6}
+.dark #silk{opacity:1}
+#waves{display:none}
+#hero .portrait{box-shadow:0 0 0 1px #fff7,0 0 48px #7063ff45,0 30px 95px #07072544}
+.identity,.story{top:46%}
+#hero h1{font-size:min(11.6vw,16svh);line-height:.98;margin:2vh 0}
+#hero h1 span+span b,.story h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.065em;color:var(--accent)}
+#hero h1 span+span{padding:0 .12em .08em .03em}
+#hero h1 em{font-style:italic}
+#hero p{max-width:39ch;font-size:clamp(16px,1.45vw,22px);line-height:1.5}
+#hero strong{color:var(--ink-main)}
+.actions{display:flex;gap:12px;margin-top:3vh;animation:rise .9s .3s both}
+.actions a,.story a{display:inline-flex;align-items:center;gap:18px;border:1px solid var(--rule);padding:12px 23px;border-radius:50px;font:600 16px Arial;transition:transform .3s,background .3s}
+.actions span{font-size:20px;font-weight:400}
+.actions a:first-child,.story a{background:var(--ink-main);color:var(--paper)}
+.actions a:hover,.story a:hover{background:var(--hot);color:#101020;transform:translateY(-4px)}
+#about aside{color:var(--ink-main);border-color:var(--rule)}
+#details{background:linear-gradient(120deg,#8373ee22,#ae98ff0a);padding:clamp(22px,4vw,64px);border-radius:26px;border:1px solid var(--rule)}
+#details small{color:var(--accent)}
+#details h3{margin:26px 0}
+#skills,#about,#experience>div{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+@keyframes reveal{from{opacity:.2;translate:0 55px}to{opacity:1;translate:0 0}}
+@supports not (animation-timeline:view()){#skills,#about,#experience>div{animation:none}}
+#contact{background:radial-gradient(ellipse at bottom right,#5442b0,transparent 65%),#090917;color:white}
+#experience{background:var(--paper);color:var(--ink-main)}
+#experience>div{border-color:var(--rule)}
+#experience p{color:var(--body)}
+@media(max-width:760px){
+ .identity{top:4%}.story{top:42%}
+ #hero h1{font-size:min(19vw,10svh);margin:1vh 0}
+ #hero p{font-size:clamp(14px,1.98svh,17px);line-height:1.35}
+ .actions{margin-top:1.6vh}
+ .actions a{padding:8px 15px;gap:12px;font-size:14px}
+ #hero .portrait{width:min(60vw,30svh)}
+ #hero .bottom{font-size:11px}
+ #motion{font-size:11px}
+}
+@media(max-height:630px) and (max-width:760px){#hero h1{font-size:56px}#hero .portrait{width:176px}}
+@media(max-height:630px) and (min-width:761px){#hero h1{font-size:80px}}
+
+#about .bioMeta{display:grid;gap:14px;max-width:36ch;line-height:1.5;color:var(--body);margin:2rem 0 3rem}
+.bioMeta strong{font-size:1.35rem;color:var(--ink-main)}
+.bioMeta a,.moreBio{width:fit-content;color:var(--accent);border-bottom:1px solid;padding-bottom:4px}
+.moreBio{display:inline-block;margin-top:2rem}
+#about .bioBody p{font:normal clamp(17px,1.3vw,22px)/1.62 Arial;letter-spacing:-.012em;max-width:56ch;margin:0 0 1em}
+.bioBody h3{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2.6rem;font-size:clamp(26px,2.6vw,42px);letter-spacing:-.045em}
+#experience details p small{display:block;color:var(--accent);margin-bottom:1rem}
+.training{padding:6rem 0 0}
+.training ul{list-style:none;padding:0;margin:2rem 0 0}
+.training li{display:grid;grid-template-columns:1.6fr 1fr auto;gap:1.5rem;align-items:center;border-top:1px solid var(--rule);padding:1.4rem 0;font-size:clamp(16px,1.4vw,23px)}
+.training li span{color:var(--body);font-size:.9em}
+.training li span:last-child{font:14px monospace;text-align:right;min-width:16ch}
+#details small{line-height:1.65}
+@media(min-width:900px){.bioTitle{position:sticky;top:18vh}}
+@media(max-width:800px){.training li{grid-template-columns:1fr;gap:7px}.training li span:last-child{text-align:left}.training h3{font-size:2.3rem}}

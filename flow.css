@@ -1,0 +1,66 @@
+#about,#skills{animation:none}
+#intro{height:215vh;height:215svh}
+#hero{height:calc(100vh - 74px);height:calc(100svh - 74px)}
+header:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:linear-gradient(90deg,#6652f3,#bc9dff,#70f5ee);transform-origin:left;transform:scaleX(var(--read,0))}
+#about .bioTitle{isolation:isolate}
+.bioArt{width:min(90%,40vh,390px);display:block;margin:-1.3em auto 0 1vw;color:var(--accent);overflow:visible}
+.bioArt ellipse{fill:none;stroke:currentColor;stroke-width:.85}
+.bioArt text{font:italic 68px Georgia;letter-spacing:-5px;fill:var(--ink-main);text-anchor:middle}
+.bioArt circle{fill:var(--accent)}
+.bioBody h3:after{content:'';display:block;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;transform:scaleX(var(--draw,1));margin-top:.55em}
+.bioBody h3{color:var(--accent)}
+#about .word{transition:none}
+#about .bioTitle h2{font-size:min(8vw,14vh)}
+#about .bioMeta{font-size:clamp(16px,1.3vw,21px)}
+#about .bioTitle{top:12vh}
+#details,.desk>*,#about>*,#notes>*,#feedback>*,#activity>*{min-width:0}
+#details h3,.training li,#feedback h2,#skills h2,#notes h2{overflow-wrap:anywhere}
+@media(min-width:951px){main>section:not(#hero):not(#intro){padding-right:max(7%,84px)}.story{width:43%}}
+@media(max-width:899px),(max-height:690px){.bioArt{width:136px;position:absolute;right:0;top:-20px;z-index:-1;opacity:.36}#about .bioTitle{position:relative;top:0}#about .bioTitle h2{font-size:clamp(46px,10vw,76px)}}
+@media(max-width:899px){#about{display:block;padding-top:78px}.bioArt{width:min(32vw,165px)}#about .bioMeta{margin-bottom:32px}#about .bioTitle h2{font-size:12vw}.bioBody h3{margin-top:1.6em}}
+@media(max-width:760px){#hero{height:calc(100vh - 62px);height:calc(100svh - 62px)}#skills h2,#feedback h2,#notes h2{font-size:13vw}.contacts a{margin-right:0}#comment button{padding:12px 14px}#contact footer{flex-wrap:wrap;gap:14px}.training h3{line-height:1.04}}
+@media(max-height:630px){
+ #hero{position:sticky;top:74px;min-height:0}
+ #hero .story{display:block}
+ #hero h1{font-size:min(9vw,13vh);margin:8px 0}
+ #hero .identity,#hero .story{top:44%}
+ #hero .story h2{font-size:9vh;margin:9px 0}
+ #hero p{font-size:14px;line-height:1.3}
+ .actions{margin-top:9px}
+ .actions a,#hero .story a{padding:6px 13px;font-size:14px}
+ #hero .bottom{bottom:8px}
+}
+@media(max-height:630px) and (max-width:760px){
+ #hero{top:62px}
+ #hero .identity{top:3%}#hero .story{top:39%}
+ #hero h1{font-size:9vh}#hero .story h2{font-size:5.5vh}
+ #hero .portrait{top:var(--top,70%);width:min(29vh,47vw)}
+}
+@media(max-height:510px) and (min-width:550px){
+ #hero .identity,#hero .story{top:45%;transform:translate(var(--shift,0),-50%);width:50%}
+ #hero .story{left:47%}
+ #hero .portrait{top:44%;left:var(--left,74%);width:min(31vw,52vh)}
+ #hero h1{font-size:11vh}#hero p,#hero .story p{font-size:13px;line-height:1.22}
+ #hero small,#hero .bottom>*{font-size:10px}
+ #hero .story h2{font-size:9vh}
+ .actions a,#hero .story a{font-size:12px;padding:4px 8px}
+ #hero .bottom{bottom:3px}
+}
+@media(max-height:510px) and (max-width:549px),(max-height:340px){
+ #hero{min-height:548px;top:calc(100vh - 548px)}
+ #intro{height:calc(548px + 110vh)}
+}
+body.still #intro{height:auto}
+body.still #hero{position:relative;top:auto;height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:60px 5% 85px}
+body.still #hero :is(.identity,.story,.portrait){display:block;opacity:1;position:relative;inset:auto;transform:none;width:100%}
+body.still #hero .story{grid-column:1/-1}
+body.still #hero .portrait{max-width:420px;justify-self:center}
+@media(max-width:760px){body.still #hero{grid-template-columns:1fr;padding-top:26px}body.still #hero .portrait{max-width:230px}}
+@media(max-height:520px){#rail{display:none}}
+#hero #silk{position:absolute;inset:0;margin:0;pointer-events:none}
+body.still #hero #silk{opacity:.24}
+#contact h2{letter-spacing:-.065em}
+#work .out a:not(.visit):is(:hover,:focus-visible){background:#fff;color:#111}
+@media(min-width:951px){#hero .bottom{right:max(7%,84px)}}
+@media(max-width:760px){#hero .bottom{text-shadow:0 1px 5px var(--paper)}}
+@media(max-width:360px){.actions{gap:7px}.actions a{padding:7px 10px;font-size:13px}}
