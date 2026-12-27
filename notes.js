@@ -31,7 +31,7 @@ async function turn(dir){
  if(busy)return;
  busy=true;
  const top=deck.lastChild,under=top.previousElementSibling;
- if(!paused&&!gentle){
+ if(!still.matches){
   const timing={duration:dir?440:210,easing:'cubic-bezier(.2,.72,.22,1)',fill:'forwards'};
   under.animate([{transform:'rotate(6deg)'},{transform:dir?'rotate(-3deg)':'rotate(6deg)'}],timing);
   await top.animate([{transform: getComputedStyle(top).transform,opacity:1},{transform:dir?'translate('+(-dir*102)+'%,-18%) rotate('+(-dir*28)+'deg) rotateY('+(dir*64)+'deg)':'rotate(-3deg)',opacity:dir?0:1}],timing).finished;
