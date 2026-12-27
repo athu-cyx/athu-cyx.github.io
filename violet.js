@@ -99,7 +99,7 @@ function stop(){
  video.pause();
  if(video.readyState)video.currentTime=0;
  card.classList.remove('running');
- card.querySelector('.stage').setAttribute('aria-pressed','false');
+ card.querySelector('.preview').setAttribute('aria-pressed','false');card.querySelector('.preview').textContent='Play';
  card.style.removeProperty('--pan-x');
  card.style.removeProperty('--pan-y');
 }
@@ -115,7 +115,7 @@ async function play(card){
   if(active!==card){v.pause();return}
   const show=()=>{if(active===card&&!v.paused)card.classList.add('running')};
   if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(show);else show();
-  card.querySelector('.stage').setAttribute('aria-pressed','true')
+  card.querySelector('.preview').setAttribute('aria-pressed','true');card.querySelector('.preview').textContent='Pause'
  }catch(e){if(active===card&&v.paused)stop()}
 }
 const touch=matchMedia('(max-width:760px),(hover:none)');
@@ -150,16 +150,10 @@ items.forEach(card=>{
  video.addEventListener('error',()=>{if(active===card)stop()});
  card.onpointerenter=e=>{if(e.pointerType==='mouse'&&!touch.matches&&!paused)play(card)};
  card.onpointerleave=e=>{if(e.pointerType==='mouse'&&!touch.matches&&active===card)stop()};
- stage.onclick=()=>active===card?stop():play(card);
- stage.addEventListener('pointermove',event=>{
-   if(paused||event.pointerType!=='mouse'||active!==card)return;
-   const r=stage.getBoundingClientRect();
-   card.style.setProperty('--pan-x',(0.5-(event.clientX-r.left)/r.width)*12+'%');
-   card.style.setProperty('--pan-y',(0.5-(event.clientY-r.top)/r.height)*12+'%');
- });
- stage.addEventListener('pointerleave',()=>{
-   card.style.removeProperty('--pan-x');
-   card.style.removeProperty('--pan-y');
+ card.querySelector('.preview').onclick=()=>active===card?stop():play(card);
+ card.addEventListener('click',e=>{
+  if(e.target.closest('a,button')||window.getSelection()?.toString()||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  stage.click();
  });
  card.querySelector('.expand').onclick=()=>{
    const pos=video.currentTime;
@@ -534,7 +528,8 @@ $('#copyNote').onclick=async()=>{
    ['Résumé','PDF + web','download cv education resume',()=>location.assign('resume.html?v=17')],
    ...cards.map((el,i)=>[el.querySelector('h3').textContent,data[i][1],
      ['flutter omr attendance test paper generator school academy','ai debate microphone agents voices llm','python pandas streamlit finance revenue dashboard data','python machine learning data recommendation courses'][i],
-     ()=>{launch();land(i)}]),
+     ()=>location.assign(el.querySelector(".stage").href)]),
+   ['SentinelX','Security analytics','local cybersecurity',()=>location.assign('sentinelx.html')],
    ['Beat the keeper','AI Playground','game shootout football penalty',()=>jump('activity')],
    ['About Atharva','Story','founder pune story flutter',()=>jump('about')],
    ['Experience & training','Career','internships aws unified mentor skillected certifications',()=>jump('experience')],
