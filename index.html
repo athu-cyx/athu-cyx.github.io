@@ -1,86 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atharva Sawarkar — Portfolio</title>
-<meta name="description" content="Atharva Sawarkar, co-founder of E-Sccholar. Education software, applied AI and Flutter projects.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap">
+<!doctype html><html lang="en" class="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atharva Sawarkar — Developer &amp; Co-founder</title>
+<meta name="description" content="Atharva Sawarkar, co-founder of E-Sccholar in Pune. Explore education software, machine learning and analytics projects.">
+<link rel="icon" type="image/png" href="atharva.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atharva Sawarkar">
+<meta property="og:title" content="Atharva Sawarkar — Portfolio">
+<meta property="og:description" content="Explore my work in applied AI, education software, and data analytics.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Atharva Sawarkar — Portfolio">
+<meta name="twitter:description" content="Explore my work in applied AI, education software, and data analytics.">
 <style>
-:root{--b:#1f3bff;--ink:#0b1030;--soft:#eef0ff;--o:cubic-bezier(.23,1,.32,1);--r:24px;--ri:14px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:#fff;color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.05}h2{font-size:clamp(38px,8vw,72px);margin-bottom:32px}h3{font-size:clamp(26px,5vw,40px);margin-bottom:14px}
-a{color:inherit}.w{max-width:900px;margin:auto;padding:0 20px}section{padding:80px 0}
-header{position:fixed;z-index:9;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:560px;margin:auto;padding:8px;border-radius:var(--r);background:var(--ink);color:#fff;box-shadow:0 12px 36px #0b103040;overflow:hidden}
-.bar{display:flex;align-items:center;gap:14px;font-weight:700}.bar>a{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--ri);background:var(--b);text-decoration:none}
-#now{flex:1;height:24px;overflow:hidden}#now span{display:block;line-height:24px}
-#mb{width:44px;height:44px;min-height:0;padding:0;border:0;background:#fff;position:relative}#mb i{position:absolute;left:13px;width:18px;height:2px;top:18px;background:var(--ink);transition:transform .22s var(--o)}#mb i+i{top:25px}
-.open #mb i{transform:translateY(3.5px) rotate(45deg)}.open #mb i+i{transform:translateY(-3.5px) rotate(-45deg)}
-#prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--b);transform-origin:left;transform:scaleX(0)}
-#menu{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--o),visibility .3s}#menu>div{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#menu a{padding:30px 14px 12px;margin-top:8px;border-radius:var(--ri);background:#ffffff14;font-size:20px;font-weight:700;text-decoration:none;opacity:0;transform:translateY(16px) scale(.95);transition:opacity .22s var(--o),transform .28s var(--o),background-color .2s ease;transition-delay:calc(var(--i)*35ms)}
-#menu a+a:nth-child(2){margin-top:8px}#menu a.on{background:var(--b)}#menu a:active{transform:scale(.96)}
-.open #menu{grid-template-rows:1fr;visibility:visible}.open #menu a{opacity:1;transform:none}
-button,.btn{font:500 16px Geist,system-ui,sans-serif;display:inline-block;min-height:46px;padding:11px 20px;border-radius:var(--ri);border:2px solid var(--b);background:var(--b);color:#fff;text-decoration:none;cursor:pointer;transition:transform .16s var(--o)}
-button:active,.btn:active{transform:scale(.97)}.btn{margin:16px 8px 0 0}
-#hero{padding:110px 0 32px}#hero h1{font-size:clamp(62px,17vw,170px);color:var(--b);line-height:.95}
-h1 span{display:block}h1 i{font-style:normal;display:inline-block;animation:rise .7s var(--o) both;animation-delay:calc(var(--i)*40ms)}
-@keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(8deg)}}
-#frame{margin-top:24px;border-radius:var(--r);overflow:hidden;height:64svh;transform:scale(calc(.88 + .12*var(--p,0)))}
-#pic{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(calc(1.25 - .25*var(--p,0)))}
-.big{font-size:clamp(28px,5.5vw,48px);line-height:1.2;font-weight:500;letter-spacing:-.02em}.big span{opacity:.15;transition:opacity .2s}.big span.on{opacity:1}
-.nums,.two{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}.nums>div,.two>*{flex:1 1 260px;min-width:0}
-.nums>div{padding:24px;border-radius:var(--r);background:var(--soft)}.nums b{display:block;font-size:64px;color:var(--b);font-variant-numeric:tabular-nums}
-.proj{padding:12px 12px 24px;margin-bottom:32px;border-radius:var(--r);background:var(--soft);transform:translateY(calc((1 - var(--p,0))*60px)) scale(calc(.86 + .14*var(--p,0)))}
-.proj h3{padding:12px 8px 0}.proj p{padding:0 8px}.proj .btn{margin-left:8px}.proj video{width:100%;height:auto;display:block;border-radius:var(--ri);margin-bottom:14px}
-#notes{overflow:hidden}#notes .two{flex-wrap:nowrap;width:max-content;transform:translateX(calc(var(--q,0)*(100vw - 100% - 40px)))}
-#notes .note{flex:0 0 260px;min-height:220px;padding:24px;border-radius:var(--r);background:var(--b);color:#fff;font-size:28px;font-weight:700;line-height:1.2}
-.note:nth-child(even){background:var(--ink)!important}.note small{display:block;margin-top:16px;font-size:15px;font-weight:400}
-#goal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}#goal button{min-height:120px;background:#fff;color:var(--b)}#goal .kp{background:var(--ink);border-color:var(--ink);color:#fff}
-.job{position:sticky;top:96px;min-height:230px;padding:28px;margin-bottom:16px;border-radius:var(--r);background:var(--soft)}.job:nth-of-type(2){top:120px;background:var(--b);color:#fff}.job:nth-of-type(3){top:144px;background:var(--ink);color:#fff}
-ul{list-style:none;padding:0}li{padding:14px 18px;margin-bottom:8px;border-radius:var(--ri);background:var(--soft)}
-textarea{width:100%;min-height:130px;padding:16px;border:2px solid var(--b);border-radius:var(--ri);font:inherit}
-footer{margin:12px;padding:64px 0 40px;border-radius:var(--r);background:var(--b);color:#fff}footer a{display:block;padding:14px 0;font-size:clamp(17px,5vw,30px);overflow-wrap:anywhere}
-.js .r:not(.proj){transition:opacity .6s var(--o),transform .6s var(--o)}.js .r:not(.proj):not(.in){opacity:0;transform:translateY(40px)}
-.js h2{transition:opacity .7s var(--o),transform .7s var(--o)}.js h2:not(.in){opacity:0;transform:translateX(-48px)}
-h1 span{will-change:transform}h1 span:first-child{transform:translateX(calc(var(--s,0)*-12vw))}h1 span+span{transform:translateX(calc(var(--s,0)*12vw))}
-#frame{transform:none;clip-path:inset(0 calc((1 - var(--p,0))*11%) round var(--r))}
-.proj{transform-origin:50% 0;transform:perspective(900px) rotateX(calc((1 - var(--p,0))*22deg)) translateY(calc((1 - var(--p,0))*90px)) scale(calc(.84 + .16*var(--p,0)))}
-.job{transform:translateX(calc((1 - var(--p,0))*var(--d,-110%))) rotate(calc((1 - var(--p,0))*var(--t,-8deg)))}.job:nth-of-type(2){--d:110%;--t:8deg}
-.js li{transition:opacity .4s var(--o),transform .4s var(--o)}.js ul:not(.in) li{opacity:0;transform:translateX(40px)}li:nth-child(n){transition-delay:calc(var(--n,0)*50ms)}
-@media(prefers-reduced-motion:reduce){h1 span,.job{transform:none!important}#frame{clip-path:none}.js ul:not(.in) li{transform:none}#menu a{transform:none}html{scroll-behavior:auto}h1 i{animation:none}#frame,#pic,.proj{transform:none}#notes .two{flex-wrap:wrap;width:auto;transform:none}.job{position:static}.js .r:not(.in),.js h2:not(.in){transform:none}#menu,#menu a{transform:none}}
-</style><link rel="stylesheet" href="notes.css"><link rel="stylesheet" href="design.css?v=28"><link rel="stylesheet" href="stadium.css?v=31"></head><body><header><div class="bar"><a href="#hero">AS</a><div id="now"><span>Atharva Sawarkar</span></div><button id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav id="menu"><div><a style="--i:0" href="#about">About</a><a style="--i:1" href="#omr">OMR</a><a style="--i:2" href="#work">Projects</a><a style="--i:3" href="#path">Experience</a><a style="--i:4" href="#notes">Notebook</a><a style="--i:5" href="#play">Play</a><a style="--i:6" href="#skills">Skills</a><a style="--i:7" href="#contact">Contact</a></div></nav><div id="prog"></div></header><main>
-<section id="hero"><div class="w"><div class="intro"><h1 aria-label="Atharva Sawarkar"><span><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">t</i><i aria-hidden="true" style="--i:2">h</i><i aria-hidden="true" style="--i:3">a</i><i aria-hidden="true" style="--i:4">r</i><i aria-hidden="true" style="--i:5">v</i><i aria-hidden="true" style="--i:6">a</i></span><span><i aria-hidden="true" style="--i:7">S</i><i aria-hidden="true" style="--i:8">a</i><i aria-hidden="true" style="--i:9">w</i><i aria-hidden="true" style="--i:10">a</i><i aria-hidden="true" style="--i:11">r</i><i aria-hidden="true" style="--i:12">k</i><i aria-hidden="true" style="--i:13">a</i><i aria-hidden="true" style="--i:14">r</i></span></h1>
-<p>I build AI tools for teachers and co‑founded <strong>E-Sccholar</strong> in Pune.</p>
-<div class="actions"><a class="btn" href="#work">Explore projects ↓</a><a href="https://athu-cyx.github.io/resume.html">Résumé ↗</a></div></div><div id="frame"><img id="pic" src="atharva.png" alt="Atharva Sawarkar speaking at a podium"></div></div></section>
-<section id="about"><div class="w"><p class="big r">I train machine learning models, build Flutter apps and work with teachers to simplify exam day.</p>
-<p class="r" style="margin-top:32px">When we started E-Sccholar, I thought writing the code would be the hard part. Then we had to decide what to build first. I’m a third-year AI &amp; ML diploma student at RIT Polytechnic, Lohagaon.</p>
-<div class="nums r"><div><b data-n="10194">10,194</b>records analysed for Nassau Intelligence</div><div><b data-n="3000">3,000</b>learners grouped in EduPro Intelligence</div></div></div></section>
-
-<section id="story" style="background:var(--soft)"><div class="w"><h2>What teachers taught me</h2><div class="two r"><p>My team had plenty of ideas. Talking to academies helped us put them in order. I followed a test through a teacher’s day, from choosing questions to sharing results with parents.</p><p>A tiny superscript can change a whole maths question, so I care how an equation looks on paper as much as how fast it’s generated. Teachers manage batches and timetables, staff track admissions and fees, and parents get updates.</p></div></div></section>
-
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:#101010;color:#f5f4ee;font:1.12rem/1.5 Arial,sans-serif;--hot:#ff5727}a{color:inherit;text-decoration:none}a:hover{color:var(--hot)}header,nav,.bottom,footer,aside{display:flex;align-items:center;justify-content:space-between}header{position:sticky;top:0;background:#101010ed;backdrop-filter:blur(12px);padding:0 5%;height:74px;z-index:5;border-bottom:1px solid #333}nav{gap:3vw;font-size:1rem}#brand{font:bold 2rem Arial;letter-spacing:-.11em}em{color:var(--hot);font-style:normal}small,button,.tag,.bottom{font: .86rem/1.5 monospace;text-transform:uppercase;letter-spacing:.07em}button{background:none;color:inherit;border:none;cursor:pointer;padding:10px 0}button:hover{color:var(--hot)}
+main{overflow:clip}#hero{min-height:calc(100svh - 74px);position:relative;display:flex;align-items:center;padding:7rem 5% 8rem;isolation:isolate}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.075em;line-height:.92}h1{font-size:clamp(5rem,11vw,14rem);margin:22px 0 30px}#hero p{max-width:min(31rem,44vw);font-size:clamp(1.12rem,1.6vw,1.65rem);line-height:1.35;letter-spacing:-.027em;color:#ccc}canvas{position:absolute;right:0;width:48vw;top:50%;transform:translateY(-50%);aspect-ratio:1;z-index:-1;pointer-events:none}.bottom{position:absolute;bottom:22px;left:5%;right:5%;color:#bbb}.bottom a{display:flex;gap:12px;align-items:center}.mouse{border:1px solid;border-radius:20px;width:18px;height:28px;display:grid;justify-content:center}.mouse:after{content:'';width:3px;height:6px;background:var(--hot);border-radius:4px;margin-top:4px;animation:slide 2s infinite}@keyframes slide{to{transform:translateY(11px);opacity:0}}
+#work{background:#eeeDE7;color:#151514;padding:8vw 5%}h2{font-size:clamp(3.5rem,8vw,10rem)}article{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;margin-top:7vw;transition:.75s ease;transition-property:transform,opacity}article:nth-child(odd) figure{order:1}figure{margin:0;aspect-ratio:1.45;overflow:hidden;display:grid;place-items:center;position:relative;background:var(--bg);color:var(--ink);border-radius:12px}figure svg{width:100%;height:100%;position:absolute;transform:translateY(var(--y,0px)) scale(1.13)}figure b{position:relative;font-size:clamp(2rem,4.4vw,6rem);letter-spacing:-.065em;transition:.5s}article:hover b{transform:scale(1.07)}.tag{font-size:.85rem}h3{font-size:clamp(2.5rem,4vw,5.8rem);margin:16px 0 20px}article p,#about p{max-width:43ch;color:#444;line-height:1.55}article a,#contact a{display:inline-block;margin:24px 20px 0 0;border-bottom:1px solid;padding-bottom:3px;font-weight:bold}#about{padding:9vw 5%;display:grid;grid-template-columns:1fr 1fr;gap:32px}#about p{color:#ddd;font-size:clamp(1.2rem,1.85vw,2rem);letter-spacing:-.03em}aside{border-top:1px solid #555;padding:20px 0;margin-top:30px;flex-wrap:wrap;gap:15px}#contact{background:var(--hot);padding:8vw 5% 3vw;color:#111}#contact h2{font-size:12vw}#contact a:hover{color:white}footer{margin-top:7vw;border-top:1px solid #111;font-size:1rem}.hidden{opacity:0;transform:translateY(50px)}
+@media(max-width:760px){header{height:62px}nav{gap:18px;font-size:.93rem}#hero{display:block;padding:8vh 5% 65px;min-height:0}#hero p{max-width:100%}h1{font-size:19vw;margin:18px 0}canvas{position:relative;width:100%;transform:none;margin:-4vw 0 -7vw;display:block}article,#about{display:block}article{margin:64px 0}figure{margin-bottom:26px}figure b{font-size:9vw}#work,#about,#contact{padding:64px 5%}#about h2{margin-bottom:32px}footer{font-size:.85rem}#contact h2{font-size:17vw}#contact a{font-size:1rem;overflow-wrap:anywhere;max-width:100%}small,.bottom,button{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="stylesheet" href="violet.css?v=33">
+<button id="opening" aria-label="Skip opening animation"><svg viewBox="0 0 640 300" aria-hidden="true"><path pathLength="1" style="--n:0" transform="translate(0.0 0.0)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:1" transform="translate(1.7 0.7)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:2" transform="translate(3.4 1.4)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:3" transform="translate(5.1 2.0999999999999996)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:4" transform="translate(6.8 2.8)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:5" transform="translate(8.5 3.5)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:6" transform="translate(10.2 4.199999999999999)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:7" transform="translate(11.9 4.8999999999999995)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:8" transform="translate(13.6 5.6)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:9" transform="translate(15.299999999999999 6.3)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:10" transform="translate(17.0 7.0)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:11" transform="translate(18.7 7.699999999999999)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:12" transform="translate(20.4 8.399999999999999)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:13" transform="translate(22.099999999999998 9.1)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:14" transform="translate(23.8 9.799999999999999)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/><path pathLength="1" style="--n:15" transform="translate(25.5 10.5)" d="M-30 242 H135 L235 44 L313 242 M163 187 H355 C534 187 502 248 425 248 C354 248 325 212 325 205 M640 61 H414 C302 61 293 150 414 150 C520 150 535 242 427 248"/></svg><span>Atharva Sawarkar</span><small>Skip intro ↗</small></button>
+<div id="rail" role="navigation" aria-label="Jump to chapter"></div><header><a id="brand" href="#intro" aria-label="Atharva Sawarkar home">AS<em>.</em></a><time id="clock"></time><button id="theme" aria-label="Switch to dark mode">◐</button><button id="opener" aria-expanded="false" aria-controls="menu">Menu <span>☰</span></button></header>
+<main><div id="intro"><section id="hero"><canvas id="silk" aria-hidden="true"></canvas><div class="identity"><h1><span><b>Atharva</b></span><span><b>Sawarkar<em>.</em></b></span></h1><p>I co-founded <strong>E-Sccholar</strong> in Pune. I build tools for teachers, train ML models and develop Flutter apps.</p><div class="actions"><a href="#about">About me <span>↓</span></a><a href="resume.html?v=17" target="_blank" rel="noopener">Résumé <span>↗</span></a></div></div>
+<div class="portrait"><img src="atharva.png" width="800" height="800" alt="Atharva Sawarkar speaking at a podium"></div><div class="story"><small>Co-founder / E-Sccholar</small><h2>Built for <br>teachers<em>.</em></h2><p>At E-Sccholar, my team and I built the flow from generating a question paper to scanning OMR sheets. We also help academies track attendance, collect fees and keep parents informed.</p><a href="#work">Explore my projects</a></div>
+<svg id="waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"></svg></section>
+</div><div class="ticker" aria-hidden="true"><div><span>Artificial intelligence <i>✳</i> Education technology <i>✳</i> Flutter <i>✳</i> Machine learning <i>✳</i> Data analytics <i>✳</i> </span><span>Artificial intelligence <i>✳</i> Education technology <i>✳</i> Flutter <i>✳</i> Machine learning <i>✳</i> Data analytics <i>✳</i> </span><span>Artificial intelligence <i>✳</i> Education technology <i>✳</i> Flutter <i>✳</i> Machine learning <i>✳</i> Data analytics <i>✳</i> </span><span>Artificial intelligence <i>✳</i> Education technology <i>✳</i> Flutter <i>✳</i> Machine learning <i>✳</i> Data analytics <i>✳</i> </span></div></div><section id="about">
+<div class="bioTitle"><h2>About me<em>.</em></h2>
+<div class="bioMeta"><strong>Atharva Vijay Sawarkar</strong>
+<span>Co-founder at E-Sccholar · Flutter developer</span>
+<span>Third-year diploma in Artificial Intelligence &amp; Machine Learning<br>RIT Polytechnic, Lohagaon, Pune</span>
+<a href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/" target="_blank" rel="noopener">Find me on LinkedIn ↗</a></div></div>
+<div><p>When we started E-Sccholar, I thought writing the code would be the hard part. Then we had to decide what to build first.</p>
+<div class="bioBody">
+<h3>What teachers taught me</h3>
+<p>My team had plenty of ideas. Talking to academies helped us put them in order. I started following a test through a teacher’s day, from choosing questions to sharing results with parents.</p>
+<p>Take a maths paper. A tiny superscript can change the whole question. That’s why I care about how an equation looks on the printed page as much as how quickly a teacher can generate the paper. After the test, our OMR scanner reads the marked sheets.</p>
+<p>We built the rest of E-Sccholar around the same people. Teachers manage batches and timetables, staff track admissions and fees, and parents get updates. We also built a separate mobile app for academies to sell their courses.</p>
+<h3>What keeps me curious</h3>
+<p>I like building things that let people question an AI’s answer. In COUNCIL, three voices take different sides of a discussion. You can interrupt them with your microphone and steer the conversation yourself.</p>
+<p>With SentinelX, my local cybersecurity project, I’m exploring a different question. When a model flags an event, what would help someone decide whether to investigate? I use synthetic logs to compare a Random Forest score with explicit risk rules.</p>
+<p>I’m especially interested in secure cloud software, applied machine learning and Flutter apps. At E-Sccholar I get to work on both sides of a product, talking to the people who use it and writing the code behind it.</p>
+</div></div></section>
 <section id="omr" class="pin"><div class="stick"><div class="w test"><div><h2>One test, start to finish</h2><p id="step" aria-live="polite">My team and I built the flow from generating a question paper to scanning OMR sheets.</p></div>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="paperTitle"><b>E-Sccholar</b><span id="total">OMR</span></div><div id="scan"></div></div></div></div></section>
-<section id="work"><div class="w"><h2>Projects</h2>
-<article class="proj r"><h3>E-Sccholar</h3><div class="reel"><video src="academy.mp4" poster="academy.jpg" muted loop playsinline preload="metadata" aria-label="E-Sccholar recording"></video><button class="toggle" aria-label="Play E-Sccholar recording"></button></div><p>Tools for generating papers, scanning OMR sheets, running test series and tracking student progress. We also built a separate mobile app for academies to sell courses.</p><a class="btn" href="https://esccholar.in/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://esccholar-web.vercel.app/paper-generator/dashboard" target="_blank" rel="noopener">Paper Generator sign in</a></article>
-<article class="proj r"><h3>Project COUNCIL</h3><div class="reel"><video src="chamber.mp4" poster="chamber.jpg" muted loop playsinline preload="metadata" aria-label="Project COUNCIL recording"></video><button class="toggle" aria-label="Play Project COUNCIL recording"></button></div><p>Three voices take different sides of a question, and you can interrupt them with your mic. Custom debates need an AI connection.</p><a class="btn" href="https://project-council-atharva-38a9.fairygiraffe2.chatgpt.site/" target="_blank" rel="noopener">Visit site</a></article>
-<article class="proj r"><h3>Nassau Intelligence</h3><div class="reel"><video src="nassau.mp4" poster="nassau.jpg" muted loop playsinline preload="metadata" aria-label="Nassau Intelligence recording"></video><button class="toggle" aria-label="Play Nassau Intelligence recording"></button></div><p>I analysed 10,194 records to compare revenue and profit margins.</p><a class="btn" href="https://candy-financial-analytics.streamlit.app/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://github.com/athu-cyx/Nassau-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
-<article class="proj r"><h3>EduPro Intelligence</h3><div class="reel"><video src="edupro.mp4" poster="edupro.jpg" muted loop playsinline preload="metadata" aria-label="EduPro Intelligence recording"></video><button class="toggle" aria-label="Play EduPro Intelligence recording"></button></div><p>I used 10,000 transactions to group 3,000 learners by behaviour and recommend courses.</p><a class="btn" href="https://github.com/athu-cyx/EduPro-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
-<article class="proj r"><h3>SentinelX</h3><p>I use synthetic logs to compare a Random Forest score with explicit risk rules in a local dashboard.</p><a class="btn" href="https://github.com/athu-cyx/sentinelx">GitHub ↗</a></article></div></section>
-
-<section id="path"><div class="w"><h2>Experience</h2>
-<div class="jobs"><div class="job"><h3>E-Sccholar</h3><p>Co-founder, Jan 2026 to now. Deciding what we build, writing the software and growing the business.</p></div>
-<div class="job"><h3>Unified Mentor</h3><p>Data Science Intern, Sep 2026 to now. Python, pandas, margin analysis and course recommendations.</p></div>
-<div class="job"><h3>SkillEcted</h3><p>Two internships in 2026, in data science and cybersecurity.</p></div>
-</div><h2 style="margin-top:88px">Courses</h2><ul class="r"><li>AI Tools &amp; Claude Workshop, Be10x, 2026</li><li>AWS Cloud Practitioner Essentials, 2026</li><li>Data Science with AIML, SkillEcted, 2026</li><li>Fundamentals of Generative AI, AWS, expired Jun 2026</li><li>Communication Skills, TCS iON, 2026</li><li>AWS Academy Cloud Foundations, 2025</li></ul></div></section>
-
-<section id="notes"><div class="w notebook"><div><h2>Things I <br>look for.</h2>
-<div class="arrows"><button aria-label="Previous note">←</button><span id="index"></span><button aria-label="Next note">→</button></div></div>
-<div id="deck" role="group" tabindex="0" aria-label="AI notebook. Swipe or use arrow keys."><span id="spokenNote" aria-live="polite"></span></div></div></section>
-
-<section id="play">
-<div class="w">
-<h2>Beat the keeper</h2>
-<p>Score five in seven shots. The keeper learns your pattern.</p>
-<div class="arena">
+<section id="work">
+<div class="workHead"><h2>Selected <i>work.</i></h2></div>
+<div class="tools"><div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Education</button><button aria-pressed="false">AI</button><button aria-pressed="false">Analytics</button></div></div><div class="gallery"><article data-topics="Education" style="--tint:#aaa9ff">
+ <button class="stage" type="button" aria-label="Play or pause E-Sccholar recording" aria-pressed="false">
+ <video muted playsinline loop preload="metadata" poster="academy.jpg" src="academy.mp4" aria-hidden="true"></video>
+ </button>
+ <div><span class="tag">01 &nbsp; / &nbsp; Academy management</span><h3>E-Sccholar</h3><p>My team and I built tools for generating papers, scanning OMR sheets, running test series and tracking student progress. This recording shows the public website.</p>
+ <div class="out"><a class="visit" href="https://esccholar.in/" target="_blank" rel="noopener">Visit site ↗</a><a href="https://esccholar-web.vercel.app/paper-generator/dashboard" target="_blank" rel="noopener">Paper Generator · Sign in ↗</a><button class="expand" aria-label="Enlarge E-Sccholar recording">⛶ &nbsp; Expand</button></div></div></article><article data-topics="AI" style="--tint:#468c99">
+ <button class="stage" type="button" aria-label="Play or pause Project COUNCIL recording" aria-pressed="false">
+ <video muted playsinline loop preload="metadata" poster="chamber.jpg" src="chamber.mp4" aria-hidden="true"></video>
+ </button>
+ <div><span class="tag">02 &nbsp; / &nbsp; Voice interface</span><h3>Project COUNCIL</h3><p>Three voices take different sides of a question. The recording shows the question editor. Custom debates require an AI connection.</p>
+ <div class="out"><a class="visit" href="https://project-council-atharva-38a9.fairygiraffe2.chatgpt.site/" target="_blank" rel="noopener">Visit site ↗</a><button class="expand" aria-label="Enlarge Project COUNCIL recording">⛶ &nbsp; Expand</button></div></div></article><article data-topics="Analytics" style="--tint:#76ccb0">
+ <button class="stage" type="button" aria-label="Play or pause Nassau Intelligence recording" aria-pressed="false">
+ <video muted playsinline loop preload="metadata" poster="nassau.jpg" src="nassau.mp4" aria-hidden="true"></video>
+ </button>
+ <div><span class="tag">03 &nbsp; / &nbsp; Financial analytics</span><h3>Nassau Intelligence</h3><p>I analyzed 10,194 records to compare revenue and profit margins. Open the dashboard to explore product performance.</p>
+ <div class="out"><a class="visit" href="https://candy-financial-analytics.streamlit.app/" target="_blank" rel="noopener">Visit site ↗</a><a href="https://github.com/athu-cyx/Nassau-Intelligence" target="_blank" rel="noopener">GitHub ↗</a><button class="expand" aria-label="Enlarge Nassau Intelligence recording">⛶ &nbsp; Expand</button></div></div></article><article data-topics="AI Education" style="--tint:#e5ae81">
+ <button class="stage" type="button" aria-label="Play or pause EduPro Intelligence recording" aria-pressed="false">
+ <video muted playsinline loop preload="metadata" poster="edupro.jpg" src="edupro.mp4" aria-hidden="true"></video>
+ </button>
+ <div><span class="tag">04 &nbsp; / &nbsp; Machine learning</span><h3>EduPro Intelligence</h3><p>I used 10,000 transactions to group 3,000 learners by behavior and recommend courses. The recording compares learner segments.</p>
+ <div class="out"><a href="https://github.com/athu-cyx/EduPro-Intelligence" target="_blank" rel="noopener">GitHub ↗</a><button class="expand" aria-label="Enlarge EduPro Intelligence recording">⛶ &nbsp; Expand</button></div></div></article></div></section><section id="activity"><div class="challenge"><h2>Beat the <i>keeper.</i></h2><p>Five goals. Seven shots. The keeper learns your pattern. Use Scout once to reveal the next dive.</p></div><div id="play"><div class="arena">
 <div class="board"><strong id="score">0 / 5 goals</strong><div id="dots" aria-hidden="true"></div><span id="turn">Kick 1 / 7</span></div>
 <div class="pitch">
 <canvas id="field" width="1080" height="630" aria-hidden="true"></canvas>
@@ -89,164 +71,39 @@ h1 span{will-change:transform}h1 span:first-child{transform:translateX(calc(var(
 <div class="actionsGame"><p role="status" id="call">Pick a corner or go straight down the middle.</p>
 <div><button id="scout">Scout once</button><button id="again">Restart</button></div></div>
 </div></div></section>
-<section id="skills"><div class="w"><h2>Skills</h2><p class="big r">Machine learning, software engineering, analytics, security, cloud computing, generative AI, Flutter, product and leadership.</p><a class="btn" href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/details/skills/" target="_blank" rel="noopener">All skills on LinkedIn</a></div></section>
-
-<section id="say"><div class="w"><h2>Over to you</h2><p style="margin-bottom:16px">What caught your eye? Tell me what you’d change.</p><textarea id="msg" aria-label="Your note to Atharva"></textarea><a class="btn" id="send" href="mailto:atharvasawarkar15@gmail.com">Open email draft</a></div></section>
-</main><footer id="contact"><div class="w"><h2>Say hello</h2><a href="mailto:atharvasawarkar15@gmail.com">atharvasawarkar15@gmail.com</a><a href="tel:+918080425402">+91 80804 25402</a><a href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/athu-cyx" target="_blank" rel="noopener">GitHub</a><a href="https://athu-cyx.github.io/resume.html?v=17" target="_blank" rel="noopener">Résumé</a></div></footer><script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)');
-document.documentElement.classList.add('js');
-const menu=v=>{document.body.classList.toggle('open',v);$('#mb').setAttribute('aria-expanded',v)};
-$('#mb').onclick=()=>menu(!document.body.classList.contains('open'));$('#menu').onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)});
-const big=$('#about .big');big.classList.remove('r');big.innerHTML=big.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
-const count=el=>{if(still.matches)return;const n=+el.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/900));el.textContent=Math.round(n*(1-(1-p)**3)).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{rootMargin:"0px 0px 100px 0px",threshold:0});
-all('.r:not(.proj),h2').forEach(e=>io.observe(e));
-const c=v=>Math.max(0,Math.min(1,v));
-all('li').forEach((l,i)=>l.style.setProperty('--n',i%6));
-const labels={hero:'Atharva Sawarkar',about:'About',work:'Projects',omr:'OMR scanning',story:'Story',notes:'Notebook',play:'Play',skills:'Skills',path:'Experience',say:'Your note',contact:'Contact'},vals=new Map;let cur='hero',run=0;
-function ease(el,key,target){const k=vals.get(el)||{};vals.set(el,k);let v=k[key]??target;v+=(target-v)*(still.matches?1:.11);if(Math.abs(target-v)<.002)v=target;else run=1;k[key]=v;el.style.setProperty(key,v.toFixed(4));return v}
-const pos=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y-scrollY};
-for(let q=0;q<8;q++)$('#sheet').insertAdjacentHTML('beforeend','<div class="q"><b>'+(q+1)+'</b><i></i><i></i><i></i><i></i></div>');
-const rows=[...document.querySelectorAll('.q')],ans=[1,3,0,2,2,1,3,0];
-const steps = [
- 'A teacher picks the questions. E-Sccholar generates the test paper and its answer sheet.',
- 'Students fill one bubble for each answer.',
- 'The OMR scanner reads each row and checks the marks against the answer key.',
- 'Teachers can review the results and share them with parents.'
-];
-let last = -1;
-function scanPaper(){
- const panel = $('#omr').getBoundingClientRect();
- const p = still.matches ? 1 : c(-panel.top / Math.max(1,panel.height-$('#omr .stick').offsetHeight));
- const stage = p < .14 ? 0 : p < .57 ? 1 : p < .88 ? 2 : 3;
- if(stage !== last) {
-  $('#step').textContent=steps[stage];
-  if(!still.matches) $('#step').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320});
-  last=stage;
- }
- const scan=c((p-.57)/.31);
- const scanY = scan * $('#sheet').offsetHeight;
- rows.forEach((row,i)=>{
-  row.querySelectorAll('i')[ans[i]].classList.toggle('on',p>.14+i*.052);
-  row.classList.toggle('read', scanY >= row.offsetTop + row.offsetHeight / 2);
- });
- $('#scan').style.top=scan*100+'%';
- $('#scan').style.opacity=scan>0&&scan<1?1:0;
- $('#total').textContent=stage===3?'8 answers read':'OMR';
- $('#sheet').style.transform=still.matches?'none':'rotate('+(5-5*c(p*2))+'deg)';
-}
-function frame(){run=0;const H=innerHeight;
-ease($('#frame'),'--p',c(scrollY/(H*.55)));ease($('h1'),'--s',c(scrollY/(H*.7)));
-all('.proj').forEach(e=>ease(e,'--p',c((H-pos(e))/(H*.55))));
-all('.job').forEach(e=>ease(e,'--p',c((H-pos(e))/(H*.32))));
-const t=c((H*.88-big.getBoundingClientRect().top)/Math.max(1,Math.min(H*.58,H-big.offsetHeight-86)));[...big.children].forEach((w,i,a)=>w.classList.toggle('on',still.matches||i<t*a.length));
-scanPaper();
-$('#prog').style.transform='scaleX('+c(scrollY/(document.documentElement.scrollHeight-H))+')';
-let id='hero';all('section[id],footer').forEach(e=>{if(e.getBoundingClientRect().top<H*.45)id=e.id});
-if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id='contact';
-if(id!==cur){cur=id;const n=$('#now span');n.textContent=labels[id];if(!still.matches)n.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.23,1,.32,1)'});all('#menu a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}
-if(run)tick()}
-let w=0;function tick(){if(!w)w=requestAnimationFrame(()=>{w=0;frame()})}
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);still.addEventListener('change',tick);frame();
-all('ul').forEach(u=>io.observe(u));
-const videos = all('.proj video');
-const mobile = matchMedia('(max-width: 760px), (hover: none)');
-let activeVideo = null;
-function previewVideo(video, manual=false) {
- if ((!manual && still.matches) || document.hidden || document.fullscreenElement) return;
- if (activeVideo && activeVideo !== video) activeVideo.pause();
- activeVideo = video;
- video.muted = true;
- if (video.error) video.load();
- video.play().catch(() => {
-  if (video.paused) video.parentElement.classList.remove('running');
- });
-}
-function updateVideos() {
- if (document.fullscreenElement || videos.some(v => v.webkitDisplayingFullscreen)) return;
- let best = null;
- let distance = Infinity;
- for (const video of videos) {
-  const rect = video.getBoundingClientRect();
-  const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 76);
-  if (visible <= 0) {
-   if (!video.paused) video.pause();
-   continue;
-  }
-  const delta = Math.abs((rect.top + rect.bottom - innerHeight - 76) / 2);
-  if (visible >= Math.min(rect.height, innerHeight - 76) * .55 && delta < distance) {
-   best = video;
-   distance = delta;
-  }
- }
- if (!mobile.matches || best === activeVideo) return;
- if (activeVideo) activeVideo.pause();
- activeVideo = best;
- if (best) previewVideo(best);
-}
-for (const video of videos) {
- const card = video.closest('article');
- const reel = video.parentElement;
- const toggle = reel.querySelector('.toggle');
- const label = video.getAttribute('aria-label');
- reel.style.backgroundImage = 'url(' + video.poster + ')';
- const playing = () => {
-  reel.classList.add('running');
-  toggle.setAttribute('aria-label','Pause '+label);
- };
- video.addEventListener('playing', () => {
-  if (video.requestVideoFrameCallback) {
-   video.requestVideoFrameCallback(()=>{if(!video.paused) playing()});
-  } else playing();
- });
- video.addEventListener('pause', () => {
-  reel.classList.remove('running');
-  toggle.setAttribute('aria-label','Play '+label);
- });
- video.addEventListener('error', () => {
-  reel.classList.remove('running');
-  toggle.setAttribute('aria-label','Retry '+label);
- });
- reel.addEventListener('click', () => {
-  if (video.paused || video.error) previewVideo(video,true);
-  else video.pause();
- });
- reel.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || still.matches) return;
-  const r = reel.getBoundingClientRect();
-  reel.style.setProperty('--mx', ((event.clientX-r.left)/r.width*100)+'%');
-  reel.style.setProperty('--my', ((event.clientY-r.top)/r.height*100)+'%');
- });
- card.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse' && !mobile.matches) previewVideo(video);
- });
- card.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse' && !mobile.matches && !document.fullscreenElement) video.pause();
- });
- video.addEventListener('play', () => {
-  for (const other of videos) if (other !== video) other.pause();
-  activeVideo = video;
- });
-}
-let pendingVideoFrame = false;
-function scheduleVideos() {
- if (pendingVideoFrame) return;
- pendingVideoFrame = true;
- requestAnimationFrame(() => {
-  pendingVideoFrame = false;
-  updateVideos();
- });
-}
-const observer = new IntersectionObserver(scheduleVideos,{threshold:[0,.25,.55,.8,1]});
-videos.forEach(video => observer.observe(video));
-addEventListener('scroll',scheduleVideos,{passive:true});
-addEventListener('resize',scheduleVideos);
-document.addEventListener('visibilitychange',()=>{
- if (document.hidden) {
-  videos.forEach(video => video.pause());
-  activeVideo = null;
- } else scheduleVideos();
-});
-$('#msg').oninput=e=>$('#send').href='mailto:atharvasawarkar15@gmail.com?body='+encodeURIComponent(e.target.value);
-</script><script src="notes.js?v=28"></script><script src="shootout.js?v=31"></script></body></html>
+<section id="skills"><small>Explore by discipline</small><h2>Skills in use<em>.</em></h2>
+<div class="desk"><div id="choices"><button aria-pressed="true">Machine learning</button><button aria-pressed="false">Software engineering</button><button aria-pressed="false">Analytics</button><button aria-pressed="false">Security</button><button aria-pressed="false">Cloud computing</button><button aria-pressed="false">Generative AI</button><button aria-pressed="false">Product &amp; leadership</button></div>
+<div id="details" aria-live="polite"></div></div><a class="moreBio" href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/details/skills/" target="_blank" rel="noopener">All skills on LinkedIn ↗</a></section>
+<section id="experience"><h2>Experience<em>.</em></h2>
+<details open><summary><small>01</small><strong>E-Sccholar</strong><span>Co-founder</span></summary><p><small>Jan 2026 – present · Pune</small>I help decide what we build, develop the software and work on growing the business. Our team connects the exam tools with student records, face recognition for attendance, staff schedules and reporting.</p></details>
+<details ><summary><small>02</small><strong>Unified Mentor</strong><span>Data Science Intern</span></summary><p><small>Sep 2026 – present · Remote</small>I clean and explore datasets in Python and pandas before training models. I analyzed product margins and explored course recommendations using learner activity. For course discovery, I compared enrollment patterns with course content and ratings. On the finance side, I used a dashboard to compare sales, costs and margins across product lines.</p></details>
+<details ><summary><small>03</small><strong>SkillEcted</strong><span>Data science &amp; cybersecurity</span></summary><p><small>Two internships · Started Mar and Jun 2026</small>I worked with Linux and network traffic to study information security and secure application development. In data science, I explored how to prepare data and use machine learning to identify patterns.</p></details>
+<section class="training"><small>Learning record / 06</small><h3>Courses &amp; workshops<em>.</em></h3>
+<ul><li><b>AI Tools &amp; Claude Workshop</b><span>Be10x</span><span>Sep 2026</span></li><li><b>AWS Cloud Practitioner Essentials</b><span>Amazon Web Services</span><span>Jul 2026</span></li><li><b>Data Science with AIML</b><span>SkillEcted</span><span>Jun 2026</span></li><li><b>Fundamentals of Generative AI</b><span>Amazon Web Services</span><span>Expired Jun 2026</span></li><li><b>Communication Skills</b><span>TCS iON</span><span>Apr 2026</span></li><li><b>AWS Academy Graduate – Cloud Foundations</b><span>Amazon Web Services</span><span>Oct 2025</span></li></ul>
+<a class="moreBio" href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/details/certifications/" target="_blank" rel="noopener">View credentials on LinkedIn ↗</a></section></section>
+<section id="notes">
+<div><small>From my AI notebook</small><h2>Things I<br><i>look for.</i></h2>
+<div class="arrows"><button aria-label="Previous note">←</button><span id="index"></span><button aria-label="Next note">→</button></div></div>
+<div id="deck" role="group" tabindex="0" aria-label="AI notebook. Swipe or use left and right arrows."><span id="spokenNote" aria-live="polite"></span></div>
+</section>
+<section id="feedback"><div><small>Comments</small><h2>Over to <i>you.</i></h2><p>What caught your eye? Tell me what you’d change or ask how something works.</p></div>
+<form id="comment"><label for="note">Your note to Atharva</label><textarea required id="note" rows="4" maxlength="600" placeholder="I was curious about…"></textarea><div><button type="submit">Open email draft ↗</button><button type="button" id="copyNote">Copy note</button></div><p id="reply" role="status">Private feedback. Send it from your email app.</p></form></section>
+<section id="contact"><h2>Let's talk.</h2><div class="contacts"><a href="tel:+918080425402">+91 80804 25402</a><a href="mailto:atharvasawarkar15@gmail.com">atharvasawarkar15@gmail.com</a><a href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/">LinkedIn</a><a href="https://github.com/athu-cyx">GitHub</a></div><footer><span>© Atharva Sawarkar</span><a href="#intro">Back to top</a></footer></section></main>
+<dialog id="menu" aria-label="Navigation"><button id="closer">Close <span>×</span></button><nav><a href="#intro">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#orbit">Project Orbit ✧</a><a href="#activity">AI Playground</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#notes">Notes</a><a href="#feedback">Comments</a><a href="#contact">Contact</a></nav><div class="preferences"><button id="searchKey" aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button><button id="replay" title="Replay opening animation">↻ Intro</button><button id="motion">Pause motion</button></div><div class="connect"><p>Connect</p><div><a href="https://github.com/athu-cyx">GitHub</a><a href="https://www.linkedin.com/in/atharva-sawarkar-b94129424/">LinkedIn</a><a href="resume.html?v=17" target="_blank" rel="noopener">Résumé</a><a href="mailto:atharvasawarkar15@gmail.com">Email</a></div></div></dialog>
+<dialog id="player" aria-label="Interface recording"><button aria-label="Close recording">Close ×</button><video controls muted playsinline></video></dialog>
+<dialog id="finder" aria-label="Search portfolio">
+<div class="queryLine"><span aria-hidden="true">›</span><input autofocus id="query" type="search" aria-label="Find projects, skills and sections" placeholder="Try Python or OMR…" autocomplete="off"><button id="hideFinder" aria-label="Close search">×</button></div>
+<div id="matches"></div><div id="hint">↑ ↓ &nbsp; Select &nbsp; · &nbsp; Enter &nbsp; Open &nbsp; · &nbsp; Esc &nbsp; Close</div>
+</dialog>
+<dialog id="orbit" aria-labelledby="spaceTitle">
+<div class="spaceTop"><div><small>AS. &nbsp; / &nbsp; 01 — 04</small><h2 id="spaceTitle">Project <i>Orbit.</i></h2></div>
+<button id="returnSite" aria-label="Close Project Orbit">Close &nbsp; ×</button></div>
+<div id="spaceField" aria-label="Project planets"><canvas id="stars" aria-hidden="true"></canvas><div id="sun" aria-hidden="true"><i></i></div></div>
+<div class="spaceBar"><button id="spinL" aria-label="Rotate left">←</button><div><b id="found" role="status">0 / 4 explored</b><span id="how">Drag to rotate · Pick a planet</span></div><button id="spinR" aria-label="Rotate right">→</button></div>
+<button id="warp" hidden>✧ Launch supernova</button>
+<section id="landing" hidden aria-label="Project details">
+<div class="landTop"><button id="backMap">← Map</button><small id="loc"></small><button id="nextWorld">Next →</button></div>
+<div class="landGrid"><video id="showreel" muted playsinline loop controls></video>
+<div class="landCopy"><small id="kind"></small><h3 id="planetName" tabindex="-1"></h3><p id="landNote"></p><div id="sites"></div></div></div>
+</section></dialog>
+<script src="violet.js?v=33"></script><script src="notes.js?v=28"></script><script src="shootout.js?v=31"></script></html>
