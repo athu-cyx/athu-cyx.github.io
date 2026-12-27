@@ -43,7 +43,7 @@ document.querySelectorAll('#notes button').forEach((b,i)=>b.onclick=()=>go(i?1:-
 deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
 deck.onpointerdown=e=>{
  if(busy||drag||!e.isPrimary||e.button!==0)return;
- deck.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0};
+ deck.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0,started:e.timeStamp};
 };
 deck.onpointermove=e=>{
  if(drag?.id!==e.pointerId)return;
@@ -57,9 +57,15 @@ deck.onpointermove=e=>{
 };
 deck.onpointerup=e=>{
  if(drag?.id!==e.pointerId)return;
- const x=e.clientX-drag.x,d=drag.dir;drag=null;
+ const x=e.clientX-drag.x,d=drag.dir;
+ const vertical=Math.abs(e.clientY-drag.y);
+ const elapsed=e.timeStamp-drag.started;
+ drag=null;
+ if(vertical>Math.abs(x) && vertical>8){turn(0);return}
  if(!d&&Math.abs(x)<7){go(1);return}
- const step=Math.abs(x)>deck.offsetWidth*.16?Math.sign(-x):0;
+ const threshold = Math.min(48,deck.offsetWidth*.115);
+ const flick = elapsed < 260 && Math.abs(x) >= 18;
+ const step = Math.abs(x)>=threshold || flick ? Math.sign(-x) : 0;
  if(step&&step!==d)render(step);
  turn(step);
 };

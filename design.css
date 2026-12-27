@@ -88,3 +88,70 @@ h2{line-height:1.03}
  #frame{clip-path:none}.q i.on:after{display:none}
 }
 @media(prefers-reduced-motion:reduce){.proj video:hover{scale:1}.q i{transition:none}}
+/* Keep each recording at its original aspect ratio. */
+.proj video{aspect-ratio:16/11;object-fit:contain}
+.proj video[src="chamber.mp4"]{aspect-ratio:42/29}
+#scan{z-index:2;pointer-events:none}
+#notes{scroll-margin-top:0}
+#deck{touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+#menu>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#menu a{min-width:0;overflow-wrap:anywhere}
+#hero .intro,.proj{min-width:0}
+#hero h1{font-size:min(10.3vw,148px)}
+#contact{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #hero h1{font-size:19.25vw}
+ h1 span:first-child{transform:translateX(calc(var(--s,0)*-3vw))}
+ h1 span+span{transform:translateX(calc(var(--s,0)*3vw))}
+ #hero{padding-top:calc(92px + env(safe-area-inset-top))}
+ #hero .w{gap:24px}
+ .actions{flex-wrap:wrap;gap:12px}
+ .actions .btn{padding:12px 14px}
+ .proj video:hover{scale:1}
+ .proj{transform:translateY(calc((1 - var(--p,0))*32px)) scale(calc(.965 + .035*var(--p,0)))}
+ .proj .btn{margin:14px 4px 0;padding:11px 12px}
+ .proj h3{margin-bottom:16px}
+ .job{position:relative;min-height:auto;transform:translateX(calc((1 - var(--p,0))*12%))}
+ .jobs .job:nth-of-type(n){top:auto}
+ #omr{height:290svh}
+ #omr .stick{padding-top:calc(74px + env(safe-area-inset-top))}
+ #omr h2{font-size:clamp(27px,min(9vw,5svh),40px);text-wrap:balance}
+ #omr .sheet{padding:12px 15px}
+ #step{min-height:4.6em}
+ .q{height:min(36px,4.1svh)}
+ .q i{width:min(21px,3svh)}
+ #notes .notebook{gap:52px}
+ #notes h2{font-size:10.5vw}
+ #deck{width:93%}
+ #goal button{min-height:84px}
+ #play button{padding-inline:10px}
+ #now{font-size:14px}
+ .nums>div{padding:22px}
+ .nums b{font-size:clamp(38px,12vw,50px)}
+}
+@media(max-height:570px) and (prefers-reduced-motion:no-preference){
+ #omr{height:300svh}
+ #omr .stick{position:sticky;height:100svh;padding:72px 0 4px}
+ .test{grid-template-columns:1fr 1fr;gap:4vw}
+ #omr h2{font-size:clamp(21px,6svh,32px);margin-bottom:8px}
+ #step{font-size:14px;line-height:1.25;min-height:5em}
+ #omr .sheet{width:100%;padding:8px 12px}
+ .paperTitle{font-size:12px;padding-bottom:4px;margin-bottom:2px}
+ #total{font-size:11px}
+ .q{height:6svh;font-size:12px}
+ .q i{width:min(17px,4.5svh)}
+}
+@media(prefers-reduced-motion:reduce){
+ #omr{height:auto}.stick{height:auto;position:relative}
+ #hero h1 span,.jobs .job,#work .proj{transform:none}
+ .js .r,.js h2,.js li,.big span{transition:none!important}
+}
+/* Contain off-screen entrances without creating a competing scroll area. */
+main{overflow-x:clip}
+.jobs, #path ul{overflow-x:clip}
+#path .job{max-width:100%}
+#work .w{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){#work .w{grid-template-columns:minmax(0,1fr)}}
+.js .r:not(.proj):not(.in),.js h2:not(.in),.js ul:not(.in) li{opacity:.35}
+.js .r:not(.proj),.js h2{transition-duration:.38s}

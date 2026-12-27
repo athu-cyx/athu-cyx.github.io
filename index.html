@@ -47,7 +47,7 @@ h1 span{will-change:transform}h1 span:first-child{transform:translateX(calc(var(
 .job{transform:translateX(calc((1 - var(--p,0))*var(--d,-110%))) rotate(calc((1 - var(--p,0))*var(--t,-8deg)))}.job:nth-of-type(2){--d:110%;--t:8deg}
 .js li{transition:opacity .4s var(--o),transform .4s var(--o)}.js ul:not(.in) li{opacity:0;transform:translateX(40px)}li:nth-child(n){transition-delay:calc(var(--n,0)*50ms)}
 @media(prefers-reduced-motion:reduce){h1 span,.job{transform:none!important}#frame{clip-path:none}.js ul:not(.in) li{transform:none}#menu a{transform:none}html{scroll-behavior:auto}h1 i{animation:none}#frame,#pic,.proj{transform:none}#notes .two{flex-wrap:wrap;width:auto;transform:none}.job{position:static}.js .r:not(.in),.js h2:not(.in){transform:none}#menu,#menu a{transform:none}}
-</style><link rel="stylesheet" href="notes.css"><link rel="stylesheet" href="design.css?v=27"></head><body><header><div class="bar"><a href="#hero">AS</a><div id="now"><span>Atharva Sawarkar</span></div><button id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav id="menu"><div><a style="--i:0" href="#about">About</a><a style="--i:1" href="#omr">OMR</a><a style="--i:2" href="#work">Projects</a><a style="--i:3" href="#path">Experience</a><a style="--i:4" href="#notes">Notebook</a><a style="--i:5" href="#play">Play</a><a style="--i:6" href="#skills">Skills</a><a style="--i:7" href="#contact">Contact</a></div></nav><div id="prog"></div></header><main>
+</style><link rel="stylesheet" href="notes.css"><link rel="stylesheet" href="design.css?v=28"></head><body><header><div class="bar"><a href="#hero">AS</a><div id="now"><span>Atharva Sawarkar</span></div><button id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav id="menu"><div><a style="--i:0" href="#about">About</a><a style="--i:1" href="#omr">OMR</a><a style="--i:2" href="#work">Projects</a><a style="--i:3" href="#path">Experience</a><a style="--i:4" href="#notes">Notebook</a><a style="--i:5" href="#play">Play</a><a style="--i:6" href="#skills">Skills</a><a style="--i:7" href="#contact">Contact</a></div></nav><div id="prog"></div></header><main>
 <section id="hero"><div class="w"><div class="intro"><h1 aria-label="Atharva Sawarkar"><span><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">t</i><i aria-hidden="true" style="--i:2">h</i><i aria-hidden="true" style="--i:3">a</i><i aria-hidden="true" style="--i:4">r</i><i aria-hidden="true" style="--i:5">v</i><i aria-hidden="true" style="--i:6">a</i></span><span><i aria-hidden="true" style="--i:7">S</i><i aria-hidden="true" style="--i:8">a</i><i aria-hidden="true" style="--i:9">w</i><i aria-hidden="true" style="--i:10">a</i><i aria-hidden="true" style="--i:11">r</i><i aria-hidden="true" style="--i:12">k</i><i aria-hidden="true" style="--i:13">a</i><i aria-hidden="true" style="--i:14">r</i></span></h1>
 <p>I build AI tools for teachers and co‑founded <strong>E-Sccholar</strong> in Pune.</p>
 <div class="actions"><a class="btn" href="#work">Explore projects ↓</a><a href="https://athu-cyx.github.io/resume.html">Résumé ↗</a></div></div><div id="frame"><img id="pic" src="atharva.png" alt="Atharva Sawarkar speaking at a podium"></div></div></section>
@@ -60,10 +60,10 @@ h1 span{will-change:transform}h1 span:first-child{transform:translateX(calc(var(
 <section id="omr" class="pin"><div class="stick"><div class="w test"><div><h2>One test, start to finish</h2><p id="step" aria-live="polite">My team and I built the flow from generating a question paper to scanning OMR sheets.</p></div>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="paperTitle"><b>E-Sccholar</b><span id="total">OMR</span></div><div id="scan"></div></div></div></div></section>
 <section id="work"><div class="w"><h2>Projects</h2>
-<article class="proj r"><h3>E-Sccholar</h3><video src="academy.mp4" poster="academy.jpg" muted loop playsinline controls preload="none" aria-label="E-Sccholar recording"></video><p>Tools for generating papers, scanning OMR sheets, running test series and tracking student progress. We also built a separate mobile app for academies to sell courses.</p><a class="btn" href="https://esccholar.in/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://esccholar-web.vercel.app/paper-generator/dashboard" target="_blank" rel="noopener">Paper Generator sign in</a></article>
-<article class="proj r"><h3>Project COUNCIL</h3><video src="chamber.mp4" poster="chamber.jpg" muted loop playsinline controls preload="none" aria-label="Project COUNCIL recording"></video><p>Three voices take different sides of a question, and you can interrupt them with your mic. Custom debates need an AI connection.</p><a class="btn" href="https://project-council-atharva-38a9.fairygiraffe2.chatgpt.site/" target="_blank" rel="noopener">Visit site</a></article>
-<article class="proj r"><h3>Nassau Intelligence</h3><video src="nassau.mp4" poster="nassau.jpg" muted loop playsinline controls preload="none" aria-label="Nassau Intelligence recording"></video><p>I analysed 10,194 records to compare revenue and profit margins.</p><a class="btn" href="https://candy-financial-analytics.streamlit.app/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://github.com/athu-cyx/Nassau-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
-<article class="proj r"><h3>EduPro Intelligence</h3><video src="edupro.mp4" poster="edupro.jpg" muted loop playsinline controls preload="none" aria-label="EduPro Intelligence recording"></video><p>I used 10,000 transactions to group 3,000 learners by behaviour and recommend courses.</p><a class="btn" href="https://github.com/athu-cyx/EduPro-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
+<article class="proj r"><h3>E-Sccholar</h3><video src="academy.mp4" poster="academy.jpg" muted loop playsinline controls preload="metadata" aria-label="E-Sccholar recording"></video><p>Tools for generating papers, scanning OMR sheets, running test series and tracking student progress. We also built a separate mobile app for academies to sell courses.</p><a class="btn" href="https://esccholar.in/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://esccholar-web.vercel.app/paper-generator/dashboard" target="_blank" rel="noopener">Paper Generator sign in</a></article>
+<article class="proj r"><h3>Project COUNCIL</h3><video src="chamber.mp4" poster="chamber.jpg" muted loop playsinline controls preload="metadata" aria-label="Project COUNCIL recording"></video><p>Three voices take different sides of a question, and you can interrupt them with your mic. Custom debates need an AI connection.</p><a class="btn" href="https://project-council-atharva-38a9.fairygiraffe2.chatgpt.site/" target="_blank" rel="noopener">Visit site</a></article>
+<article class="proj r"><h3>Nassau Intelligence</h3><video src="nassau.mp4" poster="nassau.jpg" muted loop playsinline controls preload="metadata" aria-label="Nassau Intelligence recording"></video><p>I analysed 10,194 records to compare revenue and profit margins.</p><a class="btn" href="https://candy-financial-analytics.streamlit.app/" target="_blank" rel="noopener">Visit site</a><a class="btn" href="https://github.com/athu-cyx/Nassau-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
+<article class="proj r"><h3>EduPro Intelligence</h3><video src="edupro.mp4" poster="edupro.jpg" muted loop playsinline controls preload="metadata" aria-label="EduPro Intelligence recording"></video><p>I used 10,000 transactions to group 3,000 learners by behaviour and recommend courses.</p><a class="btn" href="https://github.com/athu-cyx/EduPro-Intelligence" target="_blank" rel="noopener">GitHub</a></article>
 <article class="proj r"><h3>SentinelX</h3><p>I use synthetic logs to compare a Random Forest score with explicit risk rules in a local dashboard.</p><a class="btn" href="https://github.com/athu-cyx/sentinelx">GitHub ↗</a></article></div></section>
 
 <section id="path"><div class="w"><h2>Experience</h2>
@@ -90,7 +90,7 @@ $('#mb').onclick=()=>menu(!document.body.classList.contains('open'));$('#menu').
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)});
 const big=$('#about .big');big.classList.remove('r');big.innerHTML=big.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
 const count=el=>{if(still.matches)return;const n=+el.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/900));el.textContent=Math.round(n*(1-(1-p)**3)).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{rootMargin:"0px 0px 100px 0px",threshold:0});
 all('.r:not(.proj),h2').forEach(e=>io.observe(e));
 const c=v=>Math.max(0,Math.min(1,v));
 all('li').forEach((l,i)=>l.style.setProperty('--n',i%6));
@@ -108,7 +108,7 @@ const steps = [
 let last = -1;
 function scanPaper(){
  const panel = $('#omr').getBoundingClientRect();
- const p = still.matches || innerHeight <= 570 ? 1 : c(-panel.top / Math.max(1,panel.height-$('#omr .stick').offsetHeight));
+ const p = still.matches ? 1 : c(-panel.top / Math.max(1,panel.height-$('#omr .stick').offsetHeight));
  const stage = p < .14 ? 0 : p < .57 ? 1 : p < .88 ? 2 : 3;
  if(stage !== last) {
   $('#step').textContent=steps[stage];
@@ -116,9 +116,10 @@ function scanPaper(){
   last=stage;
  }
  const scan=c((p-.57)/.31);
+ const scanY = scan * $('#sheet').offsetHeight;
  rows.forEach((row,i)=>{
   row.querySelectorAll('i')[ans[i]].classList.toggle('on',p>.14+i*.052);
-  row.classList.toggle('read', scan>(i+.5)/8);
+  row.classList.toggle('read', scanY >= row.offsetTop + row.offsetHeight / 2);
  });
  $('#scan').style.top=scan*100+'%';
  $('#scan').style.opacity=scan>0&&scan<1?1:0;
@@ -128,26 +129,83 @@ function scanPaper(){
 function frame(){run=0;const H=innerHeight;
 ease($('#frame'),'--p',c(scrollY/(H*.55)));ease($('h1'),'--s',c(scrollY/(H*.7)));
 all('.proj').forEach(e=>ease(e,'--p',c((H-pos(e))/(H*.55))));
-all('.job').forEach(e=>ease(e,'--p',c((H-e.parentNode.getBoundingClientRect().top-(e.offsetTop-e.parentNode.offsetTop))/(H*.45))));
-const t=c((H*.85-big.getBoundingClientRect().top)/(H*.6));[...big.children].forEach((w,i,a)=>w.classList.toggle('on',still.matches||i<t*a.length));
+all('.job').forEach(e=>ease(e,'--p',c((H-pos(e))/(H*.32))));
+const t=c((H*.88-big.getBoundingClientRect().top)/Math.max(1,Math.min(H*.58,H-big.offsetHeight-86)));[...big.children].forEach((w,i,a)=>w.classList.toggle('on',still.matches||i<t*a.length));
 scanPaper();
 $('#prog').style.transform='scaleX('+c(scrollY/(document.documentElement.scrollHeight-H))+')';
 let id='hero';all('section[id],footer').forEach(e=>{if(e.getBoundingClientRect().top<H*.45)id=e.id});
+if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id='contact';
 if(id!==cur){cur=id;const n=$('#now span');n.textContent=labels[id];if(!still.matches)n.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.23,1,.32,1)'});all('#menu a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}
 if(run)tick()}
 let w=0;function tick(){if(!w)w=requestAnimationFrame(()=>{w=0;frame()})}
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);still.addEventListener('change',tick);frame();
 all('ul').forEach(u=>io.observe(u));
-for(const video of all('video')){
- video.addEventListener('pointerenter',event=>{
-  if(event.pointerType==='mouse' && !still.matches) video.play().catch(()=>{});
- });
- video.addEventListener('pointerleave',event=>{
-  if(event.pointerType==='mouse' && !document.fullscreenElement) video.pause();
+const videos = all('.proj video');
+const mobile = matchMedia('(max-width: 760px), (hover: none)');
+let activeVideo = null;
+function previewVideo(video) {
+ if (still.matches || document.hidden || document.fullscreenElement) return;
+ if (activeVideo && activeVideo !== video) activeVideo.pause();
+ activeVideo = video;
+ video.muted = true;
+ video.play().catch(() => {
+  if (video.paused) video.controls = true;
  });
 }
-const touch=matchMedia('(hover: none)');
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(touch.matches&&!still.matches)v.play().catch(()=>{})}),{threshold:.6});all('video').forEach(v=>vio.observe(v));
+function updateVideos() {
+ if (document.fullscreenElement || videos.some(v => v.webkitDisplayingFullscreen)) return;
+ let best = null;
+ let distance = Infinity;
+ for (const video of videos) {
+  const rect = video.getBoundingClientRect();
+  const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 76);
+  if (visible <= 0) {
+   if (!video.paused) video.pause();
+   continue;
+  }
+  const delta = Math.abs((rect.top + rect.bottom - innerHeight - 76) / 2);
+  if (visible >= Math.min(rect.height, innerHeight - 76) * .55 && delta < distance) {
+   best = video;
+   distance = delta;
+  }
+ }
+ if (!mobile.matches || best === activeVideo) return;
+ if (activeVideo) activeVideo.pause();
+ activeVideo = best;
+ if (best) previewVideo(best);
+}
+for (const video of videos) {
+ const card = video.closest('article');
+ card.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') previewVideo(video);
+ });
+ card.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !mobile.matches && !document.fullscreenElement) video.pause();
+ });
+ video.addEventListener('play', () => {
+  for (const other of videos) if (other !== video) other.pause();
+  activeVideo = video;
+ });
+}
+let pendingVideoFrame = false;
+function scheduleVideos() {
+ if (pendingVideoFrame) return;
+ pendingVideoFrame = true;
+ requestAnimationFrame(() => {
+  pendingVideoFrame = false;
+  updateVideos();
+ });
+}
+const observer = new IntersectionObserver(scheduleVideos,{threshold:[0,.25,.55,.8,1]});
+videos.forEach(video => observer.observe(video));
+addEventListener('scroll',scheduleVideos,{passive:true});
+addEventListener('resize',scheduleVideos);
+document.addEventListener('visibilitychange',()=>{
+ if (document.hidden) {
+  videos.forEach(video => video.pause());
+  activeVideo = null;
+ } else scheduleVideos();
+});
 let h=[],g=0;const names=['Left','Centre','Right'],shots=all('#goal button');
 const guess=()=>{for(let n=Math.min(h.length,3);n>=0;n--){const c=h.slice(h.length-n),k=[0,0,0];for(let i=n;i<h.length;i++)if(c.every((m,j)=>h[i-n+j]===m))k[h[i]]++;const b=Math.max(...k);if(b||!n){const t=[0,1,2].filter(i=>k[i]===b);return t[Math.random()*t.length|0]}}};
 let next=guess(),used=false;const say=t=>$('#score').textContent=t;
@@ -155,4 +213,4 @@ shots.forEach((b,i)=>b.onclick=()=>{if(h.length>6)return;const d=next;if(d!==i)g
 $('#scout').onclick=()=>{if(used||h.length>6)return;used=true;say('Keeper will dive '+names[next].toLowerCase())};
 $('#again').onclick=()=>{h=[];g=0;used=false;next=guess();shots.forEach(x=>x.classList.remove('kp'));say('Goals 0, saves 0')};
 $('#msg').oninput=e=>$('#send').href='mailto:atharvasawarkar15@gmail.com?body='+encodeURIComponent(e.target.value);
-</script><script src="notes.js?v=27"></script></body></html>
+</script><script src="notes.js?v=28"></script></body></html>
