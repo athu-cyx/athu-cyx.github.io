@@ -142,27 +142,27 @@
 @media(prefers-reduced-motion:no-preference){
  .film article section.arrive{animation:none}
  .film .copy>*{animation:floatIn .85s cubic-bezier(.22,.75,.25,1) both}
- .film .copy h1{animation-delay:.08s}.film .copy p{animation-delay:.16s}.film .copy .links{animation-delay:.24s;animation-fill-mode:backwards}
+ .film .copy h1{animation-delay:.08s}.film .copy p{animation-delay:.16s}.film .copy .links{animation:buttonEntry .65s .22s backwards;overflow:visible;clip-path:none}
  @keyframes floatIn{from{opacity:0;transform:translateY(24px);clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -12%)}}
  body:not(.still) #work .gallery article .stage video{transition:scale .78s cubic-bezier(.17,.76,.22,1)!important}
  body:not(.still) #work .gallery h3 a{transition:color .4s}
- .filters :is(a,button){
+ :is(#work .out,.filters,.case .links,.case .controls) :is(a,button){
   isolation:isolate;position:relative;overflow:hidden;transition:translate .38s cubic-bezier(.18,.88,.3,1.5),box-shadow .4s,background .35s,color .3s,scale .3s
  }
- .filters :is(a,button):after{
+ :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):after{
   content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(112deg,transparent 29%,#fff9,transparent 68%);translate:-125% 0
  }
  @media(hover:hover){
   body:not(.still) #work .gallery article.running:is(:hover,:focus-within) .stage video{scale:1.065}
   body:not(.still) #work .gallery article:hover h3 a{color:var(--tint)}
-  body:not(.still) .filters :is(a,button):is(:hover,:focus-visible){
+  body:not(.still) :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):is(:hover,:focus-visible){
    translate:var(--pull,0px) -4px;scale:1.045;color:#090815!important;
    background:radial-gradient(circle at var(--spot,50% 50%),white,var(--tint,#c4b3ff) 130%)!important;
-   box-shadow:0 9px 28px color-mix(in srgb,var(--tint,#bdaaff) 30%,transparent)
+   box-shadow:0 6px 22px -5px color-mix(in srgb,var(--tint,#bdaaff) 46%,transparent)
   }
-  body:not(.still) .filters :is(a,button):hover:after{translate:125% 0;transition:translate .68s ease}
+  body:not(.still) :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):hover:after{translate:125% 0;transition:translate .68s ease}
  }
- .filters :is(a,button):active{scale:.95}
+ :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):active{scale:.95}
 }
 /* Keep the film visible between chapters and shade text across the full width. */
 @media(max-width:850px){
@@ -345,45 +345,49 @@ html:has(body.case){overflow-x:clip}
  .film .cover{padding:30px 0}
  .film .copy h1{font-size:min(8.4vw,14svh)}
 }
-/* Text links retain a generous touch area, with no filled hover surface. */
-.case .cover .links,#work .gallery .out{
- display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px clamp(18px,2.3vw,36px)
-}
-.case .cover .links a,#work .gallery .out :is(a,button){
- position:relative;display:inline-flex;align-items:center;justify-content:center;
- width:auto;min-width:0;min-height:44px;padding:8px 0;margin:0;
- color:inherit!important;background:none!important;border:none!important;border-radius:0;
- box-shadow:none;text-decoration:none;font:500 16px/1.3 Arial;gap:.25em;overflow:visible;
- -webkit-tap-highlight-color:transparent
-}
-.case .cover .links a:first-child,#work .gallery .out a.study{color:var(--tint)!important}
-.case .cover .links a:after,#work .gallery .out :is(a,button):after{
- content:'';position:absolute;bottom:6px;left:0;right:0;height:1px;pointer-events:none;
- background:currentColor;opacity:.48;transform-origin:left;transform:scaleX(.32)
-}
-.case .cover .links a:is(:hover,:focus-visible,:active):after,#work .gallery .out :is(a,button):is(:hover,:focus-visible,:active):after{transform:scaleX(1);opacity:1}
-.case .cover .links a:is(:hover,:focus-visible,:active) .diagonal,#work .gallery .out a:is(:hover,:focus-visible,:active) .diagonal,.case footer a:hover .diagonal{translate:3px -3px}
-.case .cover .links a:focus-visible,#work .gallery .out :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.case .cover .links .diagonal,#work .gallery .out .diagonal{font-size:.88em}
-#work .gallery article :is(h3,p){text-align:center;margin-inline:auto}
-#work .gallery .out :is(a,button){font-size:14px}
-#work .gallery .out{gap:0 20px}
-@media(prefers-reduced-motion:no-preference){
- .case .links a:after,#work .gallery .out :is(a,button):after,.case .diagonal,#work .gallery .diagonal{transition:transform .42s cubic-bezier(.2,.7,.16,1),opacity .3s,translate .32s}
-}
-@media(max-width:600px){
- .case .cover .links{gap:0 20px;margin-top:16px}
- .case .cover .links a{font-size:15px}
- .case .cover .links:has(a:nth-child(3)){column-gap:17px}
- .case .cover .links:has(a:nth-child(3)) a{font-size:14px}
- .case .storygrid .tags{gap:6px 16px}
- .case article .chapter p{line-height:1.6;text-wrap:pretty}
- #work .gallery .out{gap:0 17px}
-}
 #work .gallery article>div{align-items:center;text-align:center} #work .gallery .out{color:#faf9ff} #work .gallery .out .preview{min-width:44px}
-.film .controls button{border:0;background:none;backdrop-filter:none;box-shadow:none;padding-inline:10px}
-.film .controls button:hover{color:var(--tint)}
 @media(min-width:851px){
  .academy figure:after{background:radial-gradient(ellipse at 50% 50%,#090815f5 9%,#090815e5 40%,#09081575 84%),linear-gradient(#090815bd,transparent 29%,#090815a1)}
  .film .controls button{min-width:64px;transition:color .24s}
+}
+/* Keep the shine inside the pill, and give its outer shadow room. */
+@keyframes buttonEntry{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.case .copy,.case .cover,.case .copy .links,#work .gallery .out{overflow:visible;clip-path:none}
+.case .copy .links,#work .gallery .out{justify-content:center;align-items:center;gap:12px}
+.case .copy .links a,#work .gallery .out :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:4px;border-radius:999px}
+#work .gallery .out .expand{margin-left:0;border:1px solid #ffffff36}
+#work .gallery .out .preview{min-width:80px}
+.case .copy .links a .diagonal,#work .gallery .out .diagonal{flex:none}
+.case .copy .links a:focus-visible,#work .gallery .out :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:600px){
+ .case .copy .links,#work .gallery .out{gap:10px}
+ .case .copy .links a{padding:10px 12px;font-size:14px}
+ .case .storygrid .tags{gap:6px 15px}
+ .case article .chapter p{line-height:1.6}
+}
+@media(max-width:360px){
+ .case .copy .links{display:grid;grid-template-columns:1fr}
+ .case .copy .links a{width:100%}
+}
+/* The final chapter clears the viewport before the visitor heads back up. */
+.case footer{
+ width:100%;max-width:none;padding:0;min-height:96vh;display:grid;align-items:stretch;
+ background:linear-gradient(transparent,#090815 18%,#090815 100%);border:none
+}
+.case footer a{width:100%;padding:10vh 5vw 4vh;gap:18px;overflow:hidden}
+.case footer a strong{font-size:clamp(36px,7.4vw,118px);text-wrap:balance;text-shadow:0 2px 32px #050312}
+.case footer a span{letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.case footer a img,.case footer a.shield:after{
+ width:min(112vw,1240px);height:88%;object-fit:cover;rotate:-5deg;opacity:.38;
+ mask-image:radial-gradient(ellipse,#000 4%,#0009 40%,transparent 69%);
+}
+.case footer a.shield:after{width:min(88vw,64vh);height:auto}
+.case footer a:before{
+ content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tint) 15%,transparent),transparent 64%)
+}
+@media(prefers-reduced-motion:no-preference){
+ .case footer a strong,.case footer a span{transition:translate .7s cubic-bezier(.2,.75,.25,1)}
+ .case footer:not(.seen) a strong{translate:0 40px}
+ .case footer:not(.seen) a span{translate:0 22px}
+ .case footer.seen a:hover img{transform:scale(1.06)}
 }

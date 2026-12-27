@@ -292,8 +292,11 @@ $('#copyNote').onclick=async()=>{
    list.forEach((el,i)=>{
      const rect=bounds[i],prev=offsets.get(el)||0;
      const top=rect.top-prev;
-     const t=paused||atBottom||el.matches(':focus-within')?1:clamp((h-top)/(h*.31));
-     const d=(1-t)**2, y=gentle?0:innerWidth<900&&el.closest('#about')?d*18:d*Math.min(85,h*.1);
+     const bottom=rect.bottom-prev;
+     const fromBelow=clamp((h-top)/(h*.31));
+     const fromAbove=clamp((bottom-45)/(h*.23));
+     const t=paused||gentle||el.matches(':focus-within')?1:Math.min(atBottom?1:fromBelow,fromAbove);
+     const d=(1-t)**2, y=(fromAbove<fromBelow?-1:1)*d*(innerWidth<900&&el.closest('#about')?18:Math.min(85,h*.1));
      if(offsets.get(el)===y)return;
      offsets.set(el,y);
      el.style.translate=d&&!gentle?((i%2?1:-1)*d*2.3)+'vw '+y+'px':'none';

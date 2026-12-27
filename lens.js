@@ -1,7 +1,7 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  if(!reduced.matches){
-  for(const el of document.querySelectorAll('.filters button')){
+  for(const el of document.querySelectorAll('#work .out a,#work .out button,.filters button,.case .links a,.case .controls button')){
    el.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
     const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -48,12 +48,16 @@
  });
  function animateChapter(section,part,box,done){
   const y=box.top+part.mark.offsetTop;
-  // Finish the whole entrance even if the visitor stops scrolling.
-  if(done||y<innerHeight*.86)section.classList.add('onscreen');
-  else if(y>innerHeight+16)section.classList.remove('onscreen');
-  if(reduced.matches)return;
   const start=box.top+part.first.offsetTop;
   const bottom=box.top+part.last.offsetTop+part.last.offsetHeight;
+  // Rearm only after the text has left the screen. Ignore minor scroll reversals.
+  if(bottom < -8 || y>innerHeight+12){
+   section.classList.remove('onscreen');
+   part.above=bottom<0;
+  }else if((part.above ? bottom>Math.min(90,innerHeight*.15) : y<innerHeight*.86)||done){
+   section.classList.add('onscreen');
+  }
+  if(reduced.matches)return;
   const fill=done?1:clamp((innerHeight*.87-start)/(bottom-start+innerHeight*.24));
 
   section.style.setProperty('--ink',fill);
