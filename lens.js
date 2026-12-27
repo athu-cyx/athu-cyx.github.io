@@ -1,11 +1,20 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ if(!reduced.matches){
+  for(const el of document.querySelectorAll('#work .out a,#work .out button,.filters button,.case .links a,.case .controls button')){
+   el.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--spot',100*x+'% '+100*y+'%');
+    el.style.setProperty('--pull',(x-.5)*9+'px');
+   });
+  }
+ }
  if(!document.body.classList.contains('case'))return;
  const links=[...document.querySelectorAll('aside nav a')];
 
  const sections=[...document.querySelectorAll('article section')];
- const progress=document.createElement('div');progress.className='reading';
- document.body.append(progress);
+ const film=document.querySelector('.film figure');
  const nav=document.querySelector('aside nav');
  const jump=document.createElement('details');
  jump.className='jump';jump.innerHTML='<summary>Explore chapters</summary>';
@@ -18,9 +27,13 @@
   const percent=Math.min(1,Math.max(0,scrollY/end));
   const positions=sections.map(s=>s.getBoundingClientRect().top);
   const done=scrollY>=end-2;
-  progress.style.transform='scaleX('+percent+')';
+  if(film&&!reduced.matches)film.style.setProperty('--travel',Math.min(1,percent*3));
   let current=0;
   positions.forEach((top,i)=>{
+   if(film&&!reduced.matches){
+    const t=Math.min(1,Math.max(0,(innerHeight-top)/(innerHeight*.35)));
+    sections[i].style.setProperty('--rise',1-t);
+   }
    if(top<innerHeight*.4||done)current=i;
    if(top<innerHeight*.96||done)sections[i].classList.add('arrive');
   });
@@ -37,18 +50,11 @@
   const img=document.createElement('img');img.src=new URL(posters[target]+'.jpg',document.currentScript.src);img.alt='';img.loading='lazy';footer.append(img)
  }else footer.classList.add('shield');
  const v=document.querySelector('video');if(!v)return;
- const frame=v.parentElement,bar=document.createElement("div");
- bar.className='bar';
- bar.innerHTML='<button>Play</button><input type="range" aria-label="Recording position" value="0" min="0" max="1000"><button>Full screen</button>';
- frame.after(bar);
- const [play,full]=bar.querySelectorAll('button'),seek=bar.querySelector('input');
+ const play=document.querySelector('.toggle'),full=document.querySelector('.full');
  v.controls=false;
  function start(){if(v.error)v.load();v.play().catch(()=>{play.textContent='Play'})}
-
- v.onplay=()=>play.textContent='Pause';v.onpause=()=>play.textContent='Play';
- v.ontimeupdate=()=>{if(v.duration&&!seek.matches(':active'))seek.value=1000*v.currentTime/v.duration};
- seek.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&v.duration){e.preventDefault();v.currentTime=Math.min(v.duration,Math.max(0,v.currentTime+(e.key==='ArrowRight'?.5:-.5)))}};
- seek.oninput=()=>{if(v.duration)v.currentTime=v.duration*seek.value/1000};
+ v.onplay=()=>play.textContent='Pause';
+ v.onpause=()=>play.textContent='Play';
  full.onclick=async()=>{
   v.controls=true;
   try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else throw Error()}
@@ -58,13 +64,11 @@
  v.addEventListener('webkitendfullscreen',()=>v.controls=false);
  let manual=false;
  play.onclick=()=>{manual=!v.paused;if(manual)v.pause();else start()};
- v.onclick=()=>{if(!v.controls)play.click()};
- if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{
-   if(document.fullscreenElement||v.webkitDisplayingFullscreen)return;
-   if(!entry.isIntersecting){v.pause()}
-   else if(!manual&&!reduced.matches)start()
-  }).observe(frame)
- }else if(!reduced.matches)start()
- queue()
+ function playback(){
+  if(document.hidden)v.pause();
+  else if(!manual&&!reduced.matches)start();
+ }
+ document.addEventListener('visibilitychange',playback);
+ window.addEventListener('pageshow',playback);
+ playback();queue();
 })();

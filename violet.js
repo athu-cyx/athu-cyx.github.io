@@ -102,7 +102,7 @@ const previews=items.map(card=>{
  function syncPreview(){
   const auto=!paused&&!gentle&&(hover||(!navigator.connection?.saveData&&visible));
   const next=!document.hidden&&!card.hidden&&!document.querySelector('dialog[open]')&&(manual??auto);
-  if(wanted===next)return;
+  if(wanted===next&&(!next||!v.paused))return;
   wanted=next;
   if(!next){v.pause();paint();return}
   if(v.error)v.load();
@@ -119,8 +119,10 @@ const previews=items.map(card=>{
   syncPreview();
  },{threshold:[0,.15]});
  watcher.observe(stage);
- stage.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;syncPreview()}};
- stage.onpointerleave=()=>{hover=false;syncPreview()};
+ card.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;syncPreview()}};
+ card.onpointerleave=()=>{hover=false;syncPreview()};
+ card.addEventListener('focusin',()=>{if(card.matches(':focus-within')&&document.activeElement.matches(':focus-visible')){hover=true;syncPreview()}});
+ card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)){hover=false;syncPreview()}});
  button.onclick=()=>{manual=v.paused;syncPreview()};
  card.addEventListener('click',e=>{
   if(e.target.closest('a,button')||window.getSelection()?.toString()||e.ctrlKey||e.metaKey||e.shiftKey)return;
