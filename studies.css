@@ -213,7 +213,7 @@ body .diagonal{display:inline-block;width:.82em;height:.82em;position:relative;v
 .diagonal:after{width:113%;height:1.6px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
 /* Scroll choreography lives inside the chapter so the film stays steady. */
 .case{overflow-x:clip}
-.case article .chapter{--side:1;--drift:0;--ink:1;animation:none}
+.case article .chapter{--side:1;--ink:1;animation:none}
 .case article .chapter:nth-child(even){--side:-1}
 .case article .chapter:before{display:none}
 .case:not(.film) article .chapter:after{display:none}
@@ -229,13 +229,13 @@ body .diagonal{display:inline-block;width:.82em;height:.82em;position:relative;v
 .case .chapter p{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
  .case article .chapter :is(.cue,h2,p){
-  --stride:min(36vw,460px);
-  transform:translate3d(calc(var(--side)*var(--drift)*var(--stride)),calc(24px*var(--drift)),0) rotate(calc(var(--side)*var(--drift)*3deg));
-  opacity:calc(1 - var(--drift));
-  transition:transform .22s cubic-bezier(.15,.74,.29,1),opacity .16s
+  transform:translate3d(calc(var(--side)*105vw),0,0);
+  transition:transform .88s cubic-bezier(.18,.8,.17,1);
  }
- .case article .chapter .cue{--stride:min(18vw,230px)}
- .case article .chapter p{--stride:min(49vw,610px)}
+ .case article .chapter.onscreen :is(.cue,h2,p){transform:translate3d(0,0,0)}
+ .case article .chapter.onscreen h2{transition-delay:.055s}
+ .case article .chapter.onscreen p{transition-delay:.11s}
+ .case article .chapter:not(.onscreen) :is(.cue,h2,p){transition:none}
  .case .chapter p span{color:#a49fb6;transition:color .25s,text-shadow .35s}
  .case .chapter p span.lit{color:color-mix(in srgb,var(--tint) 52%,white)}
  .case .chapter p span.spark{color:var(--tint);text-shadow:0 0 14px color-mix(in srgb,var(--tint) 58%,transparent)}
@@ -247,4 +247,62 @@ body .diagonal{display:inline-block;width:.82em;height:.82em;position:relative;v
 @media(min-width:851px){
  .film article .chapter{isolation:isolate}
  .film article .chapter:after{content:'';display:block;position:absolute;z-index:-1;inset:0 -8%;height:auto;pointer-events:none;background:radial-gradient(ellipse closest-side,#090815a6,transparent);animation:none}
+}
+html:has(body.case){overflow-x:clip}
+.case main{overflow-x:visible}
+.academy .cover{justify-content:center;text-align:center}
+.academy .copy{width:100%;margin-inline:auto}
+.academy .copy p{margin-inline:auto;text-wrap:balance}
+.academy .links{justify-content:center}
+.academy h1{white-space:nowrap;font-size:clamp(48px,10.8vw,175px);line-height:1;letter-spacing:-.078em}
+@media(min-width:851px){
+ .academy figure:after{background:radial-gradient(ellipse at 50% 47%,#090815f2 4%,#090815ce 37%,#09081570 90%),linear-gradient(#090815c4,transparent 30%,#090815a1)}
+ .academy .storygrid{margin-inline:auto;width:min(82%,760px)}
+ .academy .tags{justify-content:center}
+ .academy article .chapter p{max-width:58ch}
+ .academy .copy p{max-width:38ch}
+ .academy .category{font-size:18px}
+}
+@media(max-width:850px){
+ .film header{padding-inline:5%;gap:14px;background:#090815;height:calc(58px + env(safe-area-inset-top))}
+ .film .controls{gap:5px}
+ .film .controls button{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:0;border-color:#ffffff30}
+ .film .toggle:before{content:"";border-left:12px solid var(--tint);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+ .film .toggle.playing:before{width:5px;height:14px;border:0;border-inline:3px solid var(--tint);margin:0}
+ .film .full:before{content:"";width:16px;height:16px;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-size:6px 6px;background-repeat:no-repeat;mask:linear-gradient(white,white) center/12px 12px no-repeat,linear-gradient(white,white);mask-composite:exclude}
+}
+@media(max-width:850px) and (orientation:portrait){
+ .film{--reel:min(69vw,34svh)}
+ .film .screen{top:calc(58px + env(safe-area-inset-top));height:var(--reel);mask-image:linear-gradient(black 68%,transparent)}
+ .film figure:after{background:linear-gradient(transparent 18%,#09081533 32%,#090815 49%)}
+ .film .cover{min-height:0;padding:calc(var(--reel) - 5px) 0 clamp(36px,7svh,64px);text-align:center}
+ .film .copy{margin:auto}
+ .film .category{font:500 14px/1.35 Arial;letter-spacing:.02em}
+ .film .copy h1{font-size:clamp(42px,13vw,80px);margin:12px auto 16px;line-height:1.02}
+ .academy .copy h1{font-size:min(16.6vw,108px)}
+ .film .copy p{margin:auto;text-wrap:balance;font-size:clamp(16px,4.55vw,20px);line-height:1.48}
+ .film .links{justify-content:center;gap:8px;margin:22px auto 0}
+ .film .links a{font-size:14px;padding:11px 13px;justify-content:center}
+ .film .tags{justify-content:center;gap:6px}
+ .film .tags span{font-size:13px;padding:6px 10px}
+ .film .storygrid{padding:24px 0 0;gap:0}
+ .film .jump{border-top:none;margin-top:6px}
+ .film article .chapter{min-height:0;padding:clamp(56px,10svh,104px) 0;scroll-margin-top:calc(var(--reel) + 12px)}
+ .film article .chapter:after{display:none}
+ .film article .chapter h2,.case:not(.film) article .chapter h2{font-size:clamp(30px,8.9vw,48px);line-height:1.08;margin-bottom:14px}
+ .case article .chapter p{font-size:clamp(16px,4.4vw,19px);line-height:1.62}
+ .film figure{background:#090815}
+ .film .storygrid{position:relative;isolation:isolate}
+ .film .storygrid:before{content:'';position:absolute;z-index:-1;inset:-48px -5.55% -30px;background:linear-gradient(transparent,#090815e6 90px,#090815ef 90%,transparent)}
+ .film aside:before{display:none}
+ .film .copy .links a:only-child{min-width:55%}
+ .case article .chapter :is(.cue,h2,p){transition-duration:.68s}
+}
+@media(max-width:355px) and (orientation:portrait){
+ .film .links{display:grid;grid-template-columns:1fr}
+ .film .links a{width:100%}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .academy .copy{width:100%}.academy .copy h1{font-size:min(11vw,19svh)}
+ .academy figure:after{background:#090815be}
 }

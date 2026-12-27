@@ -47,14 +47,15 @@
   return {mark,words,first:paragraphs[0],last:paragraphs.at(-1),lit:-1};
  });
  function animateChapter(section,part,box,done){
-  if(reduced.matches)return;
   const y=box.top+part.mark.offsetTop;
-  const enter=clamp((innerHeight-y)/(innerHeight*.42));
-  const drift=(1-enter)**2;
+  // Finish the whole entrance even if the visitor stops scrolling.
+  if(done||y<innerHeight*.86)section.classList.add('onscreen');
+  else if(y>innerHeight+16)section.classList.remove('onscreen');
+  if(reduced.matches)return;
   const start=box.top+part.first.offsetTop;
   const bottom=box.top+part.last.offsetTop+part.last.offsetHeight;
   const fill=done?1:clamp((innerHeight*.87-start)/(bottom-start+innerHeight*.24));
-  section.style.setProperty('--drift',drift);
+
   section.style.setProperty('--ink',fill);
   const lit=Math.floor(fill*part.words.length);
   if(part.lit===lit)return;
@@ -96,8 +97,8 @@
  const play=document.querySelector('.toggle'),full=document.querySelector('.full');
  v.controls=false;
  function start(){if(v.error)v.load();v.play().catch(()=>{play.textContent='Play'})}
- v.onplay=()=>play.textContent='Pause';
- v.onpause=()=>play.textContent='Play';
+ v.onplay=()=>{play.textContent='Pause';play.classList.add('playing')};
+ v.onpause=()=>{play.textContent='Play';play.classList.remove('playing')};
  full.onclick=async()=>{
   v.controls=true;
   try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else throw Error()}
