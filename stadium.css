@@ -1,0 +1,50 @@
+.reel{position:relative;margin-bottom:16px;overflow:hidden;isolation:isolate;border-radius:14px;background:#e6eaff center/cover no-repeat;cursor:pointer;aspect-ratio:16/11}
+.reel:has([src="chamber.mp4"]){aspect-ratio:42/29}
+.proj .reel video{margin:0;border-radius:0;width:100%;height:100%;display:block;opacity:0;scale:1;transform-origin:var(--mx,50%) var(--my,50%);transition:transform 800ms cubic-bezier(.18,.72,.21,1),transform-origin .48s ease-out,opacity .28s}
+.proj .running video{opacity:1;transform:scale(1.035)}
+@media(hover:hover) and (pointer:fine){
+ .proj .running:hover video{transform:scale(1.22)}
+ .reel.running:not(:hover) .toggle{opacity:0}
+}
+.toggle{position:absolute;right:10px;bottom:10px;border-radius:50%;width:44px;height:44px;min-height:0;display:grid;place-items:center;background:#07112bd6;border:1px solid #ffffff91;padding:0;transition:opacity .24s}
+.toggle:before{content:'';border:7px solid transparent;border-left:11px solid #fff;border-right:0;margin-left:3px}
+.running .toggle:before{height:14px;width:5px;border:solid white;border-width:0 3px;margin:0}
+.reel .toggle:focus-visible{opacity:1!important;outline:3px solid #1942ff}
+#play{background:#eff2ff;overflow:clip}
+#play h2{margin:0 0 12px;letter-spacing:-.07em}
+#play .w{max-width:1090px}
+.arena{margin-top:32px;border-radius:28px;overflow:hidden;color:white;background:#091335;box-shadow:0 30px 56px -30px #14298fa3;transform:perspective(1100px) translateY(calc(50px * (1 - var(--arrival,1)))) rotateX(calc(12deg * (1 - var(--arrival,1)))) scale(calc(.9 + var(--arrival,1)*.1));transform-origin:center top}
+.board,.actionsGame,.actionsGame>div,#dots{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.board{padding:18px 4%;font-size:clamp(14px,2vw,20px);font-variant-numeric:tabular-nums}
+#score{color:#b7ff75}
+#dots{gap:6px}
+#dots i{width:12px;height:12px;border-radius:50%;background:#364676}
+#dots .hit{background:#b7ff75;box-shadow:0 0 10px #b7ff7555}
+#dots .miss{background:#ff807f}
+.pitch{position:relative}
+#field{width:100%;height:auto;display:block}
+#play #goal{position:absolute;inset:28% 11% 37%;margin:0;gap:3%}
+#play #goal button{min-height:0;padding:0;align-self:stretch;display:grid;place-items:center;color:white;text-shadow:0 1px 4px #041033;font-size:clamp(13px,2.6vw,21px);background:#06143b45;border:2px dashed #fff8;border-radius:16px;box-shadow:inset 0 0 26px #8ccfff25;transition:background .2s,opacity .2s}
+#play #goal button:hover,#play #goal button:focus-visible{background:#134bffc4;border-color:#c7ff8a}
+#play .shooting #goal button,#play .complete #goal button{opacity:0;pointer-events:none}
+.actionsGame{padding:18px 4%;font-size:16px}
+.actionsGame button{white-space:nowrap;background:#263760;border:0;font-size:14px}
+#play #scout{background:#b7ff75;color:#10224b}
+#play #scout:disabled{opacity:.55}
+#call{line-height:1.3}
+@media(max-width:650px){
+ #play .w{padding-inline:3.5vw}
+ #play h2,#play .w>p{margin-inline:2vw}
+ .arena{border-radius:18px;margin-top:20px}
+ #dots{gap:4px}#dots i{width:8px;height:8px}
+ .board{padding:13px 4%}
+ .actionsGame{display:grid;grid-template-columns:1fr;padding:12px 4% 16px}
+ .actionsGame button{flex:1}
+ #call{font-size:15px;min-height:2.6em}
+ #play #goal button{border-radius:9px;border-width:1px}
+}
+@media(prefers-reduced-motion:reduce){.arena,.proj .reel video,.proj .running:hover video{transform:none;transition:none}}
+#play #goal button{position:relative;overflow:visible}
+#goal button span{position:absolute;bottom:calc(100% + .45em);background:#091335;padding:.1em .6em;border-radius:1em;line-height:1.1}
+#play #goal button:hover{background:#134bff44}
+@media(max-width:480px){#goal button span{bottom:calc(100% + 4px);font-size:12px}}
