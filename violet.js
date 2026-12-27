@@ -123,7 +123,11 @@ const previews=items.map(card=>{
  card.onpointerleave=()=>{hover=false;syncPreview()};
  card.addEventListener('focusin',()=>{if(card.matches(':focus-within')&&document.activeElement.matches(':focus-visible')){hover=true;syncPreview()}});
  card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)){hover=false;syncPreview()}});
- button.onclick=()=>{manual=v.paused;syncPreview()};
+ button.onclick=()=>{
+  manual=v.paused;
+  if(manual&&!visible)stage.scrollIntoView({block:'center',behavior:gentle||paused?'instant':'smooth'});
+  syncPreview();
+ };
  card.addEventListener('click',e=>{
   if(e.target.closest('a,button')||window.getSelection()?.toString()||e.ctrlKey||e.metaKey||e.shiftKey)return;
   stage.click();

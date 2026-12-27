@@ -5,7 +5,7 @@
 #work .out .visit{background:transparent;color:white}
 #work .out .visit:hover{color:#111}
 #work .out .preview{min-width:80px}
-#work .gallery .stage:after,#work .gallery .running .stage:after{content:'↗';font-size:22px;opacity:1;transition:background .25s,color .25s}
+#work .gallery .stage:after,#work .gallery .running .stage:after{content:'↗︎';font-size:22px;opacity:1;transition:background .25s,color .25s}
 #work .gallery .stage:hover:after{background:var(--tint);color:#0c0a1a}
 .case{margin:0;background:radial-gradient(ellipse 65% 520px at 80% 220px,color-mix(in srgb,var(--tint) 14%,transparent),transparent),#0b0915;color:#faf9ff;font:17px/1.6 Arial,sans-serif;--rule:#ffffff22}
 .case *{box-sizing:border-box}
@@ -135,8 +135,8 @@
  .film h1{font-size:clamp(44px,12.5vw,84px)}
  .film aside>nav{display:none}
  .film article section{min-height:97svh;padding:38svh 0 10svh;scroll-margin-top:0}
- .film article section{background:linear-gradient(transparent 16%,#090815ed 35%,#090815ec 88%,transparent)}
- .film aside{background:#090815e6}
+
+
  .film article h2{font-size:clamp(32px,8vw,52px)}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -169,3 +169,50 @@
  }
  :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):active{scale:.95}
 }
+/* Keep the film visible between chapters and shade text across the full width. */
+@media(max-width:850px){
+ .film :is(aside,article section){position:relative;isolation:isolate}
+ .film article section:after,.film aside:before{
+  content:'';display:block;position:absolute;z-index:-1;inset:calc(min(36svh,290px) - 100px) -5.55% 0;
+  width:auto;height:auto;pointer-events:none;animation:none!important;
+  background:linear-gradient(transparent,#090815e8 94px,#090815dc 82%,transparent)
+ }
+ .film aside:before{inset:-72px -5.55%;background:linear-gradient(transparent,#090815f2 70px,#090815f2 calc(100% - 70px),transparent)}
+ .film .screen{mask-image:linear-gradient(black 60%,transparent)}
+ .film .cover{padding-top:min(33svh,74vw)}
+ .film .links a{font-size:14px;padding-inline:13px}
+ .film .category{font-size:15px}
+ .film header{padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+ .film header a{display:flex;align-items:center;min-height:44px}
+ .film article section{padding-top:min(38svh,290px)}
+}
+@media(max-width:600px){
+ #work .gallery .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ #work .gallery .out :is(button,a){
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:44px;width:100%;margin:0;padding:8px 5px;line-height:1.25;font-size:14px
+ }
+ #work .gallery .out .expand{border:1px solid #ffffff36}
+ #work .gallery .out:has(>:nth-child(5)) .study{grid-column:1/-1}
+ #work .gallery .out a[href*="paper-generator"]{font-size:13px}
+ #work .filters button{min-height:44px}
+ #work .gallery .stage{scroll-margin-top:68px}
+ #work .gallery article h3 a{text-decoration:none}
+ #work .gallery .out :is(button,a):active{background:var(--tint);color:#0b0915}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+ .film .screen{inset:0;height:100%;mask-image:none}
+ .film figure:after{background:linear-gradient(90deg,#090815 0%,#090815f2 34%,#090815d4 56%,#09081533 95%)}
+ .film .cover{display:block;padding:8svh 0;min-height:calc(100svh - 64px)}
+ .film .copy,.film .storygrid{width:60%}
+ .film h1{font-size:min(7vw,13svh)}
+ .film .copy p{font-size:16px}
+ .film .links{margin-top:14px;gap:6px}
+ .film .links a{font-size:13px;padding:8px 10px}
+ .film article section{padding:12svh 0;scroll-margin-top:60px}
+ .film article section:after,.film aside:before{display:none}
+}
+body .diagonal{display:inline-block;width:.82em;height:.82em;position:relative;vertical-align:baseline;flex:none;margin-inline-start:.24em;color:inherit;letter-spacing:0}
+.diagonal:before,.diagonal:after{content:"";position:absolute;right:7%;top:8%;box-sizing:border-box}
+.diagonal:before{width:78%;height:78%;border-top:1.6px solid;border-right:1.6px solid}
+.diagonal:after{width:113%;height:1.6px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
