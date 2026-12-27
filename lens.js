@@ -20,20 +20,63 @@
  jump.className='jump';jump.innerHTML='<summary>Explore chapters</summary>';
  jump.append(nav.cloneNode(true));nav.after(jump);
  jump.querySelectorAll('a').forEach(a=>a.onclick=()=>jump.open=false);
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const parts=sections.map((section,i)=>{
+  const title=section.querySelector('h2');
+  const words=[];
+  const mark=document.createElement('div');
+  mark.className='cue';mark.setAttribute('aria-hidden','true');
+  mark.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span><i></i></span>';
+  section.prepend(mark);
+  const tail=document.createElement('em');
+  const label=title.textContent.split(' ');
+  tail.textContent=label.pop();
+  title.replaceChildren(label.join(' ')+' ',tail);
+  const paragraphs=[...section.querySelectorAll('p')];
+  for(const p of paragraphs){
+   const fragment=document.createDocumentFragment();
+   for(const token of p.textContent.split(/(\s+)/)){
+    if(!token.trim()){fragment.append(token);continue}
+    const word=document.createElement('span');
+    word.textContent=token;
+    words.push(word);fragment.append(word);
+   }
+   p.replaceChildren(fragment);
+  }
+  section.classList.add('chapter');
+  return {mark,words,first:paragraphs[0],last:paragraphs.at(-1),lit:-1};
+ });
+ function animateChapter(section,part,box,done){
+  if(reduced.matches)return;
+  const y=box.top+part.mark.offsetTop;
+  const enter=clamp((innerHeight-y)/(innerHeight*.42));
+  const drift=(1-enter)**2;
+  const start=box.top+part.first.offsetTop;
+  const bottom=box.top+part.last.offsetTop+part.last.offsetHeight;
+  const fill=done?1:clamp((innerHeight*.87-start)/(bottom-start+innerHeight*.24));
+  section.style.setProperty('--drift',drift);
+  section.style.setProperty('--ink',fill);
+  const lit=Math.floor(fill*part.words.length);
+  if(part.lit===lit)return;
+  const a=Math.max(0,Math.min(part.lit,lit)-3);
+  const b=Math.min(part.words.length,Math.max(part.lit,lit)+1);
+  for(let k=a;k<b;k++){
+   part.words[k].className=k>=lit?'':k>=lit-3&&fill<1?'spark':'lit';
+  }
+  part.lit=lit;
+ }
  let raf=0;
  function render(){
   raf=0;
   const end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const percent=Math.min(1,Math.max(0,scrollY/end));
-  const positions=sections.map(s=>s.getBoundingClientRect().top);
+  const positions=sections.map(s=>s.getBoundingClientRect());
   const done=scrollY>=end-2;
   if(film&&!reduced.matches)film.style.setProperty('--travel',Math.min(1,percent*3));
   let current=0;
-  positions.forEach((top,i)=>{
-   if(film&&!reduced.matches){
-    const t=Math.min(1,Math.max(0,(innerHeight-top)/(innerHeight*.35)));
-    sections[i].style.setProperty('--rise',1-t);
-   }
+  positions.forEach((box,i)=>{
+   const top=box.top;
+   animateChapter(sections[i],parts[i],box,done);
    if(top<innerHeight*.4||done)current=i;
    if(top<innerHeight*.96||done)sections[i].classList.add('arrive');
   });
