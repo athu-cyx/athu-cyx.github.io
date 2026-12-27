@@ -89,90 +89,63 @@ menu.querySelectorAll('a').forEach((a,i)=>{
 [menu,player].forEach(d=>d.addEventListener('click',e=>{
  if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()
 }));
-let active=null;
 const items=[...document.querySelectorAll('.gallery article')];
-function stop(){
- if(!active)return;
- const card=active;
- active=null;
- const video=card.querySelector('video');
- video.pause();
- if(video.readyState)video.currentTime=0;
- card.classList.remove('running');
- card.querySelector('.preview').setAttribute('aria-pressed','false');card.querySelector('.preview').textContent='Play';
- card.style.removeProperty('--pan-x');
- card.style.removeProperty('--pan-y');
-}
-async function play(card){
- if(card===active||player.open||menu.open)return;
- stop();
- active=card;
- const v=card.querySelector('video');
- v.muted=true;
- if(v.error)v.load();
- try{
-  await v.play();
-  if(active!==card){v.pause();return}
-  const show=()=>{if(active===card&&!v.paused)card.classList.add('running')};
-  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(show);else show();
-  card.querySelector('.preview').setAttribute('aria-pressed','true');card.querySelector('.preview').textContent='Pause'
- }catch(e){if(active===card&&v.paused)stop()}
-}
-const touch=matchMedia('(max-width:760px),(hover:none)');
-let prior=null,queued=false;
-function autoplay(){
- queued=false;
- if(!touch.matches||paused||gentle||document.hidden||document.querySelector('dialog[open]'))return;
- let best=null,dist=Infinity;
- for(const card of items){
-  const r=card.querySelector('.stage').getBoundingClientRect();
-  const d=Math.abs(r.top+r.bottom-innerHeight-62);
-  if(r.height && Math.min(r.bottom,innerHeight)-Math.max(r.top,62)>=Math.min(r.height,innerHeight-62)*.55&&d<dist){best=card;dist=d}
+const previews=items.map(card=>{
+ const stage=card.querySelector('.stage'),v=stage.querySelector('video'),button=card.querySelector('.preview');
+ let visible=false,hover=false,manual=null,wanted=false;
+ function paint(){
+  const running=!v.paused;
+  card.classList.toggle('running',running);
+  button.setAttribute('aria-pressed',String(running));
+  button.textContent=running?'Pause':'Play';
  }
- if(prior===best)return;
- prior=best;
- if(best)play(best);else stop()
-}
-function queue(){if(!queued){queued=true;requestAnimationFrame(autoplay)}}
-for(const e of ['scroll','resize','pageshow'])addEventListener(e,queue,{passive:true});
-document.addEventListener('visibilitychange',()=>{prior=null;queue()});
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{prior=null;queue()}));
-const watch=new IntersectionObserver(entries=>{
- for(const e of entries){
-  if(!e.isIntersecting){if(e.target===active){prior=null;stop()};continue}
-  const v=e.target.querySelector('video');
-  if(v.preload==='none'&&!navigator.connection?.saveData)v.preload='metadata'
+ function syncPreview(){
+  const auto=!paused&&!gentle&&(hover||(!navigator.connection?.saveData&&visible));
+  const next=!document.hidden&&!card.hidden&&!document.querySelector('dialog[open]')&&(manual??auto);
+  if(wanted===next)return;
+  wanted=next;
+  if(!next){v.pause();paint();return}
+  if(v.error)v.load();
+  v.muted=true;
+  v.play().catch(()=>{if(v.paused){wanted=false;paint()}});
  }
-});
-items.forEach(card=>{
- const stage=card.querySelector('.stage'),video=card.querySelector('video');
- watch.observe(card);
- video.addEventListener('error',()=>{if(active===card)stop()});
- card.onpointerenter=e=>{if(e.pointerType==='mouse'&&!touch.matches&&!paused)play(card)};
- card.onpointerleave=e=>{if(e.pointerType==='mouse'&&!touch.matches&&active===card)stop()};
- card.querySelector('.preview').onclick=()=>active===card?stop():play(card);
+ v.addEventListener('playing',paint);
+ v.addEventListener('pause',paint);
+ v.addEventListener('error',()=>{wanted=false;paint()});
+ const watcher=new IntersectionObserver(entries=>{
+  const entry=entries[entries.length-1];
+  visible=entry.intersectionRatio>=.15;
+  if(!entry.isIntersecting){hover=false;if(manual===true)manual=null}
+  syncPreview();
+ },{threshold:[0,.15]});
+ watcher.observe(stage);
+ stage.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;syncPreview()}};
+ stage.onpointerleave=()=>{hover=false;syncPreview()};
+ button.onclick=()=>{manual=v.paused;syncPreview()};
  card.addEventListener('click',e=>{
   if(e.target.closest('a,button')||window.getSelection()?.toString()||e.ctrlKey||e.metaKey||e.shiftKey)return;
   stage.click();
  });
  card.querySelector('.expand').onclick=()=>{
-   const pos=video.currentTime;
-   stop();
-   full.src=video.src;full.poster=video.poster;full.currentTime=pos;
-   player.setAttribute('aria-label',card.querySelector('h3').textContent+' recording');
-   player.showModal();full.play().catch(()=>{})
+  full.src=v.src;full.poster=v.poster;full.currentTime=v.currentTime;
+  player.setAttribute('aria-label',card.querySelector('h3').textContent+' recording');
+  player.showModal();full.play().catch(()=>{})
  };
+ motion.addEventListener('click',()=>{manual=null;syncPreview()});
+ return syncPreview;
 });
+function refresh(){previews.forEach(fn=>fn())}
+const dialogs=new MutationObserver(refresh);
+document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
 player.querySelector('button').onclick=()=>player.close();
 player.onclose=()=>{full.pause();full.removeAttribute('src');full.load()};
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
- prior=null;stop();
  for(const el of b.parentElement.children)el.setAttribute('aria-pressed',el===b);
  items.forEach(card=>card.hidden=b.textContent!=='All'&&!card.dataset.topics.split(' ').includes(b.textContent));
- window.dispatchEvent(new Event('resize'))
+ refresh();window.dispatchEvent(new Event('resize'))
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();full.pause()}});
-$('#orbit').addEventListener('explore',stop);open.addEventListener('click',stop);motion.addEventListener('click',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)full.pause();refresh()});
+window.addEventListener('pageshow',refresh);
 })();
 ;
 (()=>{
