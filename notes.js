@@ -9,7 +9,7 @@ const pages=[
 ];
 const deck=document.querySelector('#deck'), live=deck.querySelector('span'), count=document.querySelector('#index');
 const fmt=n=>String(n).padStart(2,'0'),size=pages.length;
-let pos=0,drag=null,busy=false;
+let queued=0,pos=0,drag=null,busy=false;
 const svg=(d,c='')=>'<svg aria-hidden="true" class="'+c+'" viewBox="0 0 94 60" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';
 function render(dir=1){
  deck.querySelectorAll('.memoLeaf').forEach(n=>n.remove());
@@ -32,23 +32,25 @@ async function turn(dir){
  busy=true;
  const top=deck.lastChild,under=top.previousElementSibling;
  if(!still.matches){
-  const timing={duration:dir?440:210,easing:'cubic-bezier(.2,.72,.22,1)',fill:'forwards'};
+  const timing={duration:dir?320:160,easing:'cubic-bezier(.2,.72,.22,1)',fill:'forwards'};
   under.animate([{transform:'rotate(6deg)'},{transform:dir?'rotate(-3deg)':'rotate(6deg)'}],timing);
-  await top.animate([{transform: getComputedStyle(top).transform,opacity:1},{transform:dir?'translate('+(-dir*102)+'%,-18%) rotate('+(-dir*28)+'deg) rotateY('+(dir*64)+'deg)':'rotate(-3deg)',opacity:dir?0:1}],timing).finished;
+  await top.animate([{transform: getComputedStyle(top).transform,opacity:1},{transform:dir?'translate('+(-dir*102)+'%,-18%) rotate('+(-dir*28)+'deg) rotateY('+(dir*64)+'deg)':'rotate(-3deg)',opacity:dir?0:1}],timing).finished.catch(()=>{});
  }
  pos=(pos+dir+size)%size;render();busy=false;
+ if(queued){const next=queued;queued=0;go(next)}
 }
-function go(d){if(!drag&&!busy){render(d);turn(d)}}
+function go(d){if(drag)return;if(busy){queued=d;return}render(d);turn(d)}
 document.querySelectorAll('#notes button').forEach((b,i)=>b.onclick=()=>go(i?1:-1));
 deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
 deck.onpointerdown=e=>{
- if(busy||drag||!e.isPrimary||e.button!==0)return;
- deck.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0,started:e.timeStamp};
+ if(drag||!e.isPrimary||e.button!==0)return;
+ if(e.isTrusted)deck.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0,started:e.timeStamp};
 };
 deck.onpointermove=e=>{
  if(drag?.id!==e.pointerId)return;
  const x=e.clientX-drag.x,y=e.clientY-drag.y;
  if(!drag.dir&&Math.abs(y)>Math.abs(x)&&Math.abs(y)>7){drag=null;return}
+ if(busy)return;
  if(Math.abs(x)>6){
   const d=x<0?1:-1;
   if(d!==drag.dir){drag.dir=d;render(d)}
@@ -66,6 +68,7 @@ deck.onpointerup=e=>{
  const threshold = Math.min(48,deck.offsetWidth*.115);
  const flick = elapsed < 260 && Math.abs(x) >= 18;
  const step = Math.abs(x)>=threshold || flick ? Math.sign(-x) : 0;
+ if(busy){if(step)queued=step;return}
  if(step&&step!==d)render(step);
  turn(step);
 };
