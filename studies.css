@@ -142,27 +142,27 @@
 @media(prefers-reduced-motion:no-preference){
  .film article section.arrive{animation:none}
  .film .copy>*{animation:floatIn .85s cubic-bezier(.22,.75,.25,1) both}
- .film .copy h1{animation-delay:.08s}.film .copy p{animation-delay:.16s}.film .copy .links{animation-delay:.24s}
+ .film .copy h1{animation-delay:.08s}.film .copy p{animation-delay:.16s}.film .copy .links{animation-delay:.24s;animation-fill-mode:backwards}
  @keyframes floatIn{from{opacity:0;transform:translateY(24px);clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -12%)}}
  body:not(.still) #work .gallery article .stage video{transition:scale .78s cubic-bezier(.17,.76,.22,1)!important}
  body:not(.still) #work .gallery h3 a{transition:color .4s}
- :is(#work .out,.filters,.case .links,.case .controls) :is(a,button){
+ .filters :is(a,button){
   isolation:isolate;position:relative;overflow:hidden;transition:translate .38s cubic-bezier(.18,.88,.3,1.5),box-shadow .4s,background .35s,color .3s,scale .3s
  }
- :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):after{
+ .filters :is(a,button):after{
   content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(112deg,transparent 29%,#fff9,transparent 68%);translate:-125% 0
  }
  @media(hover:hover){
   body:not(.still) #work .gallery article.running:is(:hover,:focus-within) .stage video{scale:1.065}
   body:not(.still) #work .gallery article:hover h3 a{color:var(--tint)}
-  body:not(.still) :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):is(:hover,:focus-visible){
+  body:not(.still) .filters :is(a,button):is(:hover,:focus-visible){
    translate:var(--pull,0px) -4px;scale:1.045;color:#090815!important;
    background:radial-gradient(circle at var(--spot,50% 50%),white,var(--tint,#c4b3ff) 130%)!important;
    box-shadow:0 9px 28px color-mix(in srgb,var(--tint,#bdaaff) 30%,transparent)
   }
-  body:not(.still) :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):hover:after{translate:125% 0;transition:translate .68s ease}
+  body:not(.still) .filters :is(a,button):hover:after{translate:125% 0;transition:translate .68s ease}
  }
- :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):active{scale:.95}
+ .filters :is(a,button):active{scale:.95}
 }
 /* Keep the film visible between chapters and shade text across the full width. */
 @media(max-width:850px){
@@ -305,4 +305,85 @@ html:has(body.case){overflow-x:clip}
 @media(orientation:landscape) and (max-height:500px){
  .academy .copy{width:100%}.academy .copy h1{font-size:min(11vw,19svh)}
  .academy figure:after{background:#090815be}
+}
+/* Centre each project on the same reading axis. */
+.case main,.case footer{text-align:center}
+.case .cover{justify-content:center}
+.case:not(.film) .cover{display:flex;flex-direction:column;gap:clamp(30px,6svh,74px)}
+.case .cover .copy{width:100%;margin-inline:auto}
+.case .copy p,.case .chapter p,.case .chapter h2{margin-inline:auto;text-wrap:pretty}
+.case .copy p,.case .chapter h2{text-wrap:balance}
+.case .cover h1{margin-inline:auto}
+.case .diagram{width:min(100%,580px);background:none;padding:0;gap:4px}
+.case .diagram :is(strong,div){border:none;border-radius:0;padding:0}
+.case .storygrid{display:block;margin-inline:auto;width:min(100%,780px)}
+.case aside{position:static}
+.case .storygrid .tags{display:flex;align-items:center;justify-content:center;gap:8px 20px}
+.case .storygrid .tags span{padding:0;background:none;border:none;color:var(--tint);font-size:14px;line-height:1.6}
+.case .chapter .cue{justify-content:center;gap:16px}
+.case .chapter .cue span{width:clamp(72px,12vw,148px)}
+.case .chapter .cue:before{content:'';width:clamp(72px,12vw,148px);height:1px;background:linear-gradient(90deg,transparent,var(--tint))}
+.case .chapter .cue span{background:linear-gradient(90deg,var(--tint),transparent)}
+.case .chapter .cue span:before{background:var(--tint)}
+.case article .chapter h2{max-width:24ch}
+.case article .chapter p{max-width:54ch;line-height:1.68}
+.case .chapter p span:not(.lit,.spark){color:#bdb9ce}
+.case .storygrid nav a{translate:none;text-wrap:balance}
+.case footer a{border-radius:0;padding:38px 0;align-items:center;gap:10px;min-height:0;background:transparent;overflow:visible}
+.case footer a strong{font-size:clamp(30px,5.2vw,72px);line-height:1.15}
+.case footer img,.case footer .shield:after{inset:50% auto auto 50%;translate:-50% -50%;width:min(55%,390px);z-index:-1;opacity:.16;box-shadow:none;mask-image:radial-gradient(ellipse,#000,transparent 70%);pointer-events:none}
+.case footer{overflow:hidden;padding:30px 0 60px}
+@media(min-width:851px){
+ .film:not(.academy) .cover h1,.case:not(.film) .cover h1{font-size:clamp(64px,8.3vw,142px);text-wrap:balance}
+ .case .cover .copy p{max-width:39ch}
+ .film:not(.academy) figure:after{background:radial-gradient(ellipse at center,#080715f5 5%,#080715dc 41%,#08071545 86%),linear-gradient(#080715c4,transparent 26%,transparent 70%,#080715b8)}
+ .case aside>nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}
+ .case aside>nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+}
+@media(orientation:landscape) and (max-width:850px){
+ .film:not(.academy) figure:after{background:radial-gradient(ellipse,#090815f2,#09081590)}
+ .film .cover{padding:30px 0}
+ .film .copy h1{font-size:min(8.4vw,14svh)}
+}
+/* Text links retain a generous touch area, with no filled hover surface. */
+.case .cover .links,#work .gallery .out{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px clamp(18px,2.3vw,36px)
+}
+.case .cover .links a,#work .gallery .out :is(a,button){
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ width:auto;min-width:0;min-height:44px;padding:8px 0;margin:0;
+ color:inherit!important;background:none!important;border:none!important;border-radius:0;
+ box-shadow:none;text-decoration:none;font:500 16px/1.3 Arial;gap:.25em;overflow:visible;
+ -webkit-tap-highlight-color:transparent
+}
+.case .cover .links a:first-child,#work .gallery .out a.study{color:var(--tint)!important}
+.case .cover .links a:after,#work .gallery .out :is(a,button):after{
+ content:'';position:absolute;bottom:6px;left:0;right:0;height:1px;pointer-events:none;
+ background:currentColor;opacity:.48;transform-origin:left;transform:scaleX(.32)
+}
+.case .cover .links a:is(:hover,:focus-visible,:active):after,#work .gallery .out :is(a,button):is(:hover,:focus-visible,:active):after{transform:scaleX(1);opacity:1}
+.case .cover .links a:is(:hover,:focus-visible,:active) .diagonal,#work .gallery .out a:is(:hover,:focus-visible,:active) .diagonal,.case footer a:hover .diagonal{translate:3px -3px}
+.case .cover .links a:focus-visible,#work .gallery .out :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.case .cover .links .diagonal,#work .gallery .out .diagonal{font-size:.88em}
+#work .gallery article :is(h3,p){text-align:center;margin-inline:auto}
+#work .gallery .out :is(a,button){font-size:14px}
+#work .gallery .out{gap:0 20px}
+@media(prefers-reduced-motion:no-preference){
+ .case .links a:after,#work .gallery .out :is(a,button):after,.case .diagonal,#work .gallery .diagonal{transition:transform .42s cubic-bezier(.2,.7,.16,1),opacity .3s,translate .32s}
+}
+@media(max-width:600px){
+ .case .cover .links{gap:0 20px;margin-top:16px}
+ .case .cover .links a{font-size:15px}
+ .case .cover .links:has(a:nth-child(3)){column-gap:17px}
+ .case .cover .links:has(a:nth-child(3)) a{font-size:14px}
+ .case .storygrid .tags{gap:6px 16px}
+ .case article .chapter p{line-height:1.6;text-wrap:pretty}
+ #work .gallery .out{gap:0 17px}
+}
+#work .gallery article>div{align-items:center;text-align:center} #work .gallery .out{color:#faf9ff} #work .gallery .out .preview{min-width:44px}
+.film .controls button{border:0;background:none;backdrop-filter:none;box-shadow:none;padding-inline:10px}
+.film .controls button:hover{color:var(--tint)}
+@media(min-width:851px){
+ .academy figure:after{background:radial-gradient(ellipse at 50% 50%,#090815f5 9%,#090815e5 40%,#09081575 84%),linear-gradient(#090815bd,transparent 29%,#090815a1)}
+ .film .controls button{min-width:64px;transition:color .24s}
 }

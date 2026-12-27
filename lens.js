@@ -1,7 +1,7 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  if(!reduced.matches){
-  for(const el of document.querySelectorAll('#work .out a,#work .out button,.filters button,.case .links a,.case .controls button')){
+  for(const el of document.querySelectorAll('.filters button')){
    el.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
     const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
