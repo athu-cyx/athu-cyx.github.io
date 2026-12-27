@@ -7,9 +7,6 @@
 #work .out .preview{min-width:80px}
 #work .gallery .stage:after,#work .gallery .running .stage:after{content:'↗';font-size:22px;opacity:1;transition:background .25s,color .25s}
 #work .gallery .stage:hover:after{background:var(--tint);color:#0c0a1a}
-body:not(.still) #work .gallery .stage video{translate:none;transform:scale(1);transition:transform .75s cubic-bezier(.21,.75,.25,1),border-radius .4s;transform-origin:var(--focus,50% 50%);pointer-events:none}
-body:not(.still) #work .gallery .running .stage video{transform:scale(1.14)}
-@media(hover:hover) and (pointer:fine){body:not(.still) #work .gallery .running .stage:hover video{transform:scale(1.54)}}
 .case{margin:0;background:radial-gradient(ellipse 65% 520px at 80% 220px,color-mix(in srgb,var(--tint) 14%,transparent),transparent),#0b0915;color:#faf9ff;font:17px/1.6 Arial,sans-serif;--rule:#ffffff22}
 .case *{box-sizing:border-box}
 .case :is(header,main,footer){width:min(90%,1410px);margin:auto}
@@ -27,12 +24,7 @@ body:not(.still) #work .gallery .running .stage video{transform:scale(1.14)}
 .case .links a,.case .tags span,.case button{padding:10px 17px;border:1px solid #ffffff40;border-radius:40px;font:15px/1.35 Arial}
 .case .links a:first-child,.case button[aria-pressed=true]{background:var(--tint);color:#0c0a1a}
 .case figure{margin:0;min-width:0}
-.case .screen{overflow:hidden;position:relative;background:linear-gradient(130deg,var(--tint),#292043);padding:3%;border-radius:20px;box-shadow:0 35px 90px #0005}
-.case video{display:block;width:100%;aspect-ratio:16/11;object-fit:contain;background:#090915;border-radius:10px}
 .case figcaption{font-size:14px;color:#bcb7ce;margin-top:14px}
-.case .viewport{border-radius:10px;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:zoom-in}
-.case .viewport video{transform-origin:var(--focus,50% 50%);transition:transform .62s cubic-bezier(.2,.8,.25,1);border-radius:0;pointer-events:none}
-.case .magnify video{transform:scale(1.65)}
 .case .bar{display:flex;align-items:center;gap:8px;margin-top:12px}
 .case button{cursor:pointer;background:#181527;color:white;min-height:44px;font-size:14px;padding:8px 14px}
 .case button:hover{border-color:var(--tint)}
@@ -53,16 +45,11 @@ body:not(.still) #work .gallery .running .stage video{transform:scale(1.14)}
 @media(max-width:850px){
 .case header{height:64px}.case .cover,.case .storygrid{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:36px 0}
 .case h1{font-size:clamp(40px,11vw,75px);margin:10px 0 16px}.case aside{position:static}.case nav{display:none}.case .links{margin-top:18px}.case .links a{font-size:14px;padding:9px 13px}
-.case section{padding-bottom:36px}.case .screen{border-radius:13px}.case button{font-size:13px;padding:7px 10px}.case .bar{gap:5px}
+.case section{padding-bottom:36px}.case button{font-size:13px;padding:7px 10px}.case .bar{gap:5px}
 }
 @media(prefers-reduced-motion:no-preference){.case .cover{animation:enter .75s both}.case section.arrive{animation:enter .6s both}@keyframes enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
-@media(prefers-reduced-motion:reduce){.case .viewport video{transition:none}body:not(.still) #work .gallery .stage video{transform:none!important}}
 .case video:fullscreen{pointer-events:auto;object-fit:contain;transform:none}
 .case .reading{position:fixed;z-index:10;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#8662ff,var(--tint));box-shadow:0 0 14px var(--tint);transform-origin:left;pointer-events:none}
-.case .viewport.locked{touch-action:pinch-zoom}
-.case .viewport.locked:after{content:'1.65×';position:absolute;bottom:8%;right:7%;font:bold 12px Arial;border-radius:4em;padding:6px 10px;background:#07061ad9;color:white;pointer-events:none}
-.case .screen{isolation:isolate}
-.case .screen:before{content:'';inset:0;position:absolute;background:linear-gradient(120deg,transparent 32%,#ffffff7a 48%,transparent 64%);z-index:-1}
 .case .bar button{touch-action:manipulation}
 .case .bar input{height:38px;min-width:0}
 .case .jump{display:none}
@@ -84,14 +71,13 @@ body:not(.still) #work .gallery .running .stage video{transform:scale(1.14)}
  .case footer a{min-height:148px;padding-right:31%}
  .case footer img,.case footer .shield:after{width:35%;top:30%;right:-8%}
  .case footer strong{font-size:clamp(23px,6.5vw,40px)}
- .case .bar{display:grid;grid-template-columns:1fr 1fr 1.45fr;margin:4px 0 0}
+ .case .bar{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 0}
  .case .bar input{grid-column:1/-1;grid-row:1;width:100%;margin:0}
  .case .bar button{padding-inline:4px}
  .case .cover{gap:22px}
  .case .links a{min-height:44px;display:flex;align-items:center}
 }
 @media(prefers-reduced-motion:no-preference){
- .case .screen:before{animation:glint 8s ease infinite}
  .case section.arrive:after{animation:lineIn .85s ease-out both}
  .case .diagram>span{animation:signal 2s infinite}
  .case .diagram>span:nth-of-type(2){animation-delay:1s}
@@ -102,3 +88,13 @@ body:not(.still) #work .gallery .running .stage video{transform:scale(1.14)}
  @keyframes lineIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
  @keyframes signal{50%{transform:translateY(5px);text-shadow:0 0 10px var(--tint)}}
 }
+/* All camera motion is part of the recording. */
+.case .screen,.case video,#work .gallery article .stage,#work .gallery article .stage video{
+ display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;
+ background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;
+ transform:none!important;translate:none!important;transition:none!important
+}
+#work .gallery article .stage video{position:static;pointer-events:none}
+#work .gallery article .stage:before,#work .gallery .running .stage:after{display:none!important}
+.case video{cursor:pointer;object-fit:contain}
+#player,#orbit #showreel,body:not(.still) #work .gallery .running .stage{border:0;box-shadow:none;border-radius:0}
