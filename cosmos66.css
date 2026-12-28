@@ -36,3 +36,76 @@
 #ask #ask65{margin:12px 0}
 #ask #question65{letter-spacing:normal;text-transform:none}
 #ask button[hidden]{display:none!important}
+
+/* Ask Atharva — open conversation */
+#ask{width:100%;border:0;position:relative;isolation:isolate;padding:clamp(44px,6vw,90px) 0 48px;scroll-margin-top:12px;text-align:center}
+#ask::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 56% 52% at 50% 36%,#9364ff18,transparent)}
+#ask .signal{position:absolute;top:0;width:100%;height:clamp(235px,28vw,410px);left:0;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,#000 0%,#000 13%,transparent 42% 58%,#000 87%)}
+#ask .signal svg{width:100%;height:100%;overflow:visible}
+#ask .signal path{fill:none;stroke-width:.95;vector-effect:non-scaling-stroke}
+#ask>small{font:600 11px/1.5 monospace;letter-spacing:.16em;color:var(--a);display:inline-flex;align-items:center;gap:12px}
+#ask .bars{display:flex;gap:3px;height:24px;align-items:center}
+#ask .bars b{width:2px;height:var(--h);border-radius:4px;background:currentColor;animation:pulseA 1.35s ease-in-out infinite alternate;animation-delay:var(--d)}
+#ask.busy .bars b{animation-duration:.32s}
+@keyframes pulseA{to{transform:scaleY(.22)}}
+#ask h2{font:600 clamp(56px,8.5vw,136px)/1.1 Arial;letter-spacing:-.075em;margin:14px 0 18px;text-align:center;opacity:1;transform:none}
+#ask h2 i{font:italic 1.07em Georgia,serif;letter-spacing:-.066em;background:linear-gradient(110deg,var(--a) 15%,#7243ca 44%,#4256b7 60%,var(--a) 82%);background-size:220% 100%;background-position:var(--flare,35%) center;background-clip:text;color:transparent}
+.dark #ask h2 i{background-image:linear-gradient(110deg,#b194ff 15%,#e6d9ff 42%,#94dfff 60%,#c19cff 85%)}
+#ask .lead{margin:0 auto 30px;width:78%;text-align:center;text-wrap:balance;max-width:48ch;font-size:clamp(16px,1.45vw,21px)}
+#ask .askBox{max-width:860px;width:82%;padding:0;border:none;background:none;border-radius:0;margin:auto}
+#ask .aiTop{display:none}
+#ask.talking .aiTop{display:flex;justify-content:space-between}
+#ask .spark65,#ask .aiTop strong{display:none}
+#ask button,#ask .voiceLine select,#ask .listen{background:none;border:0;border-radius:0;letter-spacing:normal;text-transform:none;font:500 14px/1.35 Arial;padding:6px 0;margin:0;min-height:44px;color:var(--mut);transition:transform .35s var(--curve),color .3s;position:relative}
+#ask .voiceLine select{width:auto;max-width:94px}
+#ask :is(button,a,summary):not([type=submit]):is(:hover,:focus-visible,[aria-pressed=true]){color:var(--a);transform:translateY(-3px)}
+#ask button:not([type=submit]):after{content:"";height:1px;position:absolute;bottom:6px;left:0;right:0;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--curve)}
+#ask button:is(:hover,:focus-visible,[aria-pressed=true]):after{transform:scaleX(1)}
+#ask #thread65{margin:0;max-height:min(42svh,420px);scrollbar-color:var(--a) transparent}
+#ask #thread65 p,#ask #thread65 p.mine{border-radius:0;background:none;color:var(--fg);font:400 clamp(16px,1.27vw,20px)/1.58 Arial;margin:12px 0 22px;padding:0 8px;animation:answerIn .48s var(--curve);max-width:95%}
+#ask #thread65 p.mine{margin-left:auto;text-align:right;color:var(--a);font-weight:600}
+#ask #thread65 p:before{content:"✦  ATHARVA AI";display:block;font:600 11px/2 monospace;letter-spacing:.1em;color:var(--a)}
+#ask #thread65 p.mine:before{content:"YOU";color:var(--mut)}
+#ask #thread65 p[data-wait]{animation:pulseAnswer .85s ease infinite alternate}
+#ask #thread65 a{font:600 14px Arial;margin-right:24px;text-underline-offset:5px}
+@keyframes answerIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulseAnswer{to{opacity:.56}}
+#ask #prompts65{display:grid;grid-template-columns:repeat(2,1fr);gap:0 6%;margin:12px auto 24px}
+#ask #prompts65 button{font:500 clamp(15px,1.28vw,19px)/1.25 Arial;display:flex;align-items:center;gap:14px;text-align:left;min-height:56px;border-bottom:1px solid var(--line);counter-increment:idea}
+#ask #prompts65{counter-reset:idea}
+#ask #prompts65 button:before{content:counter(idea,decimal-leading-zero);font:12px monospace;color:var(--a)}
+#ask #prompts65 button:after{bottom:-1px}
+#ask #prompts65 svg{width:19px;height:19px;flex:none;margin-left:auto;color:var(--a);transition:transform .45s var(--curve)}
+#ask #prompts65 button:is(:hover,:focus-visible) svg{transform:rotate(45deg) scale(1.24)}
+#ask #ask65{position:relative;gap:10px;margin:0;padding:8px 0 13px}
+#ask65:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#8962ff,#8767ff,#4ca9e6,#9873ff,#e891ff,#8962ff);background-size:200%;transition:box-shadow .4s}
+#ask65:focus-within:after,#ask.busy #ask65:after{animation:flowA 2s linear infinite;box-shadow:0 0 16px #885afa99}
+@keyframes flowA{to{background-position:200%}}
+#ask #question65{outline:0!important;padding:0;margin:0;min-width:0;box-shadow:none;border:none;border-radius:0;background:none;color:var(--fg);font:500 clamp(18px,2vw,29px)/1.3 Arial;letter-spacing:-.035em}
+#ask #question65::placeholder{color:var(--mut);opacity:.94}
+#ask #ask65 button{background:linear-gradient(135deg,#8d5afa,#5132be);color:white;border-radius:50%;height:52px;width:52px;font:400 30px Arial;transition:transform .4s var(--curve),box-shadow .4s}
+#ask #ask65 button:hover{transform:translateY(-4px) scale(1.09);box-shadow:0 0 30px #916bff91}
+#ask #ask65 button:disabled{opacity:.55}
+#ask .voiceLine{gap:0 22px;margin:8px 0 0}
+#ask .voiceLine button:first-child{color:var(--a);font-weight:bold}
+#ask #stop65{margin-left:auto}
+#ask .notice66:empty{display:none}
+#ask details{padding:0;border:0;margin:0;opacity:1;color:var(--mut)}
+#ask summary{font:13px/1.5 Arial;padding:10px 0;min-height:44px}
+#ask .privacy{font:13px/1.5 Arial;margin:7px 0 0;max-width:none;text-align:left}
+@media(max-width:720px){
+ #ask .askBox{width:88%}
+ #ask h2{font-size:12.8vw}
+ #ask .signal{top:6px;height:145px;mask-image:linear-gradient(90deg,black,transparent 26% 74%,black)}
+ #ask .lead{margin-bottom:16px;width:86%}
+ #ask #prompts65{grid-template-columns:1fr;margin-bottom:16px}
+ #ask #prompts65 button{min-height:46px}
+ #ask .voiceLine{gap:0 13px}
+ #ask .voiceLine>*{font-size:13px}
+ #ask #ask65 button{width:44px;height:44px}
+ #ask #engine65{font-size:12px}
+ #ask #question65{font-size:17px}
+ #ask .privacy{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#ask *,#ask *::after{transition:none!important;animation:none!important}}
+#ask #clear65{flex:none;white-space:nowrap;min-width:50px}#ask .aiTop{text-align:left}#ask .signal{mask-composite:intersect;mask-image:linear-gradient(90deg,#000,#000 13%,transparent 42% 58%,#000 87%),linear-gradient(transparent,#000 15% 85%,transparent)}@media(max-width:720px){#ask .signal{mask-image:linear-gradient(90deg,black,transparent 26% 74%,black),linear-gradient(transparent,#000 20% 85%,transparent)}}

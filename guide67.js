@@ -79,8 +79,8 @@ async function ask(text){
  }catch{if(id===serial)info.textContent='AI unavailable · showing local profile facts.'}finally{clearTimeout(timer)}
  if(id!==serial)return;job=null;stop.hidden=true;box.querySelector('button').disabled=false;delete p.dataset.wait;p.textContent=reply+'\n';
  history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
- if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗';p.append(a)}
- if(tts){const b=document.createElement('button');b.className='listen';b.textContent='▶ Listen';b.onclick=()=>speak(reply);p.append(b)}
+ if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗︎';p.append(a)}
+ if(tts){const b=document.createElement('button');b.className='listen';b.textContent='▶︎ Listen';b.onclick=()=>speak(reply);p.append(b)}
  if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
  thread.scrollTop=thread.scrollHeight;if(read)speak(reply)
 }
@@ -89,4 +89,60 @@ box.onsubmit=e=>{e.preventDefault();ask(q.value)};
 $('prompts').onclick=e=>{if(e.target.matches('button'))ask(e.target.textContent)};
 $('clear').onclick=()=>{cancel();history=[];last=-1;thread.replaceChildren();$('prompts').innerHTML=initial;info.textContent='';q.value='';q.focus()};
 window.addEventListener('pagehide',cancel);
+})();
+
+// Ask Atharva • visual layer
+(()=>{
+ const root=document.getElementById('ask'), get=s=>root.querySelector(s);
+ const head=get('h2'),thread=get('#thread65'),prompts=get('#prompts65'),mic=get('#mic65');
+ thread.replaceChildren();
+ get('#question65').placeholder='Ask about Atharva…';
+ get('small').innerHTML='<span class="bars" aria-hidden="true">'+[7,15,22,12,18,8].map((h,i)=>'<b style="--h:'+h+'px;--d:-'+i*.32+'s"></b>').join('')+'</span> PORTFOLIO AI';
+ head.insertAdjacentHTML('afterend','<p class="lead">Curious about a project? Ask how I built it, what worked, or what I’d change.</p>');
+ get('details').insertAdjacentHTML('beforebegin','<p class="privacy">Cloudflare AI receives your question and up to three recent exchanges. Keep personal details private.</p>');
+ const modelQuestion='Which EduPro model won?';
+ function decorate(){
+  [...prompts.children].forEach((b,i)=>{
+   if(b.querySelector('svg'))return;
+   if(b.textContent==='Which model won?')b.textContent=modelQuestion;
+   b.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="pointer-events:none"><path d="M5 19 19 5M5 5h14v14"/></svg>');
+  });
+ }
+ decorate(); new MutationObserver(decorate).observe(prompts,{childList:true});
+ function activity(){
+  root.classList.toggle('talking',!!thread.children.length);
+  root.classList.toggle('busy',!!get('[data-wait]')||mic.getAttribute('aria-pressed')==='true');
+ }
+ const state=new MutationObserver(activity);
+ state.observe(thread,{subtree:true,childList:true,attributeFilter:['data-wait']});
+ state.observe(mic,{attributeFilter:['aria-pressed']});
+ const signal=document.createElement('div');signal.className='signal';signal.ariaHidden='true';
+ signal.innerHTML='<svg viewBox="0 0 1400 400" preserveAspectRatio="none"><defs><linearGradient id="aurA"><stop stop-color="#6cbbff"/><stop offset=".19" stop-color="#965dfa"/><stop offset=".73" stop-color="#7251fa"/><stop offset="1" stop-color="#e480fa"/></linearGradient></defs><g stroke="url(#aurA)">'+Array.from({length:34},(_,i)=>'<path opacity="'+(i%8?.33:.88)+'"/>').join('')+'</g></svg>';
+ root.prepend(signal);
+ const lines=[...signal.querySelectorAll('path')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let x=0,y=0,dx=0,dy=0,t=0,last=0,frame=0,inside=false,scroll=0;
+ function draw(){
+   const a=Math.sin(t)*43+scroll*65+y*60,b=Math.cos(t*.73)*52-x*65;
+   lines.forEach((l,i)=>{
+    const v=i-16,k=Math.sin(t*1.3+i*.09)*33;
+    l.setAttribute('d','M-5 '+(179+v*5+k)+' C 155 '+(460+a-v*9)+' '+(206+b)+' '+(-155+v*12)+' 463 '+(190+v*3+a)+' S 895 '+(398+b-v*8)+' 1010 '+(171+v*4)+' S '+(1260+b)+' '+(422-a-v*13)+' 1410 '+(127+v*4+k));
+   });
+   head.style.setProperty('--flare',50+x*47+scroll*28+'%');
+ }
+ function loop(now){
+   if(!inside||reduce.matches||document.hidden){frame=0;return}
+   if(now-last>=40){x+=(dx-x)*.16;y+=(dy-y)*.16;t+=Math.min(70,now-last)*(root.classList.contains('busy')?.003:.0007);last=now;draw()}
+   frame=requestAnimationFrame(loop);
+ }
+ function run(){if(!frame&&inside&&!reduce.matches&&!document.hidden)frame=requestAnimationFrame(loop)}
+ function position(){if(inside)scroll=Math.max(-1,Math.min(1,root.getBoundingClientRect().top/innerHeight))}
+ function reveal(){
+   if(reduce.matches)return;
+   [get('small'),head,get('.lead'),...prompts.children,get('#ask65'),get('.voiceLine')].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(24px) scale(.98)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:660,delay:i*62,fill:'backwards',easing:'cubic-bezier(.19,1,.33,1)'}));
+ }
+ draw();
+ new IntersectionObserver(([e])=>{inside=e.isIntersecting;if(inside){position();run();if(!thread.childElementCount&&!root.contains(document.activeElement))reveal()}}).observe(root);
+ addEventListener('scroll',position,{passive:true});document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
+ root.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;dx=e.clientX/innerWidth*2-1;dy=e.clientY/innerHeight*2-1});
+ root.addEventListener('pointerleave',()=>{dx=dy=0});
 })();
