@@ -145,7 +145,10 @@ function alignReply(p){
   if(rect.bottom<top||rect.top>top+h)return;
   thread.scrollTop+=p.getBoundingClientRect().top-rect.top;
   const bottom=box.getBoundingClientRect().bottom;
-  const delta=rect.top-top-86;
+  const bar=$('clear').parentElement.getBoundingClientRect();
+  const inset=(document.querySelector('header')?.offsetHeight||64)+12;
+  const target=bottom-bar.top+inset+10<h||h>610?Math.min(bar.top,rect.top):rect.top;
+  const delta=target-top-inset;
   if(delta<0||bottom>top+h-48)window.scrollBy({top:delta,behavior:'instant'});
  });
 }
