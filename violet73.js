@@ -4,6 +4,11 @@ const gentle=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let paused=gentle;
 const clamp=n=>Math.max(0,Math.min(1,n));
 window.eco71=!!(navigator.connection?.saveData||navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2);
+// Keep posters off the critical network path, including on data-saving connections.
+function poster73(v){
+ if(!v.poster && v.dataset.poster)v.poster=v.dataset.poster;
+ return v.poster
+}
 const words=$('#about p').textContent.split(' ').map(t=>{let w=document.createElement('span');w.className='word';w.textContent=t+' ';return w});
 $('#about p').replaceChildren(...words);
 let lastTone71;
@@ -11,7 +16,7 @@ function update(){
  const h=innerHeight;
  $('.ticker').style.setProperty('--angle',paused?'0deg':scrollY*.3+'deg');
  for(const h2 of [$('#work h2'),$('#contact h2')]){
- const v=paused?1:clamp((h-h2.getBoundingClientRect().top)/(.35*h));h2.style.setProperty('--offset',(v-1)*65+'px');h2.style.setProperty('--opacity',.92+.08*v)
+ const v=paused?1:clamp((h-h2.getBoundingClientRect().top)/(.35*h));h2.style.setProperty('--offset',(v-1)*Math.min(65,innerWidth*.04)+'px');h2.style.setProperty('--opacity',.92+.08*v)
  }
  const v=paused?1:clamp((.95*h-$('#about p').getBoundingClientRect().top)/(.56*h));
  if(lastTone71===v)return;lastTone71=v;
@@ -46,19 +51,22 @@ function arrange(){
  if(pose===lastPose71&&!menuVisible())return;
  lastPose71=pose;
  scrollPhase=p;
- photo.style.setProperty('--left',(74-49*p)+'%');
- photo.style.setProperty('--top',((window.heroStart71||73)*(1-p)+20*p)+'%');
+ // Fade the links before the portrait crosses them, in either scroll direction.
+ const glide=smooth((p-.23)/.54);
+ photo.style.setProperty('--left',(74-49*glide)+'%');
+ photo.style.setProperty('--top',((window.heroStart71||73)*(1-glide)+20*glide)+'%');
  photo.style.setProperty('--size',gentle?1:1-Math.sin(p*Math.PI)*.23-.1*p);
  photo.style.setProperty('--zoom',1.08+.09*p);
- const v=smooth(p/.65),w=smooth((p-.35)/.65);
+ const v=smooth(p/.31),w=smooth((p-.69)/.31);
+ const travel=innerWidth<=950?4:9;
  if(gentle){
    photo.style.opacity=String(.4+.6*Math.abs(1-2*p));
    photo.style.setProperty('--left',p<.5?'74%':'25%');
    photo.style.setProperty('--top',p<.5?'70%':'20%');
    photo.style.setProperty('--zoom','1.08');
  }
- nameBlock.style.setProperty('--alpha',1-v);nameBlock.style.setProperty('--shift',(gentle?0:-v*48)+'%');
- bio.style.setProperty('--alpha',w);bio.style.setProperty('--shift',(gentle?0:(1-w)*48)+'%');
+ nameBlock.style.setProperty('--alpha',1-v);nameBlock.style.setProperty('--shift',(gentle?0:-v*travel)+'%');
+ bio.style.setProperty('--alpha',w);bio.style.setProperty('--shift',(gentle?0:(1-w)*travel)+'%');
  bio.inert=!paused&&w<.25;nameBlock.inert=v>.75;
  if(menuVisible())document.querySelectorAll('#menu nav a[href^="#"]').forEach(a=>{
  const box=$(a.hash).getBoundingClientRect();
@@ -107,11 +115,6 @@ function feature(card){
  items.forEach(c=>c.classList.toggle('featured71',card===c));
  if(card)$('#work').style.setProperty('--aura',card.style.getPropertyValue('--tint'));
  refresh()
-}
-// Keep posters off the critical network path, including on data-saving connections.
-function poster73(v){
- if(!v.poster && v.dataset.poster)v.poster=v.dataset.poster;
- return v.poster
 }
 const near73=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){
