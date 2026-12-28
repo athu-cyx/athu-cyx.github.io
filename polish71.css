@@ -150,3 +150,19 @@ body.still :is(.trace71 path,.dust71 b,.stage,.contacts,#menu nav div){animation
 #paper fieldset input:checked+span{box-shadow:inset 0 0 0 2px #9988fa}
 @media(max-width:760px){#work h2{margin:14px 0 20px}#work{padding-top:56px;padding-bottom:52px}}
 #player #themeMovie71{position:absolute;right:auto;left:12px;top:10px;z-index:6;padding:9px 15px;min-height:44px;background:#211948;color:white}body.rest71 dialog[open],body.rest71 dialog[open] *{animation-play-state:running!important}
+/* Keep the first render under the intro visible while the signature dissolves. */
+@keyframes settle71{from{translate:0 16px}to{translate:0 0}}
+.arrival71 #hero h1 span b,.arrival71 #hero .identity>:not(h1),.arrival71 #hero .portrait{animation-name:settle71}
+#rail{backdrop-filter:none}
+#ask .signal{contain:paint}
+#ask.live71 .signal svg{will-change:transform}
+#ask .signal path{vector-effect:none}
+@media(max-width:760px){
+ #ask .signal path:nth-child(even){display:none}
+ #ask .signal path{stroke-width:2.5}
+ #contact .dust71{top:12%;right:3%;opacity:.46}
+ #contact .contacts{gap:14px}
+ #contact .contacts a{margin:0}
+ #contact .contacts #copyEmail{margin-top:8px;justify-content:center}
+ header #theme{width:44px;height:44px}
+}
