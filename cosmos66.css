@@ -126,3 +126,24 @@
  #ask.talking .voiceLine{gap:0 12px}
  #ask #thread65 p{max-width:100%}
 }
+#ask .signal svg{transition:translate .42s var(--curve);animation:float71 9s ease-in-out infinite alternate;transform-origin:center}
+@keyframes float71{from{transform:scale(1.03,.92)}to{transform:scale(1.09,1.06)}}
+#ask .orb71{position:relative;display:inline-block;width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 31% 27%,white 2%,#adcfff 13%,#825af5 40%,#322465 67%,#ad90ff 92%);box-shadow:0 0 21px #855bfa77;animation:breathe71 3s ease-in-out infinite alternate}
+#ask .orb71:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #916beaaa}
+#ask[data-phase=thinking] .orb71:after{border:2px dotted var(--a);border-left-color:transparent;animation:spin71 2s linear infinite}
+#ask[data-phase=error] .orb71:after{border:2px solid #d88341}
+#ask[data-phase=listening] .orb71:after{border:2px solid #2ab0c0}
+#ask[data-phase=speech] .orb71,#ask[data-phase=speaking] .orb71{animation:breathe71 .36s ease-in-out alternate infinite;filter:hue-rotate(-35deg)}
+#ask[data-phase=done] .orb71{animation:done71 1s both}
+@keyframes spin71{to{rotate:360deg}}
+@keyframes breathe71{from{scale:.94}to{scale:1.08}}
+@keyframes done71{50%{box-shadow:0 0 27px #54eca8;scale:1.1}}
+#ask:not(.live71) :is(.signal svg,.bars b,.orb71),#ask:not(.live71) .orb71:after{animation-play-state:paused}
+#ask #thread65 .listen{margin-right:16px}
+#ask #thread65 p{animation:none}
+#ask .signal{overflow:hidden}
+#ask .bars{gap:3px}
+#ask #thread65 p[data-wait]{animation:pulseAnswer .9s infinite alternate}
+body.still #ask *,body.still #ask *:after{animation:none!important;transition:none!important}
+
+@media(prefers-reduced-motion:reduce){#ask .orb71:after{animation:none!important}}

@@ -44,19 +44,26 @@ async function enable(){try{gen.disabled=true;model=await LM.create();gen.hidden
 gen.onclick=enable;
 if(!endpoint&&LM)LM.availability().then(a=>{if(a==='available')enable();if(a==='downloadable'){gen.hidden=false;gen.textContent='Download browser AI (several GB possible)'}}).catch(()=>{});
 if(endpoint)status.textContent='Cloudflare AI · recent messages sent for each reply';
-let spoken=null;
-function silence(){spoken=null;tts?.cancel();if(!job)stop.hidden=true}
+let spoken=null,completed;
+function phase(name){
+ clearTimeout(completed);$('ask').closest('#ask').dataset.phase=name;
+ thread.setAttribute('aria-busy',String(name==='thinking'));
+ if(name==='done')completed=setTimeout(()=>phase('idle'),1200)
+}
+phase('idle');
+
+function silence(){if(spoken)phase('idle');spoken=null;tts?.cancel();if(!job)stop.hidden=true}
 function speak(text){
  if(!tts||job||rec)return;
  silence();
- const u=new SpeechSynthesisUtterance(text);spoken=u;
+ const u=new SpeechSynthesisUtterance(text);spoken=u;u.onstart=()=>{if(u===spoken)phase('speaking')};
  u.lang=/[\u0900-\u097f]/.test(text)?(lang.value==='mr-IN'?'mr-IN':'hi-IN'):'en-IN';
- function finish(){if(spoken===u){spoken=null;if(!job)stop.hidden=true}}
+ function finish(){if(spoken===u){phase('done');spoken=null;if(!job)stop.hidden=true}}
  u.onend=finish;
  u.onerror=e=>{
   if(spoken!==u)return;finish();
   if(!['interrupted','canceled'].includes(e.error)){
-   info.textContent='Voice unavailable. Read the reply above.';
+   phase('error');info.textContent='Voice unavailable. Read the reply above.';
    if(read)auto.click()
   }
  };
@@ -81,13 +88,17 @@ mic.onclick=()=>{
  if(job)return;
  if(rec){try{rec.stop()}catch{rec?.onend()}return}
  silence();let r;try{r=new SR()}catch{info.textContent='Use keyboard dictation.';return}rec=r;r.lang=lang.value;r.interimResults=false;
+ let failed=false;
+ r.onaudiostart=()=>{if(rec===r)phase('listening')};
+ r.onspeechstart=()=>{if(rec===r)phase('speech')};
+ r.onspeechend=()=>{if(rec===r)phase('listening')};
  r.onresult=e=>{if(rec===r){q.value=e.results[0][0].transcript.slice(0,260);info.textContent='Review your question and tap ↑ to send.';q.focus()}};
- r.onerror=()=>{if(rec===r)info.textContent='Check microphone permission or use keyboard dictation.'};
- r.onend=()=>{if(rec===r){rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
+ r.onerror=()=>{if(rec!==r)return;failed=true;phase('error');info.textContent='Check microphone permission or use keyboard dictation.'};
+ r.onend=()=>{if(rec===r){if(!failed)phase('idle');rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
  try{r.start();mic.textContent='Finish';mic.setAttribute('aria-pressed',true);info.textContent='Listening…'}catch{r.onerror();r.onend()}
 };
 function say(text,mine=false){const p=document.createElement('p');if(mine)p.className='mine';p.textContent=text;thread.append(p);thread.scrollTop=thread.scrollHeight;return p}
-function cancel(){serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
+function cancel(){phase('idle');serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
 stop.onclick=()=>{const waiting=!!job;cancel();if(waiting)status.textContent='Request stopped'};
 const names=['Esccholar','SentinelX','COUNCIL','Nassau','EduPro'];
 async function ask(text){
@@ -100,20 +111,23 @@ async function ask(text){
  if(i>=0)last=i;
  const project=i>=2&&i<=6;
  let reply=project&&type>=0?(extra[i-2][type].startsWith(names[i-2])?'':names[i-2]+' · ')+extra[i-2][type]:facts[i]?.[1]||'Try a question about Atharva’s projects, internships, skills or education.';
- const p=say('Thinking…');p.dataset.wait='';const id=serial;job=new AbortController();status.textContent='Contacting Cloudflare AI…';const signal=job.signal;stop.hidden=false;mic.disabled=box.querySelector('button').disabled=true;
+ const p=say('Thinking…');phase('thinking');p.dataset.wait='';alignReply(p);const id=serial;job=new AbortController();status.textContent='Contacting Cloudflare AI…';const signal=job.signal;stop.hidden=false;mic.disabled=box.querySelector('button').disabled=true;
  const timer=setTimeout(()=>{if(id===serial)job?.abort()},32000);
  try{
  if(endpoint){
  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:(s.length<212 && !/[\u0900-\u097f]|\b(kya|kaise|bata|hai|ka|mein|usme|iska|aur|bhai|kis|kya|ki|karo|hinglish|hindi|marathi)\b/i.test(s) ? 'Answer in English. '+s : s),history:history.slice(-6),topic:project?names[i-2]:''}),signal});
- if(!res.ok)throw Error();const data=await res.json();if(!data.answer)throw Error();reply=data.answer;status.textContent='Cloudflare AI · recent messages sent for each reply'
+ if(!res.ok)throw Error();const data=await res.json();if(serial!==id)return;if(!data.answer)throw Error();reply=data.answer;status.textContent='Cloudflare AI · recent messages sent for each reply'
  }else if(model){const session=await model.clone();try{reply=await session.prompt('Answer only about Atharva from this evidence. Avoid invented details. Evidence: '+JSON.stringify([facts[i],extra[i-2]])+' Recent conversation: '+JSON.stringify(history.slice(-4))+' Question: '+s,{signal})}finally{session.destroy()}}
  }catch{if(id===serial){status.textContent='Local profile facts';info.textContent='AI unavailable · showing local profile facts.'}}finally{clearTimeout(timer)}
- if(id!==serial)return;job=null;stop.hidden=true;mic.disabled=box.querySelector('button').disabled=false;delete p.dataset.wait;p.textContent=reply+'\n';
+ if(id!==serial)return;job=null;stop.hidden=true;mic.disabled=box.querySelector('button').disabled=false;phase(status.textContent==='Local profile facts'?'error':'done');delete p.dataset.wait;p.textContent=reply+'\n';
  history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
  if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗︎';p.append(a)}
  if(tts){const b=document.createElement('button');b.className='listen';b.textContent='▶︎ Listen';b.onclick=()=>speak(reply);p.append(b)}
  if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
- alignReply(p);if(read)speak(reply)
+ const copy=document.createElement('button');copy.textContent='Copy answer';copy.className='listen';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(reply);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy answer',1800)}
+ catch{const range=document.createRange();range.selectNodeContents(p.firstChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);info.textContent='Answer selected. Use Copy on your device.'}};
+ p.append(copy);alignReply(p);if(read)speak(reply)
 }
 const initial=$('prompts').innerHTML;
 box.onsubmit=e=>{e.preventDefault();ask(q.value)};
@@ -150,30 +164,42 @@ window.addEventListener('pagehide',cancel);
  const signal=document.createElement('div');signal.className='signal';signal.ariaHidden='true';
  signal.innerHTML='<svg viewBox="0 0 1400 400" preserveAspectRatio="none"><defs><linearGradient id="aurA"><stop stop-color="#6cbbff"/><stop offset=".19" stop-color="#965dfa"/><stop offset=".73" stop-color="#7251fa"/><stop offset="1" stop-color="#e480fa"/></linearGradient></defs><g stroke="url(#aurA)">'+Array.from({length:34},(_,i)=>'<path opacity="'+(i%8?.33:.88)+'"/>').join('')+'</g></svg>';
  root.prepend(signal);
- const lines=[...signal.querySelectorAll('path')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let x=0,y=0,dx=0,dy=0,t=0,last=0,frame=0,inside=false,scroll=0;
- function draw(){
-   const a=Math.sin(t)*43+scroll*65+y*60,b=Math.cos(t*.73)*52-x*65;
-   lines.forEach((l,i)=>{
-    const v=i-16,k=Math.sin(t*1.3+i*.09)*33;
-    l.setAttribute('d','M-5 '+(179+v*5+k)+' C 155 '+(460+a-v*9)+' '+(206+b)+' '+(-155+v*12)+' 463 '+(190+v*3+a)+' S 895 '+(398+b-v*8)+' 1010 '+(171+v*4)+' S '+(1260+b)+' '+(422-a-v*13)+' 1410 '+(127+v*4+k));
-   });
-   head.style.setProperty('--flare',50+x*47+scroll*28+'%');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), group=signal.querySelector('svg');
+ // Fixed vector geometry. Only the composited layer moves.
+ [...signal.querySelectorAll('path')].forEach((line,i)=>{
+ const v=i-16;
+ line.setAttribute('d','M-5 '+(170+v*5)+' C 155 '+(448-v*9)+' 224 '+(-130+v*12)+' 463 '+(190+v*3)+' S 895 '+(400-v*8)+' 1010 '+(171+v*4)+' S 1260 '+(401-v*13)+' 1410 '+(127+v*4))
+ });
+ get('small').insertAdjacentHTML('afterbegin','<span aria-hidden="true" class="orb71"></span>');
+ let on=false,scheduled=0,x=0,y=0;
+ function quiet(){return reduce.matches||document.body.classList.contains('still')}
+ function update(){
+  scheduled=0;
+  if(!on||document.hidden||quiet())return;
+  const p=Math.max(-1,Math.min(1,root.getBoundingClientRect().top/innerHeight));
+  group.style.translate=x*16+'px '+(y*10+p*34)+'px';
+  head.style.setProperty('--flare',50+x*43+p*30+'%');
  }
- function loop(now){
-   if(!inside||reduce.matches||document.hidden){frame=0;return}
-   if(now-last>=40){x+=(dx-x)*.16;y+=(dy-y)*.16;t+=Math.min(70,now-last)*(root.classList.contains('busy')?.003:.0007);last=now;draw()}
-   frame=requestAnimationFrame(loop);
- }
- function run(){if(!frame&&inside&&!reduce.matches&&!document.hidden)frame=requestAnimationFrame(loop)}
- function position(){if(inside)scroll=Math.max(-1,Math.min(1,root.getBoundingClientRect().top/innerHeight))}
- function reveal(){
-   if(reduce.matches)return;
-   [get('small'),head,get('.lead'),...prompts.children,get('#ask65'),get('.voiceLine')].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(24px) scale(.98)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:660,delay:i*62,fill:'backwards',easing:'cubic-bezier(.19,1,.33,1)'}));
- }
- draw();
- new IntersectionObserver(([e])=>{inside=e.isIntersecting;if(inside){position();run();if(!thread.childElementCount&&!root.contains(document.activeElement))reveal()}}).observe(root);
- addEventListener('scroll',position,{passive:true});document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
- root.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;dx=e.clientX/innerWidth*2-1;dy=e.clientY/innerHeight*2-1});
- root.addEventListener('pointerleave',()=>{dx=dy=0});
+ function queue(){if(!scheduled&&on&&!quiet())scheduled=requestAnimationFrame(update)}
+ root.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;queue()}},{passive:true});
+ root.addEventListener('pointerleave',()=>{x=y=0;queue()});
+ addEventListener('scroll',queue,{passive:true});
+ new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;root.classList.toggle('live71',on);queue()}).observe(root);
+ // Each element reveals on arrival in either direction. Returning to an active chat never hides text.
+ const visible=new Set(),anim=new WeakMap();
+ const reveal=new IntersectionObserver(entries=>{
+  let i=0;
+  for(const e of entries){
+   const el=e.target;
+   if(!e.isIntersecting){visible.delete(el);continue}
+   if(visible.has(el))continue;visible.add(el);
+   if(quiet()||el.contains(document.activeElement)||!el.animate)continue;
+   anim.get(el)?.cancel();
+   const from=e.boundingClientRect.top<innerHeight*.25?-18:24;
+   anim.set(el,el.animate([{opacity:.16,translate:'0 '+from+'px'},{opacity:1,translate:'0 0'}],{duration:580,delay:i++*42,easing:'cubic-bezier(.19,1,.33,1)',fill:'backwards'}))
+  }
+ },{rootMargin:'-64px 0px -6% 0px'});
+ [get('small'),head,get('.lead'),prompts,get('#ask65'),get('.voiceLine'),get('.privacy')].forEach(el=>reveal.observe(el));
+ document.addEventListener('visibilitychange',queue);
+ window.visualViewport?.addEventListener('resize',()=>{if(document.activeElement===get('#question65')&&window.visualViewport.height<innerHeight*.8)get('#ask65').scrollIntoView({block:'nearest'})});
 })();
