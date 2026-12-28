@@ -195,3 +195,33 @@ body.still :is(.trace71 path,.dust71 b,.stage,.contacts,#menu nav div){animation
  body:not(.still) #hero .portrait{top:var(--top)!important}
 }
 #hero .actions a:first-child:is(:hover,:focus-visible){background:#5833c1;color:#fff}
+
+/* Keep the injected skip link outside the two gameplay columns. */
+#activity {
+  grid-template-areas:"skip skip" "intro match";
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  row-gap:12px;
+  padding-block:clamp(24px,4vw,70px);
+}
+#activity > .skip71 {grid-area:skip;width:auto;justify-self:end;margin:0;color:#cec5ff}
+#activity > .challenge {grid-area:intro}
+#activity > #play {grid-area:match;width:100%;max-width:900px;justify-self:center}
+#activity .challenge h2 {font-size:clamp(60px,7.4vw,132px)}
+@media(max-width:950px) {
+  #activity {grid-template-areas:"skip" "intro" "match";grid-template-columns:minmax(0,1fr)}
+  #activity .challenge h2 {font-size:clamp(32px,9.4vw,78px)}
+  #activity .challenge p {max-width:54ch}
+}
+#activity .intel select {width:auto;max-width:100%;margin:4px 0}
+#activity .actionsGame,#activity .actionsGame>div {min-width:0}
+#activity .actionsGame>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#activity #play .actionsGame button {min-width:0;margin:0;padding:8px 5px;white-space:normal;font-size:13px;letter-spacing:.02em}
+@media(min-width:951px){
+  #activity > .challenge {align-self:start;margin-top:5vw}
+  #activity .challenge h2 {max-width:100%;margin:0 0 24px}
+  #activity .actionsGame>div {flex:1 0 330px}
+  #activity .actionsGame p {flex:1}
+}
+@media(max-width:1250px){
+  #activity .actionsGame {display:grid;grid-template-columns:minmax(0,1fr)}
+}
