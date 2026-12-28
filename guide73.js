@@ -46,7 +46,7 @@ if(!endpoint&&LM)LM.availability().then(a=>{if(a==='available')enable();if(a==='
 if(endpoint)status.textContent='Cloudflare AI · recent messages sent for each reply';
 let spoken=null,completed;
 function phase(name){
- clearTimeout(completed);$('ask').closest('#ask').dataset.phase=name;
+ clearTimeout(completed);$('ask').closest('#ask').dataset.phase=name;if(name!=='speaking')document.querySelector('#ask').style.removeProperty('--sound');
  thread.setAttribute('aria-busy',String(name==='thinking'));
  if(name==='done')completed=setTimeout(()=>phase('idle'),1200)
 }
@@ -109,7 +109,9 @@ function speak(text){
      if(audio73.state!=='running')await audio73.resume();
      if(!active())return;
      clearTimeout(watch73);source73=audio73.createBufferSource();
-     source73.buffer=buf;source73.connect(audio73.destination);source73.onended=finish;
+     source73.buffer=buf;const meter=audio73.createAnalyser();meter.fftSize=256;source73.connect(meter);meter.connect(audio73.destination);
+ const bins=new Uint8Array(meter.frequencyBinCount);
+ function level(){if(!active()||!source73)return;meter.getByteFrequencyData(bins);document.querySelector('#ask').style.setProperty('--sound',Math.max(...bins)/255);requestAnimationFrame(level)}level();source73.onended=finish;
      source73.start();phase('speaking');info.textContent='Playing on-device voice';
     }catch{fail()}
    };
@@ -149,21 +151,51 @@ function alignReply(p){
 }
 auto.hidden=!(tts||Audio73);auto.onclick=()=>{read=!read;if(read)unlock73();auto.setAttribute('aria-pressed',read);auto.textContent='Read aloud · '+(read?'on':'off');if(!read&&spoken)silence()};
 if(!SR){mic.hidden=true;info.textContent='Use your keyboard microphone for dictation.'}
+let analyserSession=0,stream3,context3;
+function releaseMic3(){
+ analyserSession++;stream3?.getTracks().forEach(t=>t.stop());stream3=null;
+ context3?.close().catch(()=>{});context3=null;
+ document.querySelector('#ask').style.removeProperty('--mic3')
+}
+async function showLevel3(current){
+ if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext||!meter3.checked)return;
+ const token=++analyserSession;
+ try{
+ const capture=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(token!==analyserSession||rec!==current){capture.getTracks().forEach(t=>t.stop());return}
+ stream3=capture;context3=new AudioContext();
+ const node=context3.createAnalyser(),bins=new Uint8Array(128);node.fftSize=256;
+ context3.createMediaStreamSource(capture).connect(node);
+ function paint(){
+ if(token!==analyserSession)return;
+ node.getByteTimeDomainData(bins);
+ const amplitude=Math.min(1,Math.max(...bins.map(x=>Math.abs(x-128)))/70);
+ document.querySelector('#ask').style.setProperty('--mic3',amplitude);
+ requestAnimationFrame(paint)
+ }paint()
+ }catch{if(token===analyserSession)releaseMic3()}
+}
+const meter3=document.createElement('input');meter3.type='checkbox';
+if(SR&&navigator.mediaDevices?.getUserMedia&&window.AudioContext){
+ const lab=document.createElement('label');lab.className='meter3';lab.append(meter3,' Visualise mic level locally while speaking');info.after(lab);
+ meter3.onchange=()=>{if(!meter3.checked)releaseMic3()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseMic3();if(rec)try{rec.abort()}catch{}}});
 mic.onclick=()=>{
  if(job)return;
- if(rec){try{rec.stop()}catch{rec?.onend()}return}
+ if(rec){releaseMic3();try{rec.stop()}catch{rec?.onend()}return}
  silence();let r;try{r=new SR()}catch{info.textContent='Use keyboard dictation.';return}rec=r;r.lang=lang.value;r.interimResults=false;
  let failed=false;
  r.onaudiostart=()=>{if(rec===r)phase('listening')};
  r.onspeechstart=()=>{if(rec===r)phase('speech')};
  r.onspeechend=()=>{if(rec===r)phase('listening')};
  r.onresult=e=>{if(rec===r){q.value=e.results[0][0].transcript.slice(0,260);info.textContent='Review your question and tap ↑ to send.';q.focus()}};
- r.onerror=()=>{if(rec!==r)return;failed=true;phase('error');info.textContent='Check microphone permission or use keyboard dictation.'};
- r.onend=()=>{if(rec===r){if(!failed)phase('idle');rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
- try{r.start();mic.textContent='Finish';mic.setAttribute('aria-pressed',true);info.textContent='Listening…'}catch{r.onerror();r.onend()}
+ r.onerror=()=>{if(rec!==r)return;releaseMic3();failed=true;phase('error');info.textContent='Check microphone permission or use keyboard dictation.'};
+ r.onend=()=>{if(rec===r){releaseMic3();if(!failed)phase('idle');rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
+ try{r.start();showLevel3(r);mic.textContent='Finish';mic.setAttribute('aria-pressed',true);info.textContent='Listening…'}catch{r.onerror();r.onend()}
 };
 function say(text,mine=false){const p=document.createElement('p');if(mine)p.className='mine';p.textContent=text;thread.append(p);thread.scrollTop=thread.scrollHeight;return p}
-function cancel(){phase('idle');serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
+function cancel(){releaseMic3();phase('idle');serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
 stop.onclick=()=>{const waiting=!!job;cancel();if(waiting)status.textContent='Request stopped'};
 const names=['Esccholar','SentinelX','COUNCIL','Nassau','EduPro'];
 async function ask(text){
@@ -185,14 +217,19 @@ async function ask(text){
  }else if(model){const session=await model.clone();try{reply=await session.prompt('Answer only about Atharva from this evidence. Avoid invented details. Evidence: '+JSON.stringify([facts[i],extra[i-2]])+' Recent conversation: '+JSON.stringify(history.slice(-4))+' Question: '+s,{signal})}finally{session.destroy()}}
  }catch{if(id===serial){status.textContent='Local profile facts';info.textContent='AI unavailable · showing local profile facts.'}}finally{clearTimeout(timer)}
  if(id!==serial)return;job=null;stop.hidden=true;mic.disabled=box.querySelector('button').disabled=false;phase(status.textContent==='Local profile facts'?'error':'done');delete p.dataset.wait;p.textContent=reply+'\n';
- history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
+ if(status.textContent!=='Local profile facts')history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
  if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗︎';p.append(a)}
  if(tts||Audio73){const b=document.createElement('button');b.className='listen';b.textContent='▶︎ Listen';b.onclick=()=>speak(reply);p.append(b)}
  if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
  const copy=document.createElement('button');copy.textContent='Copy answer';copy.className='listen';
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(reply);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy answer',1800)}
  catch{const range=document.createRange();range.selectNodeContents(p.firstChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);info.textContent='Answer selected. Use Copy on your device.'}};
- p.append(copy);alignReply(p);if(read)speak(reply)
+ p.append(copy);
+ if(status.textContent==='Local profile facts'){
+ const retry=document.createElement('button');retry.className='listen';retry.textContent='Retry AI';
+ retry.onclick=()=>{if(!job)ask(s)};p.append(retry)}
+ if(i===6||i===3){const proof=document.createElement('a');proof.textContent='Evidence ↗';proof.href='https://github.com/athu-cyx/'+(i===6?'EduPro-Intelligence/blob/main/reports/evaluation/evaluation_metrics.json':'sentinelx/blob/main/docs/SentinelX-Release.md');p.append(proof)}
+ alignReply(p);if(read)speak(reply)
 }
 const initial=$('prompts').innerHTML;
 box.onsubmit=e=>{e.preventDefault();ask(q.value)};

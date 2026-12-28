@@ -1,0 +1,140 @@
+(()=>{
+'use strict';
+const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],id=document.body.dataset.case,
+low=()=>document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const projects=['esccholar','sentinelx','council','nassau','edupro'];
+const studio=q('#engineering');
+function block(parent,markup,cls='demo3'){
+ const el=document.createElement('div');el.className=cls;el.innerHTML=markup;parent.append(el);return el
+}
+function selectGroup(el,fn){
+ const buttons=all('button[data-step]',el);
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(a=>a.setAttribute('aria-pressed',a===b));fn(i)});
+ buttons[0].click()
+}
+function steps(labels){return labels.map((t,i)=>'<button data-step="'+i+'">'+t+'</button>').join('')}
+function tour(el,items){
+ el.innerHTML='<button class="start3">Start 30s tour</button><button class="skip3" hidden>Skip</button><output role="status"></output>';
+ const start=q('.start3',el),skip=q('.skip3',el),out=q('output',el);let timer,sec=0;
+ function reset(){clearInterval(timer);timer=null;sec=0;out.textContent='';start.textContent='Start 30s tour';skip.hidden=true;el.classList.remove('active')}
+ function tick(){if(sec>=30)return reset();const i=[5,12,20,25,30].findIndex(v=>v>sec);out.textContent=(i+1)+' / 5   ·   '+items[i];sec++}
+ function pause(){clearInterval(timer);timer=null;start.textContent='Resume'}
+ start.onclick=()=>{if(timer)return pause();el.classList.add('active');start.textContent='Pause';skip.hidden=false;if(!sec)tick();timer=setInterval(tick,1000)};
+ skip.onclick=()=>{reset();start.focus()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)pause()})
+}
+if(id==='recruiter'){
+ const el=block(q('main'),'','demo3');el.id='tour3';q('.quick').after(el);
+ el.insertAdjacentHTML('beforebegin','<p><a href="esccholar.html">Flagship · Esccholar ↗</a> · Python, Flutter, React and applied machine learning</p>');
+ tour(el,['Atharva Sawarkar · Pune. AI and ML student, developer and co-founder.','At Esccholar I work with teachers to connect exam papers, OMR and parent reports.','SentinelX compares event signals. COUNCIL gives one question three perspectives.','Nassau covers 10,194 order lines. On EduPro, popularity led Precision@5 by 0.05 percentage points.','Download my résumé or email me using the links above.']);
+ q('main ul').insertAdjacentHTML('afterend','<h2>Results</h2><p>65.91% gross margin across the Nassau dataset. In EduPro, popularity scored 4.30% Precision@5 versus 4.25% for personalised ranking across 791 eligible learners.</p>');
+ return
+}
+if(!studio){
+ const cards=all('.gallery article');
+ const still=()=>document.documentElement.classList.toggle('pause3',low());
+ new MutationObserver(still).observe(document.body,{attributes:true,attributeFilter:['class']});still();
+ cards.forEach((c,i)=>{
+ const v=q('video',c);v.style.setProperty('--film3','film-'+projects[i]);
+ v.setAttribute('aria-label',c.dataset.short+' walkthrough');
+ const msg=block(c,'','media3');msg.setAttribute('role','status');
+ let timer;
+ v.addEventListener('waiting',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!v.paused&&v.readyState<3)msg.textContent='Preparing preview…'},800)});
+ for(const name of ['pause','playing'])v.addEventListener(name,()=>{clearTimeout(timer);if(!v.error)msg.textContent=''});
+ v.addEventListener('error',()=>{clearTimeout(timer);msg.textContent='Preview unavailable. Open the project for the full story.'});
+ c.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a||a.origin!==location.origin||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ try{sessionStorage.setItem('v3work',JSON.stringify({i,filter:q('.filters [aria-pressed=true]').textContent,top:c.getBoundingClientRect().top}))}catch{}
+ });
+ });
+ function restore(){
+ try{
+ const data=JSON.parse(sessionStorage.getItem('v3work'));if(!data||!cards[data.i])return;
+ if(location.hash!=='#work'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!projects.some(k=>document.referrer.endsWith('/'+k+'.html')))return;
+ sessionStorage.removeItem('v3work');
+ all('.filters button').find(b=>b.textContent===data.filter)?.click();
+ const card=cards[data.i];requestAnimationFrame(()=>{window.scrollBy({top:card.getBoundingClientRect().top-data.top,behavior:'instant'});q('a.stage',card).focus({preventScroll:true})})
+ }catch{}
+ }
+ addEventListener('pageshow',e=>{if(e.persisted){try{const d=JSON.parse(sessionStorage.getItem('v3work'));if(d){q('a.stage',cards[d.i]).focus({preventScroll:true});sessionStorage.removeItem('v3work')}}catch{}}else restore()});
+ for(const ev of ['click','auxclick','submit'])document.addEventListener(ev,e=>{if(document.body.classList.contains('inspect71')&&!e.target.closest('#xray71')){e.preventDefault();e.stopImmediatePropagation()}},true);
+ const lab=q('#exam'),enrol=block(lab,'<b>Practice academy · fictional records</b><br><button id="setup3">Create demo academy</button><output role="status"></output>');q('#subject').before(enrol);
+ let step=0;
+ const setup=q('#setup3'),out=q('output',enrol);
+ setup.onclick=()=>{
+ step=(step+1)%3;
+ setup.textContent=['Create demo academy','Add demo learner','Clear demo'][step];
+ out.textContent=['','Orbit Academy · Ready to enrol','Orbit Academy · Mira Patil · Roll 07. Generate a paper to issue a ticket.'][step];
+ q('#ticket3')?.remove();if(step===2&&q('#paper fieldset'))ticket()
+ };
+ function ticket(){
+ if(step!==2||!q('#paper fieldset')||q('#ticket3'))return;
+ const t=document.createElement('details');t.id='ticket3';t.innerHTML='<summary>Preview hall ticket · Fictional</summary><b>Orbit Academy / Room 02</b><p>Mira Patil · Roll 07 · '+q('#subject').value+' · '+q('#tier63').value+'<br>Seat B07 · 10:00 AM · Practice only</p>';q('#paper').prepend(t)
+ }
+ new MutationObserver(ticket).observe(q('#paper'),{childList:true});
+ q('#engine65').setAttribute('role','status');
+ return
+}
+const video=q('figure video');
+ const error=document.createElement('p');error.setAttribute('role','status');error.hidden=true;q('.cover .copy').append(error);
+ video.addEventListener('error',()=>{error.hidden=false;error.textContent='Recording unavailable. Explore the build below.'});
+ video.addEventListener('playing',()=>error.hidden=true);video.style.setProperty('--film3','film-'+id);
+const links=q('.cover .links');links.insertAdjacentHTML('beforeend','<a href="#engineering">Explore the build ↓</a>');
+const old=q('h3',studio);while(old.nextElementSibling&&!old.nextElementSibling.matches('h3'))old.nextElementSibling.remove();old.remove();
+const intro=block(studio,'');q('h2',studio).after(intro);
+const flows={
+esccholar:['Question bank|Topic and key → verified item|A wrong answer key propagates to every copy.','Paper|Items → ordered test|Freeze the question order before printing.','Print|Maths → formatted sheet|Check multi-digit powers and stacked fractions.','OMR|Bubble rows → mapped answers|A double mark needs human review.','Progress|Answers → topic totals|Keep skips separate from mistakes.','Parents|Reviewed result → notification|Delivery cannot prove that the message was read.'],
+sentinelx:['Events|Synthetic login → record|No customer telemetry is needed.','Storage|FastAPI → PostgreSQL|Access boundaries matter when reviewing events.','Features|Record → six numeric inputs|A new device alone can be legitimate.','Scoring|Inputs → Random Forest prediction|Training labels come from generated examples.','Explanation|Rules and prediction → review cues|A rule can disagree with the classifier.','Review|Cues → analyst decision|Human confirmation is required.'],
+council:['Prompt|Question → shared context|An ambiguous question can bias all speakers.','Panel|Context → three perspectives|Different roles can still share blind spots.','Interrupt|New constraint → updated prompt|Keep earlier claims separate from the correction.','Summary|Turns → decision and uncertainty|A consensus still needs external evidence.'],
+nassau:['Orders|Order lines → grouped totals|Use the same date window for both measures.','Costs|Costs and sales → profit|Missing costs can overstate profit.','Margin|Profit / sales → percentage|Zero sales make margin undefined.','Review|Product filters → comparisons|Margin alone cannot explain the cause.'],
+edupro:['Activity|Dated transactions → history|Keep future enrolments out of training.','Features|History → profile|Sparse activity gives weak preference signals.','Ranking|Profiles and ratings → shortlist|A popular topic may dominate.','Test|Top five → holdout metrics|One relevant result and five relevant results have equal hit rate.','Recommend|Ranked items → five courses|A new learner may need a popularity fallback.']
+}[id].map(s=>s.split('|'));
+const flow=block(studio,'<h3>Follow the data</h3><p>Conceptual workflow · Select a stage to inspect the handoff.</p>'+steps(flows.map((r,i)=>(i+1)+' · '+r[0]))+'<svg aria-hidden="true" viewBox="0 0 300 20"><path d="M8 10H292l-7 -5m7 5-7 5" fill="none" stroke="currentColor"/>'+flows.map((_,i)=>'<circle cx="'+(10+265*i/(flows.length-1))+'" cy="10" r="4" fill="currentColor"/>').join('')+'</svg><output role="status"></output>','flow3');intro.after(flow);
+selectGroup(flow,i=>{q('output',flow).innerHTML='<b>'+flows[i][1]+'</b><br>'+flows[i][2];all('circle',flow).forEach((x,j)=>{x.style.opacity=i===j?1:.35;x.setAttribute('r',i===j?8:4)})});
+const repo={sentinelx:'sentinelx',edupro:'EduPro-Intelligence',nassau:'Nassau-Intelligence'}[id];
+const base='https://github.com/athu-cyx/'+repo;
+const evidence={sentinelx:['docs/SentinelX-Release.md','Setup & smoke tests','ml/train_model.py','Training code'],edupro:['reports/evaluation/evaluation_metrics.json','Evaluation JSON','data/processed/course_recommendations.csv','Recommendations'],nassau:['scripts/prepare_data.py','Data preparation','src/data/validation.py','Validation']}[id];
+const repoEl=block(studio,'<b>Walkthrough</b> · <a href="'+video.getAttribute('src')+'">Open recording ↗</a><button id="replay3">Replay from start</button>','repo3');
+if(repo)repoEl.insertAdjacentHTML('beforeend','<p>athu-cyx / '+repo+'</p><a href="'+base+'">Explore source</a><a href="'+base+'#readme">README</a>'+[0,2].map(j=>'<a href="'+base+'/blob/main/'+evidence[j]+'">'+evidence[j+1]+'</a>').join(''));
+q('#replay3').onclick=()=>{video.currentTime=0;scrollTo({top:0,behavior:low()?'instant':'smooth'});if(video.paused)q('.toggle').click()};
+if(id==='nassau'){
+ const live=q('a',links);live.textContent='Open Streamlit ↗';
+ links.insertAdjacentHTML('afterend','<p>Streamlit may need time to wake. <a href="#engineering"><u>View saved dashboards below.</u></a></p>');
+ intro.innerHTML='<h3>Dashboard archive</h3><p>10,194 order lines · 15 products · 3 divisions · Jan 2024–Dec 2025. Overall gross margin was 65.91%. The source does not identify a currency.</p>'+steps(['Overview','Profitability','Factories'])+'<a id="still3" target="_blank" rel="noopener"><img loading="lazy" alt=""></a><p>Open an image at full size. These are saved views from the project repository.</p>';
+ selectGroup(intro,i=>{let img=q('img',intro);img.src=q('#still3').href='ns-'+['overview','after','factory'][i]+'.webp';img.alt=['Sales and profit overview','Profitability trends by period','Factory and product map'][i]});
+ const calc=block(intro,'<h3>What changes the margin?</h3><p>Hypothetical product · baseline price 100, unit cost 60, quantity 100.</p>'+['Selling price','Unit cost','Quantity'].map((s,i)=>'<label>'+s+' <b></b><input type="range" min="0" max="'+[200,200,500][i]+'" value="'+[100,60,100][i]+'"></label>').join('')+'<output role="status"></output><button>Restore baseline</button>');
+ const sliders=all('input',calc);calc.oninput=()=>{let [price,cost,n]=sliders.map(s=>{s.previousElementSibling.textContent=s.value;return +s.value}),sales=price*n,profit=sales-cost*n;
+ q('output',calc).innerHTML='Revenue <strong>'+sales+'</strong> · Gross profit <strong>'+profit+'</strong><br>Margin '+(sales?(profit/sales*100).toFixed(2)+'% · Δ '+(profit/sales*100-40).toFixed(2)+' pp':'undefined (zero sales)')+'<br>Change in profit from baseline '+(profit-4000)};
+ q('button',calc).onclick=()=>{sliders.forEach(s=>s.value=s.defaultValue);calc.oninput()};calc.oninput()
+}
+if(id==='sentinelx'){
+ const input=q('#risk'),label=input.closest('label');
+ intro.innerHTML='<h3>Analyst desk · read-only</h3><p>The hosted dashboard requires sign-in. Compare three synthetic records from the training CSV. These are dataset labels, not live predictions.</p>'+steps(['Routine','New device','Burst'])+'<output role="status"></output><a href="'+base+'/blob/main/ml/data/security_events.csv">Inspect dataset ↗</a>';
+ const records=[[0,8,0,0,1,3,0],[2,18,1,0,1,10,0],[21,4,0,0,5,48,1]];
+ input.max=25;intro.append(label,q('#why'));
+ selectGroup(intro,i=>{const [f,h,d,ip,n,r,y]=records[i];input.value=f;input.oninput();q('output',intro).innerHTML='<strong>'+ (y?'Anomaly label · review':'Normal label')+'</strong><br>'+h+':00 · '+f+' failed attempts · '+n+' location(s) · request frequency '+r+'<br>New device '+(d?'yes':'no')+' · New IP '+(ip?'yes':'no')+'<p>'+['Few signals here call for review. A normal label is not proof of safety.','A new device without repeated failures may be an ordinary change.','High frequency and several locations warrant a closer look. Check context before acting.'][i]+'</p>Move the slider to test a separate five-failure rule. It does not rerun the forest.'})
+}
+if(id==='edupro'){
+ intro.innerHTML='<h3>Did personalisation help?</h3><p>3,000 learners · 60 courses. Train on 7,992 transactions through 17 Oct 2025. Hold back 2,008 later transactions. Of 1,141 test learners, 350 lacked prior history, leaving 791 for comparison.</p>'+[['Precision@5 · popular',4.30],['Precision@5 · personalised',4.25],['HitRate@5 · popular',19.85],['HitRate@5 · personalised',20.10]].map(([t,v])=>'<label>'+t+' · '+v.toFixed(2)+'%<progress max="100" value="'+v+'"></progress></label>').join('')+'<p>Scale 0–100%. Popularity led by 0.05 percentage points on precision. Personalisation reached slightly more learners with at least one relevant course. Neither difference establishes statistical significance.</p><h3>Change the learner</h3><p>Illustrated examples, independent of the trained model.</p>'+steps(['New student','Python learner','Visual thinker'])+'<output role="status"></output>';
+ selectGroup(intro,i=>q('output',intro).innerHTML='Popular · Python, Excel, SQL<br><strong>Personalised · '+['Python, Excel, SQL','Pandas, Python, SQL','Plotly, Design, Excel'][i]+'</strong><br>'+['No history yet. Use the general list.','Previously completed programming courses increase the weight of data tools.','Recent visualisation courses favour charts and design.'][i])
+}
+if(id==='esccholar'){
+ intro.innerHTML='<h3>From a teacher’s desk</h3><p>I asked teachers where their exam process broke down and checked how maths printed on paper. Our team connected the paper generator to hall tickets, attendance and fees. The student and parent apps show progress. The mobile app also supports course sales.</p><p>Public website recording above. The practice workflow below uses fictional records and the same OMR simulator as the homepage.</p><a href="./#exam">Create a practice academy →</a>';
+ const tourEl=block(intro,'');tourEl.id='tour3';tour(tourEl,['Start a fictional academy and enrol a demo learner.','Choose a subject and level. Generate four questions and a matching answer sheet.','Preview the hall ticket. Mark each row or leave it blank for a skip.','Scan the sheet and compare each choice with the key.','Read the parent preview. No message leaves this simulation.'])
+}
+if(id==='council'){
+ q('details',studio)?.remove();
+ intro.innerHTML='<h3>Take the floor</h3><p>Scripted demonstration · no microphone or live model. Open the original app above to use its question editor.</p><label>Debate topic<select><option>Ship an exam update today?</option><option>Personalise a course shortlist?</option></select></label><div class="voice3">'+['Atlas','Ember','Nova'].map((n,i)=>'<span style="--c:'+['#2b52a5','#993529','#662b91'][i]+'">'+n+'</span>').join('')+'</div><button id="speak3">Start discussion</button><button id="cut3" disabled>Interrupt</button><button id="clear3">Restart</button><div role="log"></div>';
+ const start=q('#speak3'),cut=q('#cut3'),topic=q('select',intro),log=q('[role=log]',intro);let turn=0,timer,cutIn=false;
+ function stop(){clearTimeout(timer);timer=null}
+ function reset(){stop();log.replaceChildren();turn=0;cutIn=false;cut.disabled=true;start.textContent='Start discussion';all('span',intro).forEach(s=>s.classList.remove('talk3'))}
+ function next(){
+ const a=topic.selectedIndex,lines=a?['Try a small ranking experiment.','What if popular courses already perform better?',cutIn?'For new users, start with popularity and ask for interests.':'Compare both methods on later enrolments.','Keep the baseline until the ranking earns its place.']:['Release to one small class first.','What happens if the printed key changes?',cutIn?'With an exam tomorrow, freeze this version and test a copy.':'Print a proof and verify the key before enabling it.','Keep a rollback copy and review the proof with a teacher.'];
+ all('span',intro).forEach((s,i)=>s.classList.toggle('talk3',i===turn));
+ block(log,'<strong>'+['Atlas · Builder','Ember · Skeptic','Nova · Tutor','Summary'][turn]+'</strong> — '+lines[turn],'line3');
+ turn++;cut.disabled=cutIn||turn>2;start.textContent=turn===4?'Replay':'Pause';if(turn<4)timer=setTimeout(next,4000);else stop()
+ }
+ start.onclick=()=>{if(timer){stop();start.textContent='Resume';return}if(turn===4)reset();next()};
+ cut.onclick=()=>{stop();cutIn=true;turn=2;block(log,topic.selectedIndex?'You · What about new users?':'You · The exam is tomorrow.','line3');next()};
+ q('#clear3').onclick=topic.onchange=reset;addEventListener('pagehide',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)start.click()})
+}
+})();
