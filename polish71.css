@@ -166,3 +166,7 @@ body.still :is(.trace71 path,.dust71 b,.stage,.contacts,#menu nav div){animation
  #contact .contacts #copyEmail{margin-top:8px;justify-content:center}
  header #theme{width:44px;height:44px}
 }
+#format output small{color:#332755;opacity:1}
+.dark #format output:not(.printed) small{color:#e8e5ff}
+#format output.printed small{color:#171529}
+#contact .contacts a{translate:none!important;opacity:1!important}
