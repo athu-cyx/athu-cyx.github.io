@@ -33,11 +33,11 @@ const paper=q('#paper'),set=q('#subject'),gen=q('#generate');
 let timer;
 function generate(){
  clearTimeout(timer);set.disabled=gen.disabled=false;const questions=sets[set.selectedIndex];
- paper.innerHTML='<div class="printed">DEMO PAPER · 4 MARKS'+questions.map(([topic,question,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label><input type="radio" name="answer'+i+'" value="'+j+'">'+a+'</label>').join('')+'</fieldset>').join('')+'</div><button id="scan">Scan sheet</button><button id="retry">Try again</button><div role="status" id="result"></div>';
+ paper.innerHTML='<div class="printed">DEMO PAPER · 4 MARKS'+questions.map(([topic,question,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label><input type="radio" name="answer'+i+'" value="'+j+'">'+a+'</label>').join('')+'</fieldset>').join('')+'</div><button id="gradeSheet">Scan sheet</button><button id="retry">Try again</button><div role="status" id="result"></div>';
  q('#retry').onclick=generate;
  const fields=[...paper.querySelectorAll('fieldset')],report=q('#result');
- q('#scan').onclick=()=>{
- gen.disabled=set.disabled=q('#scan').disabled=true;
+ q('#gradeSheet').onclick=()=>{
+ gen.disabled=set.disabled=q('#gradeSheet').disabled=true;
  const answers=fields.map(f=>Number(f.querySelector('input:checked')?.value??-1));
  fields.forEach(f=>f.disabled=true);
  let i=0,c=0,u=0;
