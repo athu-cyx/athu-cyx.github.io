@@ -119,5 +119,10 @@ body:not(.still) .slip63 fieldset[class]:after{content:"";position:absolute;inse
 @keyframes read63{to{top:100%;opacity:0}}
 @supports(animation-timeline:view()){
 body:not(.still) :is(.lab h2,.stats,#experience summary,.report63,.slip63 legend){animation:depth63 linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-@keyframes depth63{from{opacity:.54;translate:0 20px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes depth63{from{opacity:1;translate:0 20px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
 }}
+#opening:not([hidden]){animation-duration:1.62s}
+#opening path{animation-duration:.85s;animation-delay:calc(var(--n)*16ms)}
+#opening span{animation-duration:.5s;animation-delay:.4s}
+#experience details summary{color:var(--fg)}
+@media(max-width:360px){#exam select{width:100%;margin:4px 0}#exam #generate{margin-left:0}#exam>a{display:inline-block;padding:10px 0}}
