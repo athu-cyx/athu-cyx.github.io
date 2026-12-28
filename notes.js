@@ -2,7 +2,7 @@
 const pages=[
  ['Model evaluation','#ffeb89','My favourite<br>AI prompt?<br><em>Prove it.</em>','M17 18Q13 8 30 10L67 9Q79 9 77 23L76 41Q76 49 65 49L33 50Q17 51 17 40ZM46 10V3M30 27V32M60 26V31M37 39Q46 44 55 38M9 21L9 35M84 22L84 35'],
  ['Project COUNCIL','#ffaeca','Three AIs walk<br>into a debate.<br><em>I interrupt.</em>','M10 30V36M21 18V47M32 25V40M43 4V57M54 15V50M65 24V39M76 12V46M87 28V35'],
- ['E-Sccholar','#a0f2cf','AI can grade<br>the paper.<br><em>Who grades AI?</em>','M15 12L61 5L69 49L24 56ZM28 23L47 19M30 32L43 29M48 36L57 42L82 13'],
+ ['Esccholar','#a0f2cf','AI can grade<br>the paper.<br><em>Who grades AI?</em>','M15 12L61 5L69 49L24 56ZM28 23L47 19M30 32L43 29M48 36L57 42L82 13'],
  ['Data science','#bbc8ff','A clean chart<br>can tell a<br><em>dirty lie.</em>','M12 5L10 49L86 52M17 38L34 24L45 33L78 8M62 9L78 8L77 23'],
  ['SentinelX','#ffc699','An alert is<br>a question,<br><em>not a verdict.</em>','M5 31Q42 -13 88 29Q45 74 5 31ZM59 30A14 14 0 1 1 31 30A14 14 0 1 1 59 30M45 27V33'],
  ['Human input','#f0baff','Let AI finish<br>the sentence.<br><em>Keep the pen.</em>','M12 52L18 34L62 4L75 18L30 48ZM18 34L30 48M54 10L67 23M40 51Q61 42 87 48']

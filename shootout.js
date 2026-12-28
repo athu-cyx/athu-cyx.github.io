@@ -14,17 +14,24 @@
  let goals = 0, next, shot = null, arrival = 1, frameId = 0;
  const clamp = n => Math.min(1,Math.max(0,n));
  const random = list => list[Math.floor(Math.random()*list.length)];
+
+ const mode=document.querySelector('#mode'),odds=document.querySelector('#odds');
+ let adaptive,baseline,hits=0,lucky=0;
+ mode.onchange=restart;
  function predict(){
-  for(let depth=Math.min(3,history.length); depth>=0; depth--){
-   const counts=[0,0,0];
+  let counts=[0,0,0],depth=Math.min(history.length,3);
+  for(;depth>=0;depth--){
    const pattern=history.slice(history.length-depth);
-   for(let i=depth;i<history.length;i++){
-    if(pattern.every((v,j)=>history[i-depth+j]===v)) counts[history[i]]++;
-   }
-   const max=Math.max(...counts);
-   if(max) return random([0,1,2].filter(i=>counts[i]===max));
+   for(let i=depth;i<history.length;i++)if(pattern.every((v,j)=>history[i-depth+j]===v))counts[history[i]]++;
+   if(counts.some(Boolean))break;
   }
-  return random([0,1,2]);
+  const lanes=['Left','Centre','Right'],n=counts.reduce((a,b)=>a+b,0);
+  adaptive=random([0,1,2].filter(i=>counts[i]===Math.max(...counts)));baseline=random([0,1,2]);
+  odds.innerHTML='<b>Keeper intelligence</b><p>'+ (history.map(i=>lanes[i]).join(' · ')||'No shots yet.')+'</p>'+
+   (history.length===7?(hits>lucky?'Your pattern helped the keeper.':'No adaptive advantage this time.'):'Most frequent next lane after '+(depth>0?'a repeated sequence of '+depth:'all shots')+'. Ties are random. Forecast adds one count per lane.')+
+   lanes.map((l,i)=>'<div>'+l+' · '+history.filter(x=>x===i).length+' shots <meter aria-label="'+l+'" value="'+(counts[i]+1)+'" max="'+(n+3)+'"></meter> '+Math.round(100*(counts[i]+1)/(n+3))+'%</div>').join('')+
+   '<p>Saves · Adaptive '+hits+' / Random '+lucky+'</p>';
+  return mode.selectedIndex?baseline:adaptive;
  }
  function circle(x,y,r,color){
   ctx.fillStyle=color;
@@ -113,7 +120,7 @@
  }
  function render(now){
   frameId=0;
-  const t=shot?reduced.matches?1:clamp((now-shot.start)/670):0;
+  const t=shot?(reduced.matches||document.body.classList.contains("still"))?1:clamp((now-shot.start)/670):0;
   const dive=shot?clamp((t-.16)/.84):0;
   const direction=shot?shot.keeper-1:0;
   ctx.drawImage(background,0,0);
@@ -129,7 +136,7 @@
    shot.resolved=true;
    const hit=shot.target!==shot.keeper;
    dots.children[history.length].className=hit?'hit':'miss';
-   history.push(shot.target);
+   hits+=+(adaptive===shot.target);lucky+=+(baseline===shot.target);history.push(shot.target);
    goals+=Number(hit);
    status.textContent=history.length===7?(goals>=5?'You win! ':'Keeper wins. ')+goals+' goals from 7 shots.':(hit?'Goal! ':'Saved! ')+'Keeper covered '+shots[shot.keeper].textContent.toLowerCase()+'.';
    updateBoard();
@@ -139,7 +146,7 @@
    ctx.fillStyle=shot.keeper===shot.target?'#ffaaa5':'#b7ff75';
    ctx.font='900 108px Arial';
    ctx.fillText(shot.keeper===shot.target?'SAVED!':'GOAL!',540,320);
-   if(reduced.matches||now-shot.start>1330){
+   if((reduced.matches||document.body.classList.contains("still"))||now-shot.start>1330){
     shot=null;next=predict();updateBoard();schedule();return;
    }
   }
@@ -148,14 +155,14 @@
  function schedule(){if(!frameId)frameId=requestAnimationFrame(render)}
  function onScroll(){
   const top=arena.getBoundingClientRect().top;
-  const value=reduced.matches?1:clamp((innerHeight-top)/(innerHeight*.54));
+  const value=(reduced.matches||document.body.classList.contains("still"))?1:clamp((innerHeight-top)/(innerHeight*.54));
   if(value===arrival)return;
   arrival=value;
   arena.style.setProperty('--arrival',value);
   schedule();
  }
  function restart(){
-  history.length=0;goals=0;shot=null;next=predict();
+  lucky=hits=history.length=0;goals=0;shot=null;next=predict();
   dots.replaceChildren(...Array.from({length:7},()=>document.createElement('i')));
   scout.dataset.used='no';
   status.textContent='Pick a corner or go straight down the middle.';

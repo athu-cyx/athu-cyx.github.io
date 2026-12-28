@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),motion=$('#motion'),cards=[...document.querySelectorAll('article:not(#council)')];
 const gentle=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let paused=false;
+let paused=gentle;
 const clamp=n=>Math.max(0,Math.min(1,n));
 const words=$('#about p').textContent.split(' ').map(t=>{let w=document.createElement('span');w.className='word';w.textContent=t+' ';return w});
 $('#about p').replaceChildren(...words);
@@ -8,12 +8,12 @@ function update(){
  const h=innerHeight;
  $('.ticker').style.setProperty('--angle',paused?'0deg':scrollY*.3+'deg');
  for(const h2 of [$('#work h2'),$('#contact h2')]){
- const v=paused?1:clamp((h-h2.getBoundingClientRect().top)/(.35*h));h2.style.setProperty('--offset',(v-1)*65+'px');h2.style.setProperty('--opacity',.2+.8*v)
+ const v=paused?1:clamp((h-h2.getBoundingClientRect().top)/(.35*h));h2.style.setProperty('--offset',(v-1)*65+'px');h2.style.setProperty('--opacity',.92+.08*v)
  }
  const v=paused?1:clamp((.95*h-$('#about p').getBoundingClientRect().top)/(.56*h));
- words.forEach((w,i)=>w.style.setProperty('--tone',.28+.72*clamp(v*(words.length+4)-i)));
+ words.forEach((w,i)=>w.style.setProperty('--tone',.8+.2*clamp(v*(words.length+4)-i)));
 }
-function sync(){document.body.classList.toggle('still',paused);motion.textContent=paused?'Play motion':'Pause motion';document.documentElement.style.scrollBehavior=paused||gentle?'auto':'smooth';update()}
+function sync(){document.body.classList.toggle('still',paused);motion.textContent=paused?'Play motion':'Pause motion';document.documentElement.style.scrollBehavior='auto';update()}
 motion.onclick=()=>{paused=!paused;sync()};
 let pending=false;
 function refresh(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}}
@@ -26,8 +26,8 @@ function setTheme(dark){
  theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
  try{localStorage.setItem('atharva-mode',dark?'dark':'light')}catch{}
 }
-try{setTheme(localStorage.getItem('atharva-mode')!=='light')}catch{}
-theme.onclick=()=>setTheme(!root.classList.contains('dark'));
+try{setTheme(root.classList.contains('dark'))}catch{}
+theme.onclick=()=>{const change=()=>setTheme(!root.classList.contains('dark'));if(document.startViewTransition&&!paused)document.startViewTransition(change);else change()};$('#palette').onclick=()=>theme.click();
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Kolkata'});
 function tick(){$('#clock').textContent='PUNE  /  '+clock.format(new Date())+' IST'}
 tick();setInterval(tick,1000);
@@ -41,7 +41,7 @@ function arrange(){
  photo.style.setProperty('--top',(73-53*p)+'%');
  photo.style.setProperty('--size',gentle?1:1-Math.sin(p*Math.PI)*.23-.1*p);
  photo.style.setProperty('--zoom',1.08+.09*p);
- const v=smooth(p/.39),w=smooth((p-.6)/.4);
+ const v=smooth(p/.54),w=smooth((p-.46)/.54);
  if(gentle){
    photo.style.opacity=String(.4+.6*Math.abs(1-2*p));
    photo.style.setProperty('--left',p<.5?'74%':'25%');
@@ -51,7 +51,7 @@ function arrange(){
  nameBlock.style.setProperty('--alpha',1-v);nameBlock.style.setProperty('--shift',(gentle?0:-v*48)+'%');
  bio.style.setProperty('--alpha',w);bio.style.setProperty('--shift',(gentle?0:(1-w)*48)+'%');
  bio.inert=!paused&&w<.25;nameBlock.inert=v>.75;
- document.querySelectorAll('nav a').forEach(a=>{
+ document.querySelectorAll('#menu nav a[href^="#"]').forEach(a=>{
  const box=$(a.hash).getBoundingClientRect();
  if(box.top<innerHeight*.42&&box.bottom>innerHeight*.42)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
  });
@@ -63,7 +63,7 @@ const examples=[
  ['Python · scikit-learn','Machine learning','I compare recommendation models against a simple popularity ranking and use Random Forest to score unusual activity.'],
  ['Flutter · React · TypeScript · Git','App development','I build mobile and web workflows for teachers to assemble exams and manage courses.'],
  ['Python · pandas · NumPy · EDA · Matplotlib · Seaborn · Plotly · Streamlit','Data analytics','I build interactive dashboards to show where sales volume and profit margins tell different stories.'],
- ['Kali Linux · Wireshark · Nmap · Burp Suite · OWASP','Cybersecurity','My cybersecurity training covers network and information security, SOC operations, incident response, vulnerability assessment, ethical hacking and penetration testing. I run SentinelX locally to rank events in synthetic logs.'],
+ ['Kali Linux · Wireshark · Nmap · Burp Suite · OWASP','Cybersecurity','My cybersecurity training covers network and information security, SOC operations, incident response, vulnerability assessment, ethical hacking and penetration testing. I use SentinelX to rank events in synthetic logs.'],
  ['AWS · CloudFormation · IAM · Networking','Cloud computing','I’ve studied AWS global infrastructure, core cloud services and cloud security. For an academy app, one practical question is which student records each staff role should be able to access.'],
  ['LLMs · Claude · Prompt engineering · AI-assisted coding','Generative AI','In COUNCIL, I use distinct roles to give each AI voice a reason to challenge the others. I also use AI tools while developing software.'],
  ['Product strategy · Innovation management · Business communication · Presentation skills','Product leadership','As a co-founder, I turn conversations with academy staff into priorities for our SaaS product and explain those decisions to the team.']
@@ -73,6 +73,7 @@ function choose(i){
  const [tools,title,summary]=examples[i];
  options.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  $('#details').innerHTML='<div><small>'+tools+'</small><h3>'+title+'</h3><p>'+summary+'</p></div>';
+ for(const n of [[1,4],[0],[3,4],[1],[],[2],[0]][i]){let a=cards[n].querySelector('h3 a').cloneNode(true);a.textContent+=' ↗ ';$('#details div').append(a)}
  if(i===3)$('#details div').insertAdjacentHTML('beforeend','<a href="https://github.com/athu-cyx/sentinelx" target="_blank" rel="noopener">SentinelX on GitHub ↗</a>');
 }
 options.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
@@ -148,7 +149,7 @@ player.onclose=()=>{full.pause();full.removeAttribute('src');full.load()};
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  for(const el of b.parentElement.children)el.setAttribute('aria-pressed',el===b);
  items.forEach(card=>card.hidden=b.textContent!=='All'&&!card.dataset.topics.split(' ').includes(b.textContent));
- refresh();window.dispatchEvent(new Event('resize'))
+ $('#count').textContent=items.filter(a=>!a.hidden).length+' / 5 projects';refresh();window.dispatchEvent(new Event('resize'))
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)full.pause();refresh()});
 window.addEventListener('pageshow',refresh);
@@ -166,8 +167,8 @@ window.addEventListener('pageshow',refresh);
  }
  function draw(now,once=false){
    if(!once){
-     frame=requestAnimationFrame(draw);
-     if(now-last<33||hero.getBoundingClientRect().bottom<0||document.hidden||document.querySelector("dialog[open]"))return;
+     frame=0;
+     if(hero.getBoundingClientRect().bottom<0||document.hidden||document.querySelector("dialog[open]"))return;
      last=now;
    }
    x+=(tx-x)*.06;y+=(ty-y)*.06;
@@ -181,7 +182,7 @@ window.addEventListener('pageshow',refresh);
    const grad=ctx.createLinearGradient(0,0,1200,0);
    ['#7866ff00','#5941ff44','#7260ffbb','#bbbaff','#673bff','#9deaff'].forEach((c,i)=>grad.addColorStop(i/5,c));
    ctx.strokeStyle=grad;ctx.lineWidth=mobile?1.8:1;
-   const lines=mobile?56:86;
+   const lines=mobile?24:38;
    for(let i=0;i<lines;i++){
      const f=i/(lines-1),amp=Math.sin(f*3+t)*67,drift=(x-.5)*165;
      ctx.beginPath();ctx.moveTo(-5,710+f*80);
@@ -199,6 +200,7 @@ window.addEventListener('pageshow',refresh);
  }
  hero.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=e.clientY/innerHeight});
  function start(){cancelAnimationFrame(frame);resize();if(!paused&&!gentle)frame=requestAnimationFrame(draw)}
+ let side=false;addEventListener('scroll',()=>{if(side!==(scrollPhase>.5)){side=scrollPhase>.5;start()}},{passive:true});
  addEventListener('resize',resize);motion.addEventListener('click',start);start();
 })();
 ;
@@ -213,11 +215,12 @@ function begin(){
 }
 opening.onclick=dismiss;
 opening.onanimationend=e=>{if(e.target===opening)dismiss()};
-if(paused|| (location.hash && location.hash!=='#intro' && sectionsAtStart()))dismiss();else begin();
+let seen=false;try{seen=sessionStorage.getItem('as-intro');sessionStorage.setItem('as-intro','1')}catch{}
+if(seen||paused|| (location.hash && location.hash!=='#intro' && sectionsAtStart()))dismiss();else begin();
 function sectionsAtStart(){return !!document.getElementById(location.hash.slice(1))}
 addEventListener('scroll',()=>{if(scrollY>8)dismiss()},{passive:true});
 $('#replay').onclick=()=>{$('#menu').close();if(!paused)begin()};
-const sections=[...document.querySelectorAll('main>section,#intro')].filter(el=>el.id);
+const sections=[...document.querySelectorAll('main>section,#intro')].filter(el=>['intro','about','work','activity','experience','contact'].includes(el.id));
 const rail=$('#rail');
 const glyphs={omr:['OMR scan','M4 4H20V20H4Z M2 12H22 M8 8H16 M8 16H16'],
  activity:['AI Playground','M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3Z M19 2V8M16 5H22 M19 16V22M16 19H22'],
@@ -260,7 +263,7 @@ note.oninput=()=>note.setCustomValidity('');
 $('#comment').onsubmit=e=>{
  e.preventDefault();
  if(!note.value.trim()){note.setCustomValidity('Write a note first.');note.reportValidity();return}
- location.href=$('#contact a[href^="mailto:"]').href+'?subject=Portfolio%20feedback&body='+encodeURIComponent(note.value.trim());
+ location.href=$('#contact a[href^="mailto:"]').href+'?subject='+encodeURIComponent($('#topic').value)+'&body='+encodeURIComponent(note.value.trim());
  reply.textContent='If no email app opens, copy your note and use the address below.'
 };
 $('#copyNote').onclick=async()=>{
@@ -300,7 +303,7 @@ $('#copyNote').onclick=async()=>{
      if(offsets.get(el)===y)return;
      offsets.set(el,y);
      el.style.translate=d&&!gentle?((i%2?1:-1)*d*2.3)+'vw '+y+'px':'none';
-     el.style.opacity=String(1-.76*d);
+     el.style.opacity=String(1-.16*d);
      if(el.matches('h3'))el.style.setProperty('--draw',t);
      if(!gentle&&el.matches('article,.arena,#deck,.bioTitle h2')){
        el.style.scale=1-d*.105;
@@ -321,8 +324,8 @@ $('#copyNote').onclick=async()=>{
  const landing=$('#landing'), movie=$('#showreel'),sun=$('#sun');
  const cards=[...document.querySelectorAll('.gallery article')];
  const data=[
-  ['E-Sccholar','Education','#95caff',[64,118,249],[177,252,255]],
-  ['COUNCIL','Voice AI','#ffb0dc',[201,55,173],[255,204,172]],
+  ['Esccholar','Education','#95caff',[64,118,249],[177,252,255]],
+  ['SentinelX','Security','#ffc090',[95,47,33],[255,169,92]],['COUNCIL','Voice AI','#ffb0dc',[201,55,173],[255,204,172]],
   ['Nassau','Analytics','#77ffda',[20,161,163],[136,255,191]],
   ['EduPro','Machine learning','#ffc58d',[222,101,49],[255,232,177]]
  ];
@@ -330,7 +333,7 @@ $('#copyNote').onclick=async()=>{
  let drawnAngle;
  let width,height,cx,cy,rx,ry,theta=0,target=0,frame,last=0,drag,selection=-1,burst=-1,origin,ownsHash=false;
  const visited=new Set();
- try{for(const i of JSON.parse(sessionStorage.getItem('as-worlds')||'[]'))if(data[i])visited.add(+i)}catch{}
+ try{for(const i of JSON.parse(sessionStorage.getItem('as-five')||'[]'))if(data[i])visited.add(+i)}catch{}
  function random(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
  const rand=random(410);
  const dust=Array.from({length:850},()=>[rand(),rand(),rand(),rand()*TAU]);
@@ -351,7 +354,7 @@ $('#copyNote').onclick=async()=>{
      const z=Math.sqrt(z2),v=y*.88+x*.28+z*.26,u=x+z*.38+id*13;
      let f=0,s=3,amp=.52;
      for(let i=0;i<6;i++){f+=amp*noise(u*s,v*s);s*=2.12;amp*=.5}
-     let mix=id===3?.49+.27*Math.sin(52*v+5*f)+.21*Math.sin(125*v+3*f):id===0?clamp((f-.43)*5)+.07*Math.sin(32*v):.5+.34*Math.sin(15*f+v*10)+.16*Math.sin(38*f+v*27);
+     let mix=id===1?.49+.27*Math.sin(52*v+5*f)+.21*Math.sin(125*v+3*f):id===0?clamp((f-.43)*5)+.07*Math.sin(32*v):.5+.34*Math.sin(15*f+v*10)+.16*Math.sin(38*f+v*27);
      const light=Math.max(0,-.68*x-.58*y+.43*z),edge=Math.pow(1-z,3),spec=Math.pow(Math.max(0,-.38*x-.37*y+.847*z),18);
      const k=(row*n+col)*4;
      for(let c=0;c<3;c++)p[k+c]=8+c*6+(low[c]*(1-mix)+high[c]*mix)*(.095+.99*light)+high[c]*edge*.85+spec*46;
@@ -361,7 +364,7 @@ $('#copyNote').onclick=async()=>{
  }
  const worlds=data.map(([name,kind,hue],i)=>{
    const b=document.createElement('button');
-   b.className='world'+(i===3?' rings':'');
+   b.className='world'+(i===4?' rings':'');
    b.style.setProperty('--hue',hue);b.style.setProperty('--fog',hue+'35');
    b.setAttribute('aria-label','Open '+name);
    b.innerHTML='<canvas aria-hidden="true"></canvas><span class="label"><small>0'+(i+1)+' / '+kind+'</small>'+name+'</span>';
@@ -369,8 +372,8 @@ $('#copyNote').onclick=async()=>{
  });
  function tally(){
    worlds.forEach((b,i)=>b.classList.toggle('seen',visited.has(i)));
-   $('#found').textContent=visited.size+' / 4 explored';
-   $('#warp').hidden=visited.size<4;
+   $('#found').textContent=visited.size+' / 5 explored';
+   $('#warp').hidden=visited.size<5;
  }
  function layout(){
    drawnAngle=undefined;
@@ -418,8 +421,8 @@ $('#copyNote').onclick=async()=>{
    if(drawnAngle===theta)return;
    drawnAngle=theta;
    worlds.forEach((b,i)=>{
-     const angle=theta+Math.PI*(1.25+i*.5),z=Math.sin(angle);
-     const radius=Math.min(width*.089,height*.094,93)*(1+.13*z)*(i===3?.86:1);
+     const angle=theta+Math.PI*(1.25+i*.4),z=Math.sin(angle);
+     const radius=Math.min(width*.089,height*.094,93)*(1+.13*z)*(i===4?.86:1);
      const x=cx+rx*Math.cos(angle), y=cy+ry*z;
      Object.assign(b.style,{width:2*radius+'px',height:2*radius+'px',left:x+'px',top:y+'px',zIndex:z>0?2:1});
    })
@@ -435,7 +438,8 @@ $('#copyNote').onclick=async()=>{
    if(!(paused||gentle)||theta!==target)frame=requestAnimationFrame(animate)
  }
  function run(){cancelAnimationFrame(frame);frame=requestAnimationFrame(animate)}
- function turn(delta){target+=delta*Math.PI/2;run()}
+ function turn(delta){target+=delta*TAU/5;run()}
+ $('#prev').onclick=()=>land((selection+4)%5);$('#resetCam').onclick=()=>{theta=target=0;layout();run()};$('#stopCam').onclick=()=>{motion.click();$('#stopCam').textContent=paused?'▶':'Ⅱ';run()};
  $('#spinL').onclick=()=>turn(-1);$('#spinR').onclick=()=>turn(1);
  field.onpointerdown=e=>{
    if(e.button||e.target.closest('button'))return;
@@ -445,15 +449,15 @@ $('#copyNote').onclick=async()=>{
    if(!drag)return;
    theta=target=drag.angle+(e.clientX-drag.x)/width*TAU;paint(performance.now())
  };
- field.onlostpointercapture=()=>{if(drag){drag=null;target=Math.round(theta*2/Math.PI)*Math.PI/2;run()}};
+ field.onlostpointercapture=()=>{if(drag){drag=null;target=Math.round(theta*5/TAU)*TAU/5;run()}};
  function land(i){
    if(i<0||i>=cards.length)return;
    cancelAnimationFrame(frame);
    selection=i;visited.add(i);tally();
-   try{sessionStorage.setItem('as-worlds',JSON.stringify([...visited]))}catch{}
+   try{sessionStorage.setItem('as-five',JSON.stringify([...visited]))}catch{}
    const card=cards[i],v=card.querySelector('video');
    $('#kind').textContent=data[i][1];
-   $('#loc').textContent='0'+(i+1)+' / 04';
+   $('#loc').textContent='0'+(i+1)+' / 05';
    $('#planetName').textContent=card.querySelector('h3').textContent;
    $('#landNote').textContent=card.querySelector('p').textContent;
    $('#sites').replaceChildren(...[...card.querySelectorAll('.out a')].map(a=>a.cloneNode(true)));
@@ -479,7 +483,7 @@ $('#copyNote').onclick=async()=>{
    document.querySelectorAll('video').forEach(v=>v.pause());
    sky.dispatchEvent(new Event('explore'));sky.showModal();map(false);
    worlds.forEach((b,i)=>{const el=b.querySelector('canvas');if(!el.dataset.ready){planet(el,i);el.dataset.ready='1'}});
-   $('#how').textContent=innerWidth<700?'Swipe space · Tap a planet':'Drag to rotate · Press 1–4 or pick a planet';
+   $('#how').textContent=innerWidth<700?'Swipe space · Tap a planet':'Drag to rotate · Press 1–5 or pick a planet';
  }
  function close(){
    if(ownsHash&&location.hash==='#orbit')history.back();
@@ -498,21 +502,27 @@ $('#copyNote').onclick=async()=>{
    ownsHash=false;selection=-1;cancelAnimationFrame(frame);movie.pause();movie.removeAttribute('src');movie.load();origin?.focus({preventScroll:true})
  };
  sky.oncancel=e=>{e.preventDefault();selection>=0?map():close()};
- $('#returnSite').onclick=close;$('#backMap').onclick=()=>map();$('#nextWorld').onclick=()=>land((selection+1)%4);
+ $('#returnSite').onclick=close;$('#backMap').onclick=()=>map();$('#nextWorld').onclick=()=>land((selection+1)%5);
  $('#warp').onclick=()=>{
    burst=performance.now();$('#found').textContent='✧ Orbit complete!';
-   if(!paused&&!gentle){target+=TAU;run()}
+   if(!paused&&!gentle){target+=TAU;run();sky.classList.add('burst');setTimeout(()=>sky.classList.remove('burst'),2000)}
    else sun.style.filter='hue-rotate(115deg)';
  };
  const finder=$('#finder'),query=$('#query'),matches=$('#matches');
  const links=[
-   ['Project Orbit','Interactive map','space planets projects',()=>launch()],
+   ['Project Orbit','Interactive map','launch space planets projects',()=>launch()],
    ['Résumé','PDF + web','download cv education resume',()=>location.assign('resume.html?v=17')],
    ...cards.map((el,i)=>[el.querySelector('h3').textContent,data[i][1],
-     ['flutter omr attendance test paper generator school academy','ai debate microphone agents voices llm','python pandas streamlit finance revenue dashboard data','python machine learning data recommendation courses'][i],
+     ['flutter omr attendance test paper generator school academy','security risk python random forest','ai debate microphone agents voices llm','python pandas streamlit finance revenue dashboard data','python machine learning data recommendation courses'][i],
      ()=>location.assign(el.querySelector(".stage").href)]),
-   ['SentinelX','Security analytics','local cybersecurity',()=>location.assign('sentinelx.html')],
-   ['Beat the keeper','AI Playground','game shootout football penalty',()=>jump('activity')],
+   ['Recruiter mode','Profile','education print',()=>location.assign('recruiter.html')],
+ ...Object.entries({intro:'Home',work:'Projects',exam:'Exam lab',courses:'Certifications',notes:'AI notebook',feedback:'Feedback',skills:'Skills',omr:'OMR'}).map(([id,n])=>[n,'Section',id,()=>jump(id)]),
+ ...Array.from($('#contact .contacts').querySelectorAll('a')).map(a=>[a.textContent,'Connect','email',()=>location.assign(a.href)]),
+ ...['dark','light'].map(n=>['Theme '+n,'Display','appearance',()=>setTheme(n==='dark')]),
+ ...['on','off'].map(n=>['Motion '+n,'Display','animation',()=>{if(paused===(n==='on'))motion.click()}]),
+ ['Help','Shortcuts','keyboard',()=>alert('Ctrl / Cmd + K · Search, O · Orbit, 1–5 · Planet, Escape · Close')],
+
+   ['Beat the keeper','AI Playground','play game shootout football penalty',()=>jump('activity')],
    ['About Atharva','Story','founder pune story flutter',()=>jump('about')],
    ['Experience & training','Career','internships aws unified mentor skillected certifications',()=>jump('experience')],
    ['Contact','Get in touch','email linkedin github phone hire',()=>jump('contact')],
@@ -532,11 +542,12 @@ $('#copyNote').onclick=async()=>{
  }
  function render(){
    const words=query.value.toLowerCase().trim().split(/ +/);
-   results=links.filter(row=>words.every(w=>row.slice(0,3).join(' ').toLowerCase().includes(w)));
+   const fuzzy=(str,w)=>{let i=0;for(const c of str.toLowerCase())if(c===w[i])i++;return i===w.length};
+   results=links.filter(row=>words.every(w=>row.slice(0,3).join(' ').toLowerCase().includes(w)||fuzzy(row[0],w)));
    matches.replaceChildren();
    results.forEach(([title,category],i)=>{
      const b=document.createElement('button'),label=document.createElement('span'),tag=document.createElement('small');
-     label.textContent=title;tag.textContent=category;b.append(label,tag);
+     let j=0;for(const c of title){if(c.toLowerCase()===words[0][j]){const m=document.createElement('mark');m.textContent=c;label.append(m);j++}else label.append(c)}tag.textContent=category;b.append(label,tag);
      b.onclick=()=>pick(i);matches.append(b)
    });
    if(!results.length)matches.textContent='No match. Try “AI”, “OMR” or “security”.';
@@ -549,25 +560,25 @@ $('#copyNote').onclick=async()=>{
  $('#searchKey').onclick=()=>{$('#menu').close();search()};
  $('#hideFinder').onclick=()=>finder.close();
  query.oninput=render;
- query.onkeydown=e=>{
+ query.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();finder.close();return}
    if(['ArrowDown','ArrowUp','Enter'].includes(e.key)){
      e.preventDefault();
      if(e.key==='Enter')pick(index);else highlight(index+(e.key==='ArrowDown'?1:-1))
    }
  };
  document.addEventListener('keydown',e=>{
-   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+   if(!e.target.closest('textarea,input:not(#query),select')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
      e.preventDefault();if(finder.open)finder.close();else search()
    }
  });
  document.querySelectorAll('a[href="#orbit"]').forEach(a=>a.addEventListener('click',launch));
  addEventListener('keydown',e=>{
-   if(finder.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('textarea,input,video,[contenteditable]'))return;
-   if(!sky.open){if(e.key.toLowerCase()==='o'&&!e.repeat)launch(e);return}
-   if(/^[1-4]$/.test(e.key))land(Number(e.key)-1);
+   if(finder.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('textarea,input,select,video,[contenteditable]'))return;
+   if(!sky.open){if(document.querySelector('dialog[open]'))return;if(e.key.toLowerCase()==='o'&&!e.repeat)launch(e);return}
+   if(/^[1-5]$/.test(e.key))land(Number(e.key)-1);
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
      e.preventDefault();const d=e.key==='ArrowLeft'?-1:1;
-     selection<0?turn(d):land((selection+d+4)%4)
+     selection<0?turn(d):land((selection+d+5)%5)
    }
  });
  addEventListener('hashchange',()=>{if(location.hash==='#orbit')show();else if(sky.open)sky.close()});
@@ -580,7 +591,7 @@ $('#copyNote').onclick=async()=>{
 for(let q=0;q<8;q++)$('#sheet').insertAdjacentHTML('beforeend','<div class="q"><b>'+(q+1)+'</b><i></i><i></i><i></i><i></i></div>');
 const rows=[...document.querySelectorAll('.q')],ans=[1,3,0,2,2,1,3,0];
 const steps = [
- 'A teacher picks the questions. E-Sccholar generates the test paper and its answer sheet.',
+ 'A teacher picks the questions. Esccholar generates the test paper and its answer sheet.',
  'Students fill one bubble for each answer.',
  'The OMR scanner reads each row and checks the marks against the answer key.',
  'Teachers can review the results and share them with parents.'

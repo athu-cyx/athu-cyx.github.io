@@ -75,7 +75,7 @@
   raf=0;
   const end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const percent=Math.min(1,Math.max(0,scrollY/end));
-  const positions=sections.map(s=>s.getBoundingClientRect());
+  document.body.style.setProperty("--progress",percent);const positions=sections.map(s=>s.getBoundingClientRect());
   const done=scrollY>=end-2;
   if(film&&!reduced.matches)film.style.setProperty('--travel',Math.min(1,percent*3));
   let current=0;
@@ -93,7 +93,7 @@
  render();
  const footer=document.querySelector('footer a');
  const target=footer.getAttribute('href').split('.')[0];
- const posters={esccholar:'academy',council:'chamber',nassau:'nassau',edupro:'edupro'};
+ const posters={sentinelx:'sentinel',esccholar:'academy',council:'chamber',nassau:'nassau',edupro:'edupro'};
  if(posters[target]){
   const img=document.createElement('img');img.src=new URL(posters[target]+'.jpg',document.currentScript.src);img.alt='';img.loading='lazy';footer.append(img)
  }else footer.classList.add('shield');
