@@ -1,0 +1,92 @@
+(()=>{
+const $=id=>document.getElementById(id+'65'),thread=$('thread'),q=$('question'),gen=$('gen'),status=$('engine');
+const facts=[
+['atharva sawarkar who introduction about yourself kaun bio profile pune education college studies diploma rit qualification','Atharva Vijay Sawarkar is an AI/ML diploma student at RIT Polytechnic in Lohagaon, Pune. He co-founded Esccholar and builds Flutter software for academies.','#about'],
+['hiring summary hire recruiter strengths role developer why resume career','Atharva combines Flutter product development at Esccholar with Python analytics and ML evaluation. Ask him how teacher feedback shaped the exam workflow or why EduPro’s simpler baseline won.','recruiter.html'],
+['esccholar escholar academy built founder company flutter attendance paper generator omr scanning teachers exam kya banaya','At Esccholar, Atharva and his team built a workflow from question paper generation to OMR scanning and progress reports. They also connect student records with attendance, schedules and test series.','esccholar.html'],
+['sentinelx sentinel security detection threats rules forest fastapi','SentinelX compares rules with a Random Forest on synthetic security events. The public preview shows sign-in. The case study explains what the experiment can establish.','sentinelx.html'],
+['council voice debate speakers interruption','Project COUNCIL lets you follow three speakers and interrupt an AI debate by voice. Custom debates require an AI connection.','council.html'],
+['nassau candy finance analytics dashboard profit margin sales','Nassau compares sales, costs and profit across 10,194 order lines using Python, pandas, Plotly and Streamlit. The dashboard helps distinguish high revenue from high margins.','nassau.html'],
+['edupro learners recommendation courses model won winner results precision accuracy baseline','EduPro tested recommendations for 791 learners. The five most popular courses scored 4.30% precision@5 versus 4.25% for personalised picks. Popularity won by 0.05 percentage points.','edupro.html'],
+['experience internships intern unified mentor skillected job work history','Atharva worked on data science and cybersecurity at SkillEcted. At Unified Mentor he analysed product margins and course recommendations. He also co-founded Esccholar.','#experience'],
+['skills technology tech stack tools programming languages python machine learning','Atharva uses Flutter for app development, Python and pandas for analysis, scikit-learn for ML, FastAPI for APIs and Plotly with Streamlit for dashboards.','#skills'],
+['certifications certificates aws credentials workshops training courses','His learning record includes AWS Academy Cloud Foundations, Cloud Practitioner Essentials, SkillEcted Data Science with AIML and TCS iON Communication Skills. Check the dates in his learning record.','#courses'],
+['contact email mail reach phone mobile number connect baat','Email atharvasawarkar15@gmail.com or call +91 8080425402. For project enquiries, include your goal and timeline.','#contact'],
+['projects portfolio show list work demos','Explore Esccholar for education software, SentinelX for security analytics, COUNCIL for conversational AI, Nassau for financial analytics and EduPro for recommendations.','#work'],
+['github code repositories','Browse Atharva’s public repositories on GitHub.','https://github.com/athu-cyx'],
+['linkedin social','See Atharva’s LinkedIn profile for his professional background.','https://www.linkedin.com/in/atharva-sawarkar-b94129424/']
+];
+const words=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
+const features=w=>new Set([w,w,w,...Array.from({length:w.length-2},(_,i)=>':'+w.slice(i,i+3))]);
+const docs=facts.map(([s])=>words(s).map(features));
+function match(s){
+ let scores=docs.map(row=>words(s).filter(w=>w.length>2).reduce((sum,w)=>{
+ const x=features(w);return sum+Math.max(...row.map(y=>{const sim=[...x].filter(z=>y.has(z)).length/Math.sqrt(x.size*y.size);return y.has(w)?1:sim>.57?sim:0}))
+ },0));return Math.max(...scores)?scores.indexOf(Math.max(...scores)):-1
+}
+const endpoint='https://ask-atharva.atharvasawarkar15.workers.dev/';
+const extra=[
+['Flutter, paper generation, OMR scanning and student records.','A teacher selects questions and checks the paper layout. After the test, scanned OMR sheets connect results to student progress reports.','The team built exam tools alongside attendance and scheduling. Public performance figures aren’t listed.'],
+['Random Forest and FastAPI.','SentinelX compares explicit rules and learned patterns on synthetic events. A rule gives a traceable reason for a flag. The model offers a second perspective.','The dataset is synthetic. It cannot establish real-world attack detection rates.'],
+['Voice input and a three-speaker AI debate interface. The public case study does not name the model provider.','Start with a question, follow the speakers, then interrupt by voice to redirect the debate.','A custom debate requires an AI connection.'],
+['Python, pandas, NumPy, Plotly and Streamlit.','The dashboard compares sales with costs across product lines, so a high-selling item with low margins is easier to spot.','The dataset contains 10,194 order lines.'],
+['Python, pandas, scikit-learn, Plotly and Streamlit.','EduPro uses course information and learner activity to rank courses, then checks its top five against a popularity baseline.','Across 791 learners, popularity led 4.30% to 4.25% on precision@5. Next step: test each ranking signal separately.']
+];
+const box=$('ask'),voice=document.createElement('div');
+voice.className='voiceLine';
+voice.innerHTML='<button type="button" id="mic65">◉ Speak</button><select aria-label="Voice language" id="lang65"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="mr-IN">मराठी</option></select><button type="button" id="auto65" aria-pressed="false">Read aloud · off</button><button type="button" id="stop65" hidden>Stop</button>';
+const info=document.createElement('div');info.className='notice66';info.setAttribute('role','status');box.after(voice,info);
+const mic=$('mic'),lang=$('lang'),auto=$('auto'),stop=$('stop'),tts=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec,read=false,last=-1,history=[],model,job,serial=0;
+const LM=window.LanguageModel;
+status.textContent='Local search · public facts';
+async function enable(){try{gen.disabled=true;model=await LM.create();gen.hidden=true;status.textContent='On-device AI'}catch{info.textContent='Model unavailable. Local answers still work.'}finally{gen.disabled=false}}
+gen.onclick=enable;
+if(!endpoint&&LM)LM.availability().then(a=>{if(a==='available')enable();if(a==='downloadable'){gen.hidden=false;gen.textContent='Download browser AI (several GB possible)'}}).catch(()=>{});
+if(endpoint)status.textContent='Cloudflare AI · recent messages sent for each reply';
+function silence(){tts?.cancel();if(!job)stop.hidden=true}
+function speak(text){if(!tts)return;silence();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097f]/.test(text)?(lang.value==='mr-IN'?'mr-IN':'hi-IN'):'en-IN';u.onend=()=>{if(!job&&!tts.speaking)stop.hidden=true};u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))info.textContent='Voice unavailable. Read the reply above.'};stop.hidden=false;tts.speak(u)}
+auto.hidden=!tts;auto.onclick=()=>{read=!read;auto.setAttribute('aria-pressed',read);auto.textContent='Read aloud · '+(read?'on':'off');if(!read)silence()};
+if(!SR){mic.hidden=true;info.textContent='Use your keyboard microphone for dictation.'}
+mic.onclick=()=>{
+ if(rec){rec.stop();return}
+ silence();const r=new SR();rec=r;r.lang=lang.value;r.interimResults=false;
+ r.onresult=e=>{if(rec===r){q.value=e.results[0][0].transcript.slice(0,260);info.textContent='Review your question and tap ↑ to send.';q.focus()}};
+ r.onerror=()=>{if(rec===r)info.textContent='Check microphone permission or use keyboard dictation.'};
+ r.onend=()=>{if(rec===r){rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
+ try{r.start();mic.textContent='Finish';mic.setAttribute('aria-pressed',true);info.textContent='Listening…'}catch{r.onerror();r.onend()}
+};
+function say(text,mine=false){const p=document.createElement('p');if(mine)p.className='mine';p.textContent=text;thread.append(p);thread.scrollTop=thread.scrollHeight;return p}
+function cancel(){serial++;job?.abort();job=null;silence();box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.abort();current.onend()}}
+stop.onclick=cancel;
+const names=['Esccholar','SentinelX','COUNCIL','Nassau','EduPro'];
+async function ask(text){
+ const s=text.trim();if(!s||job)return;cancel();q.value='';info.textContent='';say(s,true);
+ const ix=[/esc+h?olar|escholar|paper generator|omr|स्कॉलर/i,/sentinel|सेंटिनेल/i,/council|काउंसिल/i,/nassau|candy|नासाउ/i,/edupro|edu pro|एडुप्रो/i].findIndex(re=>re.test(s));
+ let i=ix>=0?ix+2:match(s);
+ const type=/stack|tech|tools|built with|language|framework|use ki|टेक|तकनीक/i.test(s)?0:/result|metric|accuracy|score|won|limitations|कितने|रिजल्ट/i.test(s)?2:/how|work|more|explain|detail|flow|kaise|aur bata|कैसे|अधिक/i.test(s)?1:-1;
+ if(ix<0&&last>=2&&last<=6&&(type>=0||/^(it|link|source|isme|iska|usme|उस|इस)/i.test(s))&&!/intern|contact|all projects|education|experience|skills|certificat/i.test(s))i=last;
+ if(i>=0)last=i;
+ const project=i>=2&&i<=6;
+ let reply=project&&type>=0?(extra[i-2][type].startsWith(names[i-2])?'':names[i-2]+' · ')+extra[i-2][type]:facts[i]?.[1]||'Try a question about Atharva’s projects, internships, skills or education.';
+ const p=say('Thinking…');p.dataset.wait='';const id=serial;job=new AbortController();const signal=job.signal;stop.hidden=false;box.querySelector('button').disabled=true;
+ const timer=setTimeout(()=>{if(id===serial)job?.abort()},32000);
+ try{
+ if(endpoint){
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:(s.length<212 && !/[\u0900-\u097f]|\b(kya|kaise|bata|hai|ka|mein|usme|iska|aur|bhai|kis|kya|ki|karo|hinglish|hindi|marathi)\b/i.test(s) ? 'Answer in English. '+s : s),history:history.slice(-6),topic:project?names[i-2]:''}),signal});
+ if(!res.ok)throw Error();const data=await res.json();if(!data.answer)throw Error();reply=data.answer;status.textContent='Cloudflare AI · recent messages sent for each reply'
+ }else if(model){const session=await model.clone();try{reply=await session.prompt('Answer only about Atharva from this evidence. Avoid invented details. Evidence: '+JSON.stringify([facts[i],extra[i-2]])+' Recent conversation: '+JSON.stringify(history.slice(-4))+' Question: '+s,{signal})}finally{session.destroy()}}
+ }catch{if(id===serial)info.textContent='AI unavailable · showing local profile facts.'}finally{clearTimeout(timer)}
+ if(id!==serial)return;job=null;stop.hidden=true;box.querySelector('button').disabled=false;delete p.dataset.wait;p.textContent=reply+'\n';
+ history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
+ if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗';p.append(a)}
+ if(tts){const b=document.createElement('button');b.className='listen';b.textContent='▶ Listen';b.onclick=()=>speak(reply);p.append(b)}
+ if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
+ thread.scrollTop=thread.scrollHeight;if(read)speak(reply)
+}
+const initial=$('prompts').innerHTML;
+box.onsubmit=e=>{e.preventDefault();ask(q.value)};
+$('prompts').onclick=e=>{if(e.target.matches('button'))ask(e.target.textContent)};
+$('clear').onclick=()=>{cancel();history=[];last=-1;thread.replaceChildren();$('prompts').innerHTML=initial;info.textContent='';q.value='';q.focus()};
+window.addEventListener('pagehide',cancel);
+})();
