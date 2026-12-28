@@ -44,21 +44,51 @@ async function enable(){try{gen.disabled=true;model=await LM.create();gen.hidden
 gen.onclick=enable;
 if(!endpoint&&LM)LM.availability().then(a=>{if(a==='available')enable();if(a==='downloadable'){gen.hidden=false;gen.textContent='Download browser AI (several GB possible)'}}).catch(()=>{});
 if(endpoint)status.textContent='Cloudflare AI · recent messages sent for each reply';
-function silence(){tts?.cancel();if(!job)stop.hidden=true}
-function speak(text){if(!tts)return;silence();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097f]/.test(text)?(lang.value==='mr-IN'?'mr-IN':'hi-IN'):'en-IN';u.onend=()=>{if(!job&&!tts.speaking)stop.hidden=true};u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))info.textContent='Voice unavailable. Read the reply above.'};stop.hidden=false;tts.speak(u)}
+let spoken=null;
+function silence(){spoken=null;tts?.cancel();if(!job)stop.hidden=true}
+function speak(text){
+ if(!tts||job||rec)return;
+ silence();
+ const u=new SpeechSynthesisUtterance(text);spoken=u;
+ u.lang=/[\u0900-\u097f]/.test(text)?(lang.value==='mr-IN'?'mr-IN':'hi-IN'):'en-IN';
+ function finish(){if(spoken===u){spoken=null;if(!job)stop.hidden=true}}
+ u.onend=finish;
+ u.onerror=e=>{
+  if(spoken!==u)return;finish();
+  if(!['interrupted','canceled'].includes(e.error)){
+   info.textContent='Voice unavailable. Read the reply above.';
+   if(read)auto.click()
+  }
+ };
+ stop.hidden=false;
+ try{tts.speak(u)}catch{u.onerror({error:'unavailable'})}
+}
+function alignReply(p){
+ requestAnimationFrame(()=>{
+  if(!p.isConnected||!thread.contains(p))return;
+  const rect=thread.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;
+  const top=window.visualViewport?.offsetTop||0;
+  if(rect.bottom<top||rect.top>top+h)return;
+  thread.scrollTop+=p.getBoundingClientRect().top-rect.top;
+  const bottom=box.getBoundingClientRect().bottom;
+  const delta=rect.top-top-86;
+  if(delta<0||bottom>top+h-48)window.scrollBy({top:delta,behavior:'instant'});
+ });
+}
 auto.hidden=!tts;auto.onclick=()=>{read=!read;auto.setAttribute('aria-pressed',read);auto.textContent='Read aloud · '+(read?'on':'off');if(!read)silence()};
 if(!SR){mic.hidden=true;info.textContent='Use your keyboard microphone for dictation.'}
 mic.onclick=()=>{
- if(rec){rec.stop();return}
- silence();const r=new SR();rec=r;r.lang=lang.value;r.interimResults=false;
+ if(job)return;
+ if(rec){try{rec.stop()}catch{rec?.onend()}return}
+ silence();let r;try{r=new SR()}catch{info.textContent='Use keyboard dictation.';return}rec=r;r.lang=lang.value;r.interimResults=false;
  r.onresult=e=>{if(rec===r){q.value=e.results[0][0].transcript.slice(0,260);info.textContent='Review your question and tap ↑ to send.';q.focus()}};
  r.onerror=()=>{if(rec===r)info.textContent='Check microphone permission or use keyboard dictation.'};
  r.onend=()=>{if(rec===r){rec=null;mic.textContent='◉ Speak';mic.setAttribute('aria-pressed',false);if(info.textContent==='Listening…')info.textContent=''}};
  try{r.start();mic.textContent='Finish';mic.setAttribute('aria-pressed',true);info.textContent='Listening…'}catch{r.onerror();r.onend()}
 };
 function say(text,mine=false){const p=document.createElement('p');if(mine)p.className='mine';p.textContent=text;thread.append(p);thread.scrollTop=thread.scrollHeight;return p}
-function cancel(){serial++;job?.abort();job=null;silence();box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.abort();current.onend()}}
-stop.onclick=cancel;
+function cancel(){serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
+stop.onclick=()=>{const waiting=!!job;cancel();if(waiting)status.textContent='Request stopped'};
 const names=['Esccholar','SentinelX','COUNCIL','Nassau','EduPro'];
 async function ask(text){
  const s=text.trim();if(!s||job)return;cancel();q.value='';info.textContent='';say(s,true);
@@ -66,23 +96,24 @@ async function ask(text){
  let i=ix>=0?ix+2:match(s);
  const type=/stack|tech|tools|built with|language|framework|use ki|टेक|तकनीक/i.test(s)?0:/result|metric|accuracy|score|won|limitations|कितने|रिजल्ट/i.test(s)?2:/how|work|more|explain|detail|flow|kaise|aur bata|कैसे|अधिक/i.test(s)?1:-1;
  if(ix<0&&last>=2&&last<=6&&(type>=0||/^(it|link|source|isme|iska|usme|उस|इस)/i.test(s))&&!/intern|contact|all projects|education|experience|skills|certificat/i.test(s))i=last;
+ if(ix<0&&last>=2&&last<=6&&/^(why\b|what about (it|that)|and (why|then)|tell me more|क्यों|और बताओ|kyu\b|kyun\b)/i.test(s)&&!/(contact|education|hire|atharva|resume|skills|intern|other projects)/i.test(s))i=last;
  if(i>=0)last=i;
  const project=i>=2&&i<=6;
  let reply=project&&type>=0?(extra[i-2][type].startsWith(names[i-2])?'':names[i-2]+' · ')+extra[i-2][type]:facts[i]?.[1]||'Try a question about Atharva’s projects, internships, skills or education.';
- const p=say('Thinking…');p.dataset.wait='';const id=serial;job=new AbortController();const signal=job.signal;stop.hidden=false;box.querySelector('button').disabled=true;
+ const p=say('Thinking…');p.dataset.wait='';const id=serial;job=new AbortController();status.textContent='Contacting Cloudflare AI…';const signal=job.signal;stop.hidden=false;mic.disabled=box.querySelector('button').disabled=true;
  const timer=setTimeout(()=>{if(id===serial)job?.abort()},32000);
  try{
  if(endpoint){
  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:(s.length<212 && !/[\u0900-\u097f]|\b(kya|kaise|bata|hai|ka|mein|usme|iska|aur|bhai|kis|kya|ki|karo|hinglish|hindi|marathi)\b/i.test(s) ? 'Answer in English. '+s : s),history:history.slice(-6),topic:project?names[i-2]:''}),signal});
  if(!res.ok)throw Error();const data=await res.json();if(!data.answer)throw Error();reply=data.answer;status.textContent='Cloudflare AI · recent messages sent for each reply'
  }else if(model){const session=await model.clone();try{reply=await session.prompt('Answer only about Atharva from this evidence. Avoid invented details. Evidence: '+JSON.stringify([facts[i],extra[i-2]])+' Recent conversation: '+JSON.stringify(history.slice(-4))+' Question: '+s,{signal})}finally{session.destroy()}}
- }catch{if(id===serial)info.textContent='AI unavailable · showing local profile facts.'}finally{clearTimeout(timer)}
- if(id!==serial)return;job=null;stop.hidden=true;box.querySelector('button').disabled=false;delete p.dataset.wait;p.textContent=reply+'\n';
+ }catch{if(id===serial){status.textContent='Local profile facts';info.textContent='AI unavailable · showing local profile facts.'}}finally{clearTimeout(timer)}
+ if(id!==serial)return;job=null;stop.hidden=true;mic.disabled=box.querySelector('button').disabled=false;delete p.dataset.wait;p.textContent=reply+'\n';
  history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
  if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗︎';p.append(a)}
  if(tts){const b=document.createElement('button');b.className='listen';b.textContent='▶︎ Listen';b.onclick=()=>speak(reply);p.append(b)}
  if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
- thread.scrollTop=thread.scrollHeight;if(read)speak(reply)
+ alignReply(p);if(read)speak(reply)
 }
 const initial=$('prompts').innerHTML;
 box.onsubmit=e=>{e.preventDefault();ask(q.value)};
