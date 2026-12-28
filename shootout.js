@@ -11,6 +11,9 @@
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const lanes = [234,540,846];
  const history = [];
+ const replay=document.createElement('button');replay.textContent='Replay kick';replay.disabled=true;
+ arena.querySelector('#again').after(replay);let savedShot;
+ replay.onclick=()=>{if(!savedShot||shot)return;shot={...savedShot,start:performance.now(),replay:true};updateBoard();schedule()};
  let goals = 0, next, shot = null, arrival = 1, frameId = 0;
  const clamp = n => Math.min(1,Math.max(0,n));
  const random = list => list[Math.floor(Math.random()*list.length)];
@@ -111,7 +114,7 @@
   ctx.restore();
  }
  function updateBoard(){
-  score.textContent=goals+(goals===1?' goal':' goals');
+  replay.disabled=!!shot||!savedShot;score.textContent=goals+(goals===1?' goal':' goals');
   turn.textContent=history.length===7?'Full time':'Kick '+(history.length+1)+' / 7';
   shots.forEach(b=>b.disabled=!!shot||history.length===7);
   arena.classList.toggle('shooting',!!shot);
@@ -121,25 +124,36 @@
  function render(now){
   frameId=0;
   const t=shot?(reduced.matches||document.body.classList.contains("still"))?1:clamp((now-shot.start)/670):0;
-  const dive=shot?clamp((t-.16)/.84):0;
+  const progress=clamp((t-.1)/.9),dive=progress*progress*(3-2*progress);
+  const bend=shot?Math.sin(Math.min(1,t*4)*Math.PI)*12:0;
   const direction=shot?shot.keeper-1:0;
   ctx.drawImage(background,0,0);
-  keeper(540+direction*272*dive,294-44*Math.sin(dive*Math.PI)-15*dive,direction*1.18*dive,dive);
+  keeper(540+direction*272*dive,294+bend-76*Math.sin(dive*Math.PI)+29*dive,direction*1.18*dive,dive);
   const end=shot?lanes[shot.target]:540;
-  const x=540+(end-540)*t+Math.sin(t*Math.PI)*Math.sign(end-540)*44;
+  const x=540+(end-540)*t*(.74+.26*t)+Math.sin(t*Math.PI)*Math.sign(end-540)*44;
   const y=548+62*(1-arrival)-t*278-110*Math.sin(Math.PI*t);
-  const r=45-25*t;
+  const r=45/(1+t*1.25);
+  if(shot&&t===1&&shot.target!==shot.keeper){
+   const force=clamp(1-(now-shot.start-670)/420);
+   for(let j=-3;j<=3;j++){
+    ctx.beginPath();ctx.moveTo(x+j*23,146);ctx.quadraticCurveTo(x+j*25+force*28,215-force*40,x+j*23,402);
+    ctx.strokeStyle='#bceaff99';ctx.lineWidth=2;ctx.stroke()
+   }
+  }
   ctx.save();ctx.translate(x,593-184*t);ctx.scale(1,.2);circle(0,0,r*1.35,'#00193373');ctx.restore();
   football(x,y,r,t*11+arrival*5);
   if(!shot)return;
   if(t===1 && !shot.resolved){
    shot.resolved=true;
+   if(!shot.replay){
+   savedShot={target:shot.target,keeper:shot.keeper};
+   if(!reduced.matches&&!document.body.classList.contains('still'))score.animate([{scale:1.14},{scale:1}],{duration:400});
    const hit=shot.target!==shot.keeper;
    dots.children[history.length].className=hit?'hit':'miss';
    hits+=+(adaptive===shot.target);lucky+=+(baseline===shot.target);history.push(shot.target);
    goals+=Number(hit);
    status.textContent=history.length===7?(goals>=5?'You win! ':'Keeper wins. ')+goals+' goals from 7 shots.':(hit?'Goal! ':'Saved! ')+'Keeper covered '+shots[shot.keeper].textContent.toLowerCase()+'.';
-   updateBoard();
+   updateBoard();}
   }
   if(shot.resolved){
    ctx.fillStyle='#071333cc';ctx.fillRect(0,167,1080,230);
@@ -147,7 +161,7 @@
    ctx.font='900 108px Arial';
    ctx.fillText(shot.keeper===shot.target?'SAVED!':'GOAL!',540,320);
    if((reduced.matches||document.body.classList.contains("still"))||now-shot.start>1330){
-    shot=null;next=predict();updateBoard();schedule();return;
+    if(!shot.replay)next=predict();shot=null;updateBoard();schedule();return;
    }
   }
   schedule();
@@ -161,7 +175,7 @@
   arena.style.setProperty('--arrival',value);
   schedule();
  }
- function restart(){
+ function restart(){savedShot=null;
   lucky=hits=history.length=0;goals=0;shot=null;next=predict();
   dots.replaceChildren(...Array.from({length:7},()=>document.createElement('i')));
   scout.dataset.used='no';
