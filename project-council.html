@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Council — Voice Chamber</title
+  ><link rel="stylesheet" href="council-chamber.css" />
+  <link rel="stylesheet" href="council-lab.css" /><meta
+    name="description"
+    content="Listen to three perspectives, challenge their assumptions and compare two options in a weighted decision lab. Built by Atharva Sawarkar."
+  /><link
+    rel="canonical"
+    href="https://athu-cyx.github.io/project-council.html"
+  /><meta name="theme-color" content="#05080d" />
+  <header>
+    <div class="brand">
+      <svg
+        viewBox="0 0 42 38"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+      >
+        <path d="M4 33 21 4 38 33H16L25 18M12 33 21 18M21 27H34" /></svg
+      >COUNCIL
+    </div>
+    <div class="row">
+      <button id="audio" aria-pressed="true">◖))　Voice on</button
+      ><button id="setup">Connect free AI ↗︎</button>
+    </div>
+  </header>
+  <main>
+    <div class="bridge">
+      <h1>Voice chamber</h1>
+      <a href="#lab">Decision lab ↓</a
+      ><a
+        href="https://github.com/athu-cyx/athu-cyx.github.io/blob/main/COUNCIL.md"
+        >Source ↗︎</a
+      >
+    </div>
+    <section>
+      <div class="hud">
+        <small><i></i><span id="mode">Demo mode</span></small
+        ><small id="phase">Tap a voice to preview</small>
+      </div>
+      <div class="world">
+        <img width="1440" height="478" src="council-chamber.webp" alt="" />
+        <div id="lights" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+      <div id="cast"></div>
+      <div id="screen" hidden>
+        <div id="speaker"></div>
+        <div id="caption" aria-live="polite"></div>
+        <div id="bars"></div>
+      </div>
+      <div class="dock">
+        <div id="entry">
+          <label for="q">QUESTION</label
+          ><textarea
+            rows="1"
+            maxlength="2500"
+            id="q"
+            placeholder="Ask the council anything…"
+          >
+Would you lie to save a life?</textarea>
+        </div>
+        <div id="turn" hidden>
+          <label for="point">YOUR TURN</label
+          ><textarea
+            rows="2"
+            maxlength="1600"
+            id="point"
+            placeholder="Challenge the council or ask a follow-up…"
+          ></textarea>
+          <div class="row">
+            <button id="discard">Cancel</button
+            ><button id="send" class="primary">Send to all three</button>
+          </div>
+        </div>
+        <div class="row tools">
+          <button id="mic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" /></svg
+            ><span id="micText">Ask by voice</span>
+          </button>
+          <select aria-label="Speech language" id="language">
+            <option value="en-IN">English (IN)</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="mr-IN">मराठी</option>
+            <option value="en-US">English (US)</option>
+          </select>
+          <button id="type" hidden>Type a reply</button
+          ><button id="hands" hidden aria-pressed="false">Hands-free</button>
+        </div>
+        <div id="notice">
+          Mic uses your browser’s speech service. Audio may be processed online.
+        </div>
+        <div class="row controls">
+          <div id="status" role="status">Scripted debate · 3 voices</div>
+          <div class="row">
+            <button id="stop" hidden>■　Stop</button
+            ><button class="primary" id="run">▶︎　Play debate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav id="examples" aria-label="Sample debates"></nav>
+    <div id="log" hidden>
+      <div class="row">
+        <h2>Session transcript</h2>
+        <button id="save">Export ↓</button>
+      </div>
+      <div class="searchline">
+        <input
+          id="search"
+          type="search"
+          aria-label="Search transcript"
+          placeholder="Find an argument…"
+        /><select id="filter" aria-label="Filter by speaker">
+          <option value="">All speakers</option>
+          <option>Atlas</option>
+          <option>Ember</option>
+          <option>Nova</option>
+          <option>You</option></select
+        ><button id="pinned" aria-pressed="false">Pinned only</button
+        ><output id="matches"></output>
+      </div>
+      <div id="results"></div>
+      <button id="reset">＋ New question</button>
+    </div>
+    <div id="lab">
+      <div class="labtop">
+        <small>02　/　Decision lab</small><a href="#saved">Saved briefs ↓</a>
+      </div>
+      <h2>What changes <em>your mind?</em></h2>
+      <p>
+        Compare two paths. Set priorities and rate each option from 1 to 10. The
+        starting scores are examples you can change.
+      </p>
+      <div id="quotes"></div>
+      <div class="board">
+        <div class="scores">
+          <div class="dial">
+            <strong id="margin"></strong><small>Point gap</small>
+          </div>
+          <h3 id="winner"></h3>
+          <p id="stress"></p>
+          <button id="challenge">Challenge this result ↑</button>
+        </div>
+        <div class="matrix">
+          <div class="matrixRow">
+            <b>Priority</b
+            ><input id="optA" maxlength="45" aria-label="Option A" /><input
+              id="optB"
+              maxlength="45"
+              aria-label="Option B"
+            />
+          </div>
+          <div id="criteria"></div>
+          <div class="matrixRow totals">
+            <b>Weighted score</b><output id="scoreA"></output
+            ><output id="scoreB"></output>
+          </div>
+          <div class="labtop">
+            <button id="another">＋ Criterion</button
+            ><button id="defaults">Reset scores</button>
+          </div>
+        </div>
+      </div>
+      <label for="reason">Your decision &amp; next step</label>
+      <textarea
+        id="reason"
+        rows="3"
+        maxlength="2000"
+        placeholder="What would you try first? What evidence would reverse the decision?"
+      ></textarea>
+      <div class="labtop actions">
+        <button class="primary" id="remember">Save on device</button
+        ><button id="brief">Export brief ↓</button
+        ><button id="json">JSON ↓</button>
+      </div>
+      <p id="savedStatus" role="status">
+        Saved briefs include the transcript and scores on this device. Your API
+        key is excluded.
+      </p>
+      <div id="saved">
+        <a href="#" style="float: right">↑ Chamber</a
+        ><small>03　/　Saved briefs</small>
+        <div id="archive"></div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span><a href="council.html">← Atharva Sawarkar · Case study</a></span
+    ><small>COUNCIL　/　05</small>
+  </footer>
+  <dialog id="consent">
+    <h2>Hands-free debate</h2>
+    <p>
+      Wear headphones to avoid picking up AI voices. The mic stays on while this
+      page is visible, until you turn it off or stop the session. Your browser
+      may process audio online.
+    </p>
+    <p>
+      Speaking interrupts playback. After a short pause, your words and recent
+      debate context go to all three models automatically. Each turn uses 3
+      requests. Free mode uses only free models. Custom models may charge. Use
+      the regular mic to review before sending.
+    </p>
+    <div class="row">
+      <button id="noHands">Cancel</button
+      ><button class="primary" id="yesHands">Enable mic</button>
+    </div>
+  </dialog>
+  <dialog id="settings">
+    <form id="config">
+      <div class="row">
+        <h2>Connect AI</h2>
+        <button type="button" id="close" aria-label="Close">✕</button>
+      </div>
+      <div class="plans">
+        <button type="button" id="free" aria-pressed="true">Free only</button
+        ><button type="button" id="custom" aria-pressed="false">
+          Custom models
+        </button>
+      </div>
+      <p id="pricing">
+        Three distinct free models. No paid fallback. Free capacity varies.
+      </p>
+      <label
+        >OpenRouter API key<input
+          required
+          type="password"
+          id="key"
+          autocomplete="off"
+          placeholder="sk-or-…"
+      /></label>
+      <a
+        href="https://openrouter.ai/keys"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Create a free key ↗︎</a
+      >
+      <p>
+        Key stays in this tab’s memory. Prompts and recent replies go to
+        OpenRouter and model providers. Avoid sensitive data.
+      </p>
+      <label
+        >Debate length<select id="length">
+          <option value="quick">Quick · 3 opening answers</option>
+          <option value="full">Full · 7 calls including verdict</option>
+        </select></label
+      >
+      <p>Each follow-up uses 3 more requests. Replay is local.</p>
+      <details id="selectModels">
+        <summary>Choose three models</summary>
+        <div id="choices"></div>
+        <div id="paid" hidden>
+          <label>Atlas<input id="m0" value="openai/gpt-4o-mini" /></label>
+          <label
+            >Ember<input id="m1" value="anthropic/claude-sonnet-4.5"
+          /></label>
+          <label>Nova<input id="m2" value="google/gemini-2.5-flash" /></label>
+        </div>
+      </details>
+      <div role="status" id="error"></div>
+      <div class="row">
+        <button id="demo" type="button">Use demo</button
+        ><button id="enable" class="primary">Enable free AI</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="council-engine.js"></script>
+  <script src="council-motion.js"></script>
+  <script src="council-lab.js"></script>
+</html>
