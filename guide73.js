@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id+'65'),thread=$('thread'),q=$('question'),
 const facts=[
 ['atharva sawarkar who introduction about yourself kaun bio profile pune education college studies diploma rit qualification','Atharva Vijay Sawarkar is an AI/ML diploma student at RIT Polytechnic in Lohagaon, Pune. He co-founded Esccholar and builds Flutter software for academies.','#about'],
 ['hiring summary hire recruiter strengths role developer why resume career','Atharva combines Flutter product development at Esccholar with Python analytics and ML evaluation. Ask him how teacher feedback shaped the exam workflow or why EduPro’s simpler baseline won.','recruiter.html'],
-['esccholar escholar academy built founder company flutter attendance paper generator omr scanning teachers exam kya banaya','At Esccholar, Atharva and his team built a workflow from question paper generation to OMR scanning and progress reports. They also connect student records with attendance, schedules and test series.','esccholar.html'],
+['esccholar escholar academy built founder company flutter attendance paper generator omr scanning teachers exam kya banaya','Atharva co-founded Esccholar. His team builds academy software for CRM, admissions, batches, attendance, hostel allocation, fees, expenses and exams. Teachers share homework and schedules. Students and parents follow progress, and academies can sell courses through a separate mobile app.','esccholar.html'],
 ['sentinelx sentinel security detection threats rules forest fastapi','SentinelX compares rules with a Random Forest on synthetic security events. The public preview shows sign-in. The case study explains what the experiment can establish.','sentinelx.html'],
 ['council voice debate speakers interruption','Project COUNCIL lets you follow three speakers and interrupt an AI debate by voice. Custom debates require an AI connection.','council.html'],
 ['nassau candy finance analytics dashboard profit margin sales','Nassau compares sales, costs and profit across 10,194 order lines using Python, pandas, Plotly and Streamlit. The dashboard helps distinguish high revenue from high margins.','nassau.html'],
@@ -26,7 +26,7 @@ function match(s){
 }
 const endpoint='https://ask-atharva.atharvasawarkar15.workers.dev/';
 const extra=[
-['Flutter, paper generation, OMR scanning and student records.','A teacher selects questions and checks the paper layout. After the test, scanned OMR sheets connect results to student progress reports.','The team built exam tools alongside attendance and scheduling. Public performance figures aren’t listed.'],
+['Atharva develops in Flutter and works with academy teams on day-to-day operations and assessment.','The office follows a lead through admission and batch placement. Staff manage attendance, rooms, leave and fees. Teachers assign work and publish reviewed exam results.','The team built exam tools alongside attendance and scheduling. Public performance figures aren’t listed.'],
 ['Random Forest and FastAPI.','SentinelX compares explicit rules and learned patterns on synthetic events. A rule gives a traceable reason for a flag. The model offers a second perspective.','The dataset is synthetic. It cannot establish real-world attack detection rates.'],
 ['Voice input and a three-speaker AI debate interface. The public case study does not name the model provider.','Start with a question, follow the speakers, then interrupt by voice to redirect the debate.','A custom debate requires an AI connection.'],
 ['Python, pandas, NumPy, Plotly and Streamlit.','The dashboard compares sales with costs across product lines, so a high-selling item with low margins is easier to spot.','The dataset contains 10,194 order lines.'],
@@ -201,6 +201,18 @@ function say(text,mine=false){const p=document.createElement('p');if(mine)p.clas
 function cancel(){releaseMic3();phase('idle');serial++;job?.abort();job=null;silence();mic.disabled=box.querySelector('button').disabled=false;thread.querySelector('[data-wait]')?.remove();if(rec){const current=rec;current.onend();try{current.abort()}catch{}}}
 stop.onclick=()=>{const waiting=!!job;cancel();if(waiting)status.textContent='Request stopped'};
 const names=['Esccholar','SentinelX','COUNCIL','Nassau','EduPro'];
+// Answer specific product questions from the public case study, even offline.
+const academyFacts=[
+ [/hostel|room|bed allocation|warden|leave approval/i,'Residential batches have a hostel and room hierarchy. Staff allocate beds, review room entry and exit logs, handle leave requests and check hostel reports.',2],
+ [/fee[s]?\b|expense|finance|payment/i,'Staff can preview student matches before linking a fee group. They can also manage local fees, record expenses by category and date, and download expense reports.',3],
+ [/attendance|biometric|face recognition/i,'There are separate student and staff attendance views, each with machine and manual records. Staff can review individual student and hostel reports separately.',2],
+ [/crm|admission|enrol|register student|leads?\b/i,'The CRM tracks enquiries by status. Staff review pending admission forms, register students, update the directory by CSV and organise batches.',1],
+ [/hall ticket|exam cent|exam entry/i,'Each batch can have a hall ticket template with a centre, address, reporting time and entry deadline. Staff preview the ticket and can export exam attendance.',6],
+ [/omr|scan|double mark/i,'A generated paper has an A4 OMR template. Staff create a linked exam batch and upload PNG, JPEG or PDF scans. Uncertain rolls and multiple marks go to review before results are published.',7],
+ [/paper generator|question paper|shuffle/i,'Teachers can select a full exam, subjects or chapters, set question counts and difficulty, shuffle sets and options, and review one or two column layouts before printing.',5],
+ [/homework|announcement|schedule|timetable|notification/i,'Teachers publish the daily schedule, assign homework and share announcements. The platform also includes notifications and free demo tests.',2],
+ [/course|parent|student app|leaderboard/i,'A separate mobile app lets academies sell courses. Students and parents can follow attendance and test progress. Staff can review leaderboard rankings and export them as CSV.',4]
+];
 async function ask(text){
  const s=text.trim();if(!s||job)return;cancel();q.value='';info.textContent='';say(s,true);
  const ix=[/esc+h?olar|escholar|paper generator|omr|स्कॉलर/i,/sentinel|सेंटिनेल/i,/council|काउंसिल/i,/nassau|candy|नासाउ/i,/edupro|edu pro|एडुप्रो/i].findIndex(re=>re.test(s));
@@ -208,22 +220,28 @@ async function ask(text){
  const type=/stack|tech|tools|built with|language|framework|use ki|टेक|तकनीक/i.test(s)?0:/result|metric|accuracy|score|won|limitations|कितने|रिजल्ट/i.test(s)?2:/how|work|more|explain|detail|flow|kaise|aur bata|कैसे|अधिक/i.test(s)?1:-1;
  if(ix<0&&last>=2&&last<=6&&(type>=0||/^(it|link|source|isme|iska|usme|उस|इस)/i.test(s))&&!/intern|contact|all projects|education|experience|skills|certificat/i.test(s))i=last;
  if(ix<0&&last>=2&&last<=6&&/^(why\b|what about (it|that)|and (why|then)|tell me more|क्यों|और बताओ|kyu\b|kyun\b)/i.test(s)&&!/(contact|education|hire|atharva|resume|skills|intern|other projects)/i.test(s))i=last;
+ const topicFact=academyFacts.find(row=>row[0].test(s));
+ if(ix<0&&topicFact&&(last===2||/hostel|hall ticket|academy|admissions?|fee management/i.test(s)))i=2;
+ const productFact=i===2&&topicFact&&!/compare|versus|why|tech stack|framework|how many|pricing|price|cost|who|when did/i.test(s);
  if(i>=0)last=i;
  const project=i>=2&&i<=6;
  let reply=project&&type>=0?(extra[i-2][type].startsWith(names[i-2])?'':names[i-2]+' · ')+extra[i-2][type]:facts[i]?.[1]||'Try a question about Atharva’s projects, internships, skills or education.';
  const p=say('Thinking…');phase('thinking');p.dataset.wait='';alignReply(p);const id=serial;job=new AbortController();status.textContent='Contacting Cloudflare AI…';const signal=job.signal;stop.hidden=false;mic.disabled=box.querySelector('button').disabled=true;
  const timer=setTimeout(()=>{if(id===serial)job?.abort()},32000);
  try{
- if(endpoint){
+ if(i===2&&/^(what did you build at esccholar|what is esccholar|tell me about esccholar|esccholar)[?.!]*$/i.test(s)){reply=facts[2][1];status.textContent='Esccholar · Product notes'}
+ else if(productFact){reply='Esccholar · '+topicFact[1];status.textContent='Esccholar · Product notes'}
+ else if(endpoint){
  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:(s.length<212 && !/[\u0900-\u097f]|\b(kya|kaise|bata|hai|ka|mein|usme|iska|aur|bhai|kis|kya|ki|karo|hinglish|hindi|marathi)\b/i.test(s) ? 'Answer in English. '+s : s),history:history.slice(-6),topic:project?names[i-2]:''}),signal});
  if(!res.ok)throw Error();const data=await res.json();if(serial!==id)return;if(!data.answer)throw Error();reply=data.answer;status.textContent='Cloudflare AI · recent messages sent for each reply'
  }else if(model){const session=await model.clone();try{reply=await session.prompt('Answer only about Atharva from this evidence. Avoid invented details. Evidence: '+JSON.stringify([facts[i],extra[i-2]])+' Recent conversation: '+JSON.stringify(history.slice(-4))+' Question: '+s,{signal})}finally{session.destroy()}}
  }catch{if(id===serial){status.textContent='Local profile facts';info.textContent='AI unavailable · showing local profile facts.'}}finally{clearTimeout(timer)}
  if(id!==serial)return;job=null;stop.hidden=true;mic.disabled=box.querySelector('button').disabled=false;phase(status.textContent==='Local profile facts'?'error':'done');delete p.dataset.wait;p.textContent=reply+'\n';
  if(status.textContent!=='Local profile facts')history.push({role:'user',content:s},{role:'assistant',content:reply});history=history.slice(-6);
- if(facts[i]){const a=document.createElement('a');a.href=facts[i][2];a.textContent='Related page ↗︎';p.append(a)}
+ if(facts[i]){const a=document.createElement('a');a.href=facts[i][2]+(productFact?'#section-'+topicFact[2]:'');a.textContent='Related page ↗︎';p.append(a)}
  if(tts||Audio73){const b=document.createElement('button');b.className='listen';b.textContent='▶︎ Listen';b.onclick=()=>speak(reply);p.append(b)}
- if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
+ if(i===2)$('prompts').innerHTML='<button>Hostel operations?</button><button>Fees and expenses?</button><button>OMR workflow?</button><button>All projects</button>';
+ else if(!project)$('prompts').innerHTML=initial;else $('prompts').innerHTML='<button>Tech stack?</button><button>How does it work?</button><button>Results?</button><button>All projects</button>';
  const copy=document.createElement('button');copy.textContent='Copy answer';copy.className='listen';
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(reply);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy answer',1800)}
  catch{const range=document.createRange();range.selectNodeContents(p.firstChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);info.textContent='Answer selected. Use Copy on your device.'}};
