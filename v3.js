@@ -2,7 +2,7 @@
 'use strict';
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],id=document.body.dataset.case,
 low=()=>document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
-const projects=['esccholar','sentinelx','council','nassau','edupro'];
+const projects=['esccholar','sentinelx','council','nassau','edupro','cloudshift'];
 const studio=q('#engineering');
 function block(parent,markup,cls='demo3'){
  const el=document.createElement('div');el.className=cls;el.innerHTML=markup;parent.append(el);return el
@@ -34,7 +34,7 @@ function tour(el,items){
   out.textContent=(i+1)+' / 5   ·   '+items[i];reveal(out);end.hidden=i!==4;
   if(hiring){
    const projects=all('main>ul:first-of-type>li');
-   lit=[[q('main>p')],[projects[0]],projects.slice(1,3),projects.slice(3,5),[q('.quick')]][i].filter(Boolean)
+   lit=[[q('main>p')],[projects[0]],projects.slice(1,3),projects.slice(3,6),[q('.quick')]][i].filter(Boolean)
   }else{
    const stage=all('.flow3 button')[[0,1,2,3,4][i]];stage.click();lit=[stage,q('.flow3 output')];
   }
@@ -49,7 +49,7 @@ function tour(el,items){
 if(id==='recruiter'){
  const el=block(q('main'),'','demo3');el.id='tour3';q('.quick').after(el);
  el.insertAdjacentHTML('beforebegin','<p><a href="esccholar.html">Flagship · Esccholar ↗</a> · Python, Flutter, React and applied machine learning</p>');
- tour(el,['Atharva Sawarkar · Pune. AI and ML student, developer and co-founder.','At Esccholar we connect admissions, attendance, hostel operations, fees and exams.','SentinelX compares event signals. COUNCIL gives one question three perspectives.','Nassau covers 10,194 order lines. On EduPro, popularity led Precision@5 by 0.05 percentage points.','Download my résumé or email me using the links above.']);
+ tour(el,['Atharva Sawarkar · Pune. AI and ML student, developer and co-founder.','At Esccholar we connect admissions, attendance, hostel operations, fees and exams.','SentinelX compares event signals. COUNCIL gives one question three perspectives.','Nassau covers 10,194 order lines. On EduPro, popularity led Precision@5 by 0.05 percentage points. CloudShift tests 288 recovery plans.','Download my résumé or email me using the links above.']);
  q('main ul').insertAdjacentHTML('afterend','<h2>Results</h2><p>65.91% gross margin across the Nassau dataset. In EduPro, popularity scored 4.30% Precision@5 versus 4.25% for personalised ranking across 791 eligible learners.</p>');
  return
 }
@@ -126,6 +126,7 @@ const links=q('.cover .links');links.insertAdjacentHTML('beforeend','<a href="#e
 const old=q('h3',studio);while(old.nextElementSibling&&!old.nextElementSibling.matches('h3'))old.nextElementSibling.remove();old.remove();
 const intro=block(studio,'');q('h2',studio).after(intro);
 const flows={
+cloudshift:['Trace|CSV → arrivals per second|Hold the traffic constant across replays.','Capacity|Replicas and cache → database demand|Extra app capacity can expose a bottleneck in storage.','Queue|FIFO → served or expired|A request can wait two additional ticks.','Control|Same trace → fault removed|Subtract control losses to isolate the extra impact.','Search|288 plans → best completion under budget|Lower cost resolves a tie. Replay the winner with a second fault.'],
 esccholar:['Enrol|Admission → batch and roll number|A reliable identifier connects the learner to the right exam.','Paper|Questions → paper and A4 template|Check the answer key, shuffled order and maths layout.','Entry|Batch → hall ticket and attendance|Check centre, room and reporting time before issuing tickets.','Review|Scanned sheets → flagged responses|Resolve uncertain rolls and multiple marks before publication.','Results|Reviewed scores → progress history|Students and parents can follow individual progress.'],
 sentinelx:['Events|Synthetic login → record|No customer telemetry is needed.','Storage|FastAPI → PostgreSQL|Access boundaries matter when reviewing events.','Features|Record → six numeric inputs|A new device alone can be legitimate.','Scoring|Inputs → Random Forest prediction|Training labels come from generated examples.','Explanation|Rules and prediction → review cues|A rule can disagree with the classifier.','Review|Cues → analyst decision|Human confirmation is required.'],
 council:['Prompt|Question → shared context|An ambiguous question can bias all speakers.','Panel|Context → three perspectives|Different roles can still share blind spots.','Interrupt|New constraint → updated prompt|Keep earlier claims separate from the correction.','Summary|Turns → decision and uncertainty|A consensus still needs external evidence.'],
@@ -134,12 +135,21 @@ edupro:['Activity|Dated transactions → history|Keep future enrolments out of t
 }[id].map(s=>s.split('|'));
 const flow=block(studio,'<h3>Follow the data</h3><p>Conceptual workflow · Select a stage to inspect the handoff.</p>'+steps(flows.map((r,i)=>(i+1)+' · '+r[0]))+'<svg aria-hidden="true" viewBox="0 0 300 20"><path d="M8 10H292l-7 -5m7 5-7 5" fill="none" stroke="currentColor"/>'+flows.map((_,i)=>'<circle cx="'+(10+265*i/(flows.length-1))+'" cy="10" r="4" fill="currentColor"/>').join('')+'</svg><output role="status"></output>','flow3');intro.after(flow);
 selectGroup(flow,i=>{q('output',flow).innerHTML='<b>'+flows[i][1]+'</b><br>'+flows[i][2];all('circle',flow).forEach((x,j)=>{x.style.opacity=i===j?1:.35;x.setAttribute('r',i===j?8:4)})});
-const repo={sentinelx:'sentinelx',edupro:'EduPro-Intelligence',nassau:'Nassau-Intelligence'}[id];
+const repo={cloudshift:"CloudShift",sentinelx:'sentinelx',edupro:'EduPro-Intelligence',nassau:'Nassau-Intelligence'}[id];
 const base='https://github.com/athu-cyx/'+repo;
-const evidence={sentinelx:['docs/SentinelX-Release.md','Setup & smoke tests','ml/train_model.py','Training code'],edupro:['reports/evaluation/evaluation_metrics.json','Evaluation JSON','data/processed/course_recommendations.csv','Recommendations'],nassau:['scripts/prepare_data.py','Data preparation','src/data/validation.py','Validation']}[id];
+const evidence={cloudshift:["engine.js","Replay engine","test.mjs","Tests"],sentinelx:['docs/SentinelX-Release.md','Setup & smoke tests','ml/train_model.py','Training code'],edupro:['reports/evaluation/evaluation_metrics.json','Evaluation JSON','data/processed/course_recommendations.csv','Recommendations'],nassau:['scripts/prepare_data.py','Data preparation','src/data/validation.py','Validation']}[id];
 const repoEl=block(studio,'<b>Walkthrough</b> · <a href="'+video.getAttribute('src')+'">Open recording ↗</a><button id="replay3">Replay from start</button>','repo3');
 if(repo)repoEl.insertAdjacentHTML('beforeend','<p>athu-cyx / '+repo+'</p><a href="'+base+'">Explore source</a><a href="'+base+'#readme">README</a>'+[0,2].map(j=>'<a href="'+base+'/blob/main/'+evidence[j]+'">'+evidence[j+1]+'</a>').join(''));
 q('#replay3').onclick=()=>{video.currentTime=0;scrollTo({top:0,behavior:low()?'instant':'smooth'});if(video.paused)q('.toggle').click()};
+if(id==='cloudshift'){
+ // Results from search(scenario('db'), ceiling, 'education').best in CloudShift/engine.js
+ const plans=[[150,134,1,2,76924],[220,198,2,3,47419],[310,302,3,5,12481],[450,342,3,6,7833]];
+ intro.innerHTML='<h3>What does another $90 buy?</h3><p>Choose a monthly ceiling. Each result comes from a saved Results day search with the same 404,615 arrivals.</p>'+steps(plans.map(p=>'$'+p[0]))+'<output id="decision" aria-live="polite"></output><meter style="width:100%" aria-label="Completed requests" max="404615"></meter>';
+ selectGroup(intro,i=>{const [,cost,r,s,d]=plans[i],n=404615-d;
+ q('meter',intro).value=n;
+ q('output',intro).innerHTML='<strong>'+(100*n/404615).toFixed(2)+'% completed</strong> · '+d.toLocaleString('en-US')+' expired<br>$'+cost+' per month · '+r+' fixed replica'+(r>1?'s':'')+' · '+s+' shards · cache on'});
+ q('[data-step="2"]',intro).click()
+}
 if(id==='nassau'){
  const live=q('a',links);live.textContent='Open Streamlit ↗';
  links.insertAdjacentHTML('afterend','<p>Streamlit may need time to wake. <a href="#engineering"><u>View saved dashboards below.</u></a></p>');

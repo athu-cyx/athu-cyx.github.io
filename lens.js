@@ -103,7 +103,7 @@
  render();
  const footer=document.querySelector('footer a');
  const target=footer.getAttribute('href').split('.')[0];
- const posters={sentinelx:'sentinel',esccholar:'academy',council:'chamber',nassau:'nassau',edupro:'edupro'};
+ const posters={sentinelx:'sentinel',esccholar:'academy',council:'chamber',nassau:'nassau',edupro:'edupro',cloudshift:'cloudshift'};
  if(posters[target]){
   const img=document.createElement('img');img.src=new URL(posters[target]+'.jpg',document.currentScript.src);img.alt='';img.loading='lazy';footer.append(img)
  }else footer.classList.add('shield');

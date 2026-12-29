@@ -215,6 +215,7 @@ const academyFacts=[
 ];
 async function ask(text){
  const s=text.trim();if(!s||job)return;cancel();q.value='';info.textContent='';say(s,true);
+ if(/cloud\s*shift/i.test(s)){last=-1;const reply=say('CloudShift replays cloud incidents in your browser. The Results day simulation improved from 79.06% to 96.92% completed at a modelled $302 per month. ');const a=document.createElement('a');a.href='cloudshift.html';a.textContent='Explore CloudShift ↗';reply.append(a);alignReply(reply);return}
  const ix=[/esc+h?olar|escholar|paper generator|omr|स्कॉलर/i,/sentinel|सेंटिनेल/i,/council|काउंसिल/i,/nassau|candy|नासाउ/i,/edupro|edu pro|एडुप्रो/i].findIndex(re=>re.test(s));
  let i=ix>=0?ix+2:match(s);
  const type=/stack|tech|tools|built with|language|framework|use ki|टेक|तकनीक/i.test(s)?0:/result|metric|accuracy|score|won|limitations|कितने|रिजल्ट/i.test(s)?2:/how|work|more|explain|detail|flow|kaise|aur bata|कैसे|अधिक/i.test(s)?1:-1;

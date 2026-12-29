@@ -467,7 +467,8 @@ $('#copyNote').onclick=async()=>{
   ['Esccholar','Education','#95caff',[64,118,249],[177,252,255]],
   ['SentinelX','Security','#ffc090',[95,47,33],[255,169,92]],['COUNCIL','Voice AI','#ffb0dc',[201,55,173],[255,204,172]],
   ['Nassau','Analytics','#77ffda',[20,161,163],[136,255,191]],
-  ['EduPro','Machine learning','#ceacff',[112,63,194],[217,192,255]]
+  ['EduPro','Machine learning','#ceacff',[112,63,194],[217,192,255]],
+  ['CloudShift','Cloud reliability','#68e6bf',[8,123,107],[255,159,80]]
  ];
  const data=cards.map(card=>{
    const i=Number(card.dataset.world);return [card.dataset.short||card.querySelector('h3').textContent,...(palette71[i]?.slice(1)||[card.dataset.topics.split(' ')[0],'#ad93ff',[94,75,170],[200,190,255]])]
@@ -654,7 +655,7 @@ $('#copyNote').onclick=async()=>{
    const session=++version;
    if(!window.eco71)import('./space65.js').then(m=>{if(sky.open&&session===version){renderer=m.create(field,worlds);if(selection<0)layout()}}).catch(err=>{console.warn(err);field.classList.remove('rendered')});
    grid??=Float32Array.from({length:65536},()=>rand());worlds.forEach((b,i)=>{const el=b.querySelector('canvas');if(!el.dataset.ready){planet(el,i);el.dataset.ready='1'}});
-   $('#how').textContent=innerWidth<700?'Swipe space · Tap a planet':'Drag to rotate · Press 1–5 or pick a planet';
+   $('#how').textContent=innerWidth<700?'Swipe space · Tap a planet':'Drag to rotate · Press 1–6 or pick a planet';
  }
  function close(){
    if(ownsHash&&location.hash==='#orbit')history.back();
@@ -689,7 +690,7 @@ $('#copyNote').onclick=async()=>{
  function showState(){drawIcon('stopCam',paused?'Play motion':'Pause motion',paused?'M7 4v16l13-8z':'M8 5v14M16 5v14')}
  showState();motion.addEventListener('click',showState);
  const reward=document.createElement('div');reward.hidden=true;reward.className='reward71';
- reward.innerHTML='<button>Skip</button><strong>AS.</strong><div><h3>You’ve explored my universe.</h3><p>'+N+' projects. Five different problems. One curious developer.</p><a href="#contact">Contact Atharva</a><button>Replay supernova</button><button>Return to projects</button></div>';
+ reward.innerHTML='<button>Skip</button><strong>AS.</strong><div><h3>You’ve explored my universe.</h3><p>'+N+' projects. Six different problems. One curious developer.</p><a href="#contact">Contact Atharva</a><button>Replay supernova</button><button>Return to projects</button></div>';
  sky.append(reward);const [skip,replay,back]=reward.querySelectorAll('button');let timer;
  function finishBurst(){
   clearTimeout(timer);burst=-1;reward.hidden=true;sky.classList.remove('burst');field.inert=false;$('.spaceBar').inert=false;$('#warp').inert=false;
@@ -713,14 +714,14 @@ $('#copyNote').onclick=async()=>{
    ['Project Orbit','Interactive map','launch space planets projects',()=>launch()],
    ['Résumé','PDF + web','download cv education resume',()=>location.assign('resume.html?v=17')],
    ...cards.map((el,i)=>[el.querySelector('h3').textContent,data[i][1],
-     ['flutter omr attendance test paper generator school academy','security risk python random forest','ai debate microphone agents voices llm','python pandas streamlit finance revenue dashboard data','python machine learning data recommendation courses'][i],
+     ['flutter omr attendance test paper generator school academy','security risk python random forest','ai debate microphone agents voices llm','python pandas streamlit finance revenue dashboard data','python machine learning data recommendation courses','cloud reliability simulation incident node pytorch budget capacity'][i],
      ()=>location.assign(el.querySelector(".stage").href)]),
    ['Recruiter mode','Profile','education print',()=>location.assign('recruiter.html')],
  ...Object.entries({ask:'Ask Atharva',intro:'Home',work:'Projects',exam:'Exam lab',courses:'Certifications',notes:'AI notebook',feedback:'Feedback',skills:'Skills',omr:'OMR'}).map(([id,n])=>[n,'Section',id,()=>jump(id)]),
  ...Array.from($('#contact .contacts').querySelectorAll('a')).map(a=>[a.textContent,'Connect','email',()=>location.assign(a.href)]),
  ...['dark','light'].map(n=>['Theme '+n,'Display','appearance',()=>setTheme(n==='dark')]),
  ...['on','off'].map(n=>['Motion '+n,'Display','animation',()=>{if(paused===(n==='on'))motion.click()}]),
- ['Help','Shortcuts','keyboard',()=>alert('Ctrl / Cmd + K · Search, O · Orbit, 1–5 · Planet, Escape · Close')],
+ ['Help','Shortcuts','keyboard',()=>alert('Ctrl / Cmd + K · Search, O · Orbit, 1–6 · Planet, Escape · Close')],
 
    ['Beat the keeper','AI Playground','play game shootout football penalty',()=>jump('activity')],
    ['About Atharva','Story','founder pune story flutter',()=>jump('about')],
