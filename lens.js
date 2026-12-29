@@ -19,7 +19,17 @@
  const jump=document.createElement('details');
  jump.className='jump';jump.innerHTML='<summary>Explore chapters</summary>';
  jump.append(nav.cloneNode(true));nav.after(jump);
- jump.querySelectorAll('a').forEach(a=>a.onclick=()=>jump.open=false);
+ jump.querySelectorAll('a').forEach(a=>a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const target=document.getElementById(a.hash.slice(1));
+  if(!target)return;
+  e.preventDefault();
+  jump.open=false;
+  if(location.hash!==a.hash)location.hash=a.hash;
+  target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+ });
  const clamp=x=>Math.max(0,Math.min(1,x));
  const parts=sections.map((section,i)=>{
   const title=section.querySelector('h2');

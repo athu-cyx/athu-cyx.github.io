@@ -11,31 +11,56 @@
  ];
  const jump=document.querySelector('.cover .links a[href="#engineering"]');
  if(jump){jump.href='#academy-day';jump.textContent='Explore the academy ↓'}
- root.innerHTML='<div class="dayLabel">Esccholar &nbsp; / &nbsp; Product walkthrough</div><h2>A day at <em>the academy.</em></h2><p class="dayHint">Follow Mira through seven workflows. This is a fictional student and schedule.</p><div class="dayChoices" role="group" aria-label="Academy workflows"></div><div class="dayScene" aria-live="polite" aria-atomic="true"><div class="dayClock"><time></time><span></span></div><div><h3></h3><p></p><ol></ol><a></a></div></div><div class="dayEnd"><span></span><button type="button">Next chapter →</button></div>';
- const q=s=>root.querySelector(s),scene=q('.dayScene'),choices=q('.dayChoices'),next=q('.dayEnd button');
- let index=0;
- const buttons=stages.map((row,i)=>{
-   const b=document.createElement('button');b.type='button';b.textContent=row[1];b.onclick=()=>{
-     select(i);
-     if(innerWidth<741&&scene.getBoundingClientRect().bottom>innerHeight+80)
-       scene.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-   };choices.append(b);return b
- });
- function select(i){
-   index=i;
-   const [time,team,title,story,a,b,c,label,chapter]=stages[i];
-   buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
-   q('time').textContent=time;q('.dayClock span').textContent=team;
-   q('h3').textContent=title;q('.dayScene p').textContent=story;
-   q('ol').replaceChildren(...[a,b,c].map(s=>{const item=document.createElement('li');item.textContent=s;return item}));
-   q('a').textContent=label+' ↓';q('a').href='#section-'+chapter;
-   q('.dayEnd span').textContent='0'+(i+1)+' / 07';next.textContent=i===6?'Start again ↺':'Next · '+stages[i+1][1]+' →';
-   root.style.setProperty('--day',((i+8)*30-90)+'deg');
-   if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&scene.animate){
-     scene.getAnimations().forEach(a=>a.cancel());
-     scene.animate([{opacity:.65,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'})
-   }
+ root.innerHTML=`
+ <div class="dayIntro"><small>Esccholar &nbsp; / &nbsp; An illustrative student journey</small>
+ <h2>A day at <em>the academy.</em></h2>
+ <p>Follow Mira from the admissions desk to her first results. Scroll through the day or jump to a moment.</p>
+ <a href="#engineering">Try the interactive exam walkthrough ↓</a></div>
+ <div class="dayTrack">
+ <div class="dayRail">
+ <div class="dayDial" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
+ <circle cx="50" cy="50" r="47" stroke-dasharray="1 3.92" stroke-width="4" opacity=".5"/>
+ <circle class="elapsed" cx="50" cy="50" r="41" pathLength="1" stroke-dasharray="1" stroke-width="2" transform="rotate(-90 50 50)"/>
+ <path class="hours" d="M50 50V28" stroke-width="4"/><path class="minutes" d="M50 54V16" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="white"/></svg>
+ <time>08:00</time></div>
+ <nav aria-label="Moments in the academy day">${stages.map(([t,name],i)=>`<a href="#moment-${i+1}">${name}</a>`).join('')}</nav>
+ <select aria-label="Jump to a moment">${stages.map(([t,name],i)=>`<option value="${i}">${t} · ${name}</option>`).join('')}</select>
+ <div class="dayBtns"><button aria-label="Previous moment">←</button><button aria-label="Next moment">→</button></div>
+ </div>
+ <div class="dayRoute">${stages.map(([time,name,title,text,a,b,c,label,n],i)=>`
+ <div id="moment-${i+1}" class="moment" tabindex="-1">
+ <small>${time} &nbsp; / &nbsp; ${name}</small><h3>${title}</h3><p>${text}</p>
+ <div class="daySteps">${[a,b,c].map(x=>`<span>${x}</span>`).join('')}</div>
+ <a href="#section-${n}">${label} ↓</a>${i===5?' <a href="#section-6">Hall tickets ↓</a>':''}
+ </div>`).join('')}</div></div>
+ <a href="#academy-day">↑ Back to morning</a> · <a href="#engineering">Exam walkthrough ↓</a>`;
+ root.hidden=false;
+ const find=s=>root.querySelector(s),rail=find('.dayRail'),select=find('select'),items=[...root.querySelectorAll('.moment')],anchors=[...rail.querySelectorAll('a')];
+ let current=-1,queued=false;
+ function go(i){items[(i+items.length)%items.length].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+ select.onchange=()=>go(+select.value);
+ rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(current+(i?1:-1)));
+ function draw(){
+ queued=false;
+ const h=innerHeight,rect=root.getBoundingClientRect();
+ if(rect.top>h||rect.bottom<0)return;
+ const pos=items.map(x=>x.getBoundingClientRect().top);
+ const threshold=Math.min(h*.5,Math.max(205,h*.35));
+ let i=0;while(i<6&&pos[i+1]<=threshold)i++;
+ const f=i===6?0:Math.max(0,(threshold-pos[i])/(pos[i+1]-pos[i]));
+ const minutes=[480,540,630,720,840,960,1080,1080],m=minutes[i]+f*(minutes[i+1]-minutes[i]);
+ find('.hours').style.transform='rotate('+m/2+'deg)';
+ find('.minutes').style.transform='rotate('+m*6+'deg)';
+ find('.elapsed').style.strokeDashoffset=1-(m-480)/600;
+ find('.dayRoute').style.setProperty('--travel',Math.max(0,threshold-pos[0])+'px');
+ if(i===current)return;
+ current=i;
+ items.forEach((x,j)=>{x.classList.toggle('now',i===j);anchors[j].setAttribute('aria-current',i===j?'step':'false')});
+ select.selectedIndex=i;
+ find('time').textContent=stages[i][0];
  }
- next.onclick=()=>{select((index+1)%stages.length);if(scene.getBoundingClientRect().top<65)scene.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
- select(0);root.hidden=false;
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+ for(const e of ['scroll','resize','pageshow'])addEventListener(e,schedule,{passive:true});
+ new ResizeObserver(schedule).observe(root);
+ draw();
 })();

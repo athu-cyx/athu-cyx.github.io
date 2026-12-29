@@ -368,8 +368,20 @@ $('#comment').onsubmit=e=>{
  location.href=$('#contact a[href^="mailto:"]').href+'?subject='+encodeURIComponent($('#topic').value)+'&body='+encodeURIComponent(note.value.trim());
  reply.textContent='If no email app opens, copy your note and use the address below.'
 };
+$('#gmailDraft').onclick=()=>{
+ if(!note.value.trim()){note.setCustomValidity('Write a note first.');note.reportValidity();return}
+ if(!$('#comment').reportValidity())return;
+ const params=new URLSearchParams({view:'cm',fs:'1',to:$('#contact a[href^="mailto:"]').getAttribute('href').slice(7),su:$('#topic').value,body:note.value.trim()});
+ window.open('https://mail.google.com/mail/?'+params,'_blank','noopener,noreferrer');
+ reply.textContent='Review your draft in Gmail. If the tab did not open, use Copy note.';
+};
+$('#copyPhone').onclick=async()=>{
+ const phone=$('#contact a[href^="tel:"]').getAttribute('href').slice(4);
+ try{await navigator.clipboard.writeText(phone);$('#copied').textContent='Phone number copied.'}
+ catch{$('#copied').textContent='Copy this number: '+phone}
+};
 $('#copyNote').onclick=async()=>{
- if(!note.value.trim()){note.focus();return}
+ if(!note.value.trim()){reply.textContent='Write a note before copying it.';note.focus();return}
  try{await navigator.clipboard.writeText(note.value);reply.textContent='Note copied.'}
  catch{note.select();reply.textContent='Select Copy to save the highlighted text.'}
 };

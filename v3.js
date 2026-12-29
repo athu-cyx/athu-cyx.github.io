@@ -39,7 +39,7 @@ function tour(el,items){
    const stage=all('.flow3 button')[[0,1,2,3,4][i]];stage.click();lit=[stage,q('.flow3 output')];
   }
   lit.forEach(x=>x.classList.add('spot4'));
-  if(!low()&&lit.length)lit[0].scrollIntoView({block:'center',behavior:'smooth'})
+  if(lit.length)lit[0].scrollIntoView({block:'center',behavior:low()?'instant':'smooth'})
  }
  start.onclick=()=>{if(timer)return pause();el.classList.add('active');start.textContent='Pause';bar.hidden=skip.hidden=false;if(!sec)tick();timer=setInterval(tick,1000)};
  skip.onclick=()=>{reset();start.focus()};
@@ -67,20 +67,25 @@ if(!studio){
  v.addEventListener('error',()=>{clearTimeout(timer);msg.textContent='Preview unavailable. Open the project for the full story.'});
  c.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a||a.origin!==location.origin||e.ctrlKey||e.metaKey||e.shiftKey)return;
- try{sessionStorage.setItem('v3work',JSON.stringify({i,filter:q('.filters [aria-pressed=true]').textContent,top:c.getBoundingClientRect().top}))}catch{}
+ try{sessionStorage.setItem('v3work',JSON.stringify({i,from:location.href,filter:q('.filters [aria-pressed=true]').textContent,top:c.getBoundingClientRect().top}))}catch{}
  });
  });
- function restore(){
+ addEventListener('pageshow',e=>{
  try{
- const data=JSON.parse(sessionStorage.getItem('v3work'));if(!data||!cards[data.i])return;
- if(location.hash!=='#work'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!projects.some(k=>document.referrer.endsWith('/'+k+'.html')))return;
+ const data=JSON.parse(sessionStorage.getItem('v3work'));
  sessionStorage.removeItem('v3work');
- all('.filters button').find(b=>b.textContent===data.filter)?.click();
- const card=cards[data.i];requestAnimationFrame(()=>{window.scrollBy({top:card.getBoundingClientRect().top-data.top,behavior:'instant'});q('a.stage',card).focus({preventScroll:true})})
+ if(!data||!cards[data.i])return;
+ const back=(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')&&data.from===location.href;
+ if(!back&&location.hash!=='#work')return;
+ if(!e.persisted)all('.filters button').find(b=>b.textContent===data.filter)?.click();
+ if(!back)return;
+ const card=cards[data.i];
+ requestAnimationFrame(()=>{if(location.href===data.from){
+ window.scrollBy({top:card.getBoundingClientRect().top-data.top,behavior:'instant'});
+ q('a.stage',card).focus({preventScroll:true})
+ }});
  }catch{}
- }
- addEventListener('pageshow',e=>{if(e.persisted){try{const d=JSON.parse(sessionStorage.getItem('v3work'));if(d){q('a.stage',cards[d.i]).focus({preventScroll:true});sessionStorage.removeItem('v3work')}}catch{}}else restore()});
- for(const ev of ['click','auxclick','submit'])document.addEventListener(ev,e=>{if(document.body.classList.contains('inspect71')&&!e.target.closest('#xray71')){e.preventDefault();e.stopImmediatePropagation()}},true);
+ });
  const lab=q('#exam'),enrol=block(lab,'<b>Practice academy · fictional records</b><br><button id="setup3">Create demo academy</button><output role="status"></output>');q('#subject').before(enrol);
  let step=0;
  const setup=q('#setup3'),out=q('output',enrol);
@@ -108,11 +113,16 @@ if(!studio){
  q('#engine65').setAttribute('role','status');
  return
 }
+const theme=q('#switch');
+if(theme){
+ const label=()=>{const dark=document.documentElement.classList.contains('dark');theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');theme.title=theme.getAttribute('aria-label');theme.style.fontSize='18px'};
+ theme.addEventListener('click',label);label();
+}
 const video=q('figure video');
  const error=document.createElement('p');error.setAttribute('role','status');error.hidden=true;q('.cover .copy').append(error);
  video.addEventListener('error',()=>{error.hidden=false;error.textContent='Recording unavailable. Explore the build below.'});
  video.addEventListener('playing',()=>error.hidden=true);video.style.setProperty('--film3','film-'+id);
-const links=q('.cover .links');links.insertAdjacentHTML('beforeend','<a href="#engineering">Explore the build ↓</a>');
+const links=q('.cover .links');links.insertAdjacentHTML('beforeend','<a href="#engineering">Explore the build ↓</a><a href="./#contact">Contact Atharva</a>');
 const old=q('h3',studio);while(old.nextElementSibling&&!old.nextElementSibling.matches('h3'))old.nextElementSibling.remove();old.remove();
 const intro=block(studio,'');q('h2',studio).after(intro);
 const flows={

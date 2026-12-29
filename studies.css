@@ -391,3 +391,7 @@ html:has(body.case){overflow-x:clip}
  .case footer:not(.seen) a span{translate:0 22px}
  .case footer.seen a:hover img{transform:scale(1.06)}
 }
+/* Leave the entire chapter index hit area above the first animated chapter. */
+.case.film .storygrid aside{position:relative;top:auto;z-index:2;margin-bottom:0}
+.case.film .storygrid article,.case.film .storygrid article>.chapter:first-child{margin-top:0}
+.case.film .jump summary,.case.film .jump a{min-height:44px}
