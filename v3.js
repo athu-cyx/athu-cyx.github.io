@@ -10,17 +10,41 @@ function block(parent,markup,cls='demo3'){
 function selectGroup(el,fn){
  const buttons=all('button[data-step]',el);
  buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(a=>a.setAttribute('aria-pressed',a===b));fn(i)});
- buttons[0].click()
+ buttons[0].click();buttons.forEach(b=>b.addEventListener('click',()=>{const out=q('output',el);if(out)reveal(out)}))
 }
 function steps(labels){return labels.map((t,i)=>'<button data-step="'+i+'">'+t+'</button>').join('')}
+function reveal(el){
+ if(!low()&&el.animate){el._rise?.cancel();el._rise=el.animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.72,.22,1)'})}
+}
 function tour(el,items){
- el.innerHTML='<button class="start3">Start 30s tour</button><button class="skip3" hidden>Skip</button><output role="status"></output>';
- const start=q('.start3',el),skip=q('.skip3',el),out=q('output',el);let timer,sec=0;
- function reset(){clearInterval(timer);timer=null;sec=0;out.textContent='';start.textContent='Start 30s tour';skip.hidden=true;el.classList.remove('active')}
- function tick(){if(sec>=30)return reset();const i=[5,12,20,25,30].findIndex(v=>v>sec);out.textContent=(i+1)+' / 5   ·   '+items[i];sec++}
+ const hiring=id==='recruiter';
+ el.innerHTML='<button class="start3">Start 30s tour</button><button class="skip3" hidden>Skip</button><progress aria-label="Tour seconds" value="0" max="30" hidden></progress><output role="status"></output><a hidden class="end4" href="'+(hiring?'mailto:atharvasawarkar15@gmail.com':'./#exam')+'">'+(hiring?'Email Atharva ↗':'Try the exam lab →')+'</a>';
+ const start=q('.start3',el),skip=q('.skip3',el),out=q('output',el),bar=q('progress',el),end=q('.end4',el);
+ let timer,sec=0,current=-1,lit=[];
+ function clear(){lit.forEach(x=>x.classList.remove('spot4'));lit=[]}
  function pause(){clearInterval(timer);timer=null;start.textContent='Resume'}
- start.onclick=()=>{if(timer)return pause();el.classList.add('active');start.textContent='Pause';skip.hidden=false;if(!sec)tick();timer=setInterval(tick,1000)};
- skip.onclick=()=>{reset();start.focus()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)pause()})
+ function reset(done=false){
+  pause();clear();current=-1;sec=0;bar.hidden=skip.hidden=true;end.hidden=!done;
+  start.textContent=done?'Replay tour':'Start 30s tour';el.classList.remove('active');out.textContent=done?'Tour complete.':''
+ }
+ function tick(){
+  if(sec>=30){reset(true);el.scrollIntoView({block:'nearest',behavior:low()?'instant':'smooth'});return}
+  const i=[5,12,20,25,30].findIndex(v=>v>sec);bar.value=++sec;
+  if(current===i)return;current=i;clear();
+  out.textContent=(i+1)+' / 5   ·   '+items[i];reveal(out);end.hidden=i!==4;
+  if(hiring){
+   const projects=all('main>ul:first-of-type>li');
+   lit=[[q('main>p')],[projects[0]],projects.slice(1,3),projects.slice(3,5),[q('.quick')]][i].filter(Boolean)
+  }else{
+   const stage=all('.flow3 button')[[0,1,2,3,4][i]];stage.click();lit=[stage,q('.flow3 output')];
+  }
+  lit.forEach(x=>x.classList.add('spot4'));
+  if(!low()&&lit.length)lit[0].scrollIntoView({block:'center',behavior:'smooth'})
+ }
+ start.onclick=()=>{if(timer)return pause();el.classList.add('active');start.textContent='Pause';bar.hidden=skip.hidden=false;if(!sec)tick();timer=setInterval(tick,1000)};
+ skip.onclick=()=>{reset();start.focus()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)pause()});
+ addEventListener('pagehide',()=>reset())
 }
 if(id==='recruiter'){
  const el=block(q('main'),'','demo3');el.id='tour3';q('.quick').after(el);
@@ -68,9 +92,19 @@ if(!studio){
  };
  function ticket(){
  if(step!==2||!q('#paper fieldset')||q('#ticket3'))return;
- const t=document.createElement('details');t.id='ticket3';t.innerHTML='<summary>Preview hall ticket · Fictional</summary><b>Orbit Academy / Room 02</b><p>Mira Patil · Roll 07 · '+q('#subject').value+' · '+q('#tier63').value+'<br>Seat B07 · 10:00 AM · Practice only</p>';q('#paper').prepend(t)
+ const t=document.createElement('details');t.id='ticket3';t.innerHTML='<summary>Preview hall ticket · Fictional</summary><section class="pass4"><header><b>Orbit Academy</b><span>Practice examination</span></header><p>FICTIONAL DEMO · NOT VALID FOR ENTRY</p><dl>'+[['Candidate','Mira Patil'],['Roll number','07'],['Subject',q('#subject').value],['Level',q('#tier63').value],['Room','02'],['Seat','B07'],['Start time','10:00 AM'],['Duration','30 minutes']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><footer>Arrive 10 minutes early. Check your seat and mark one answer per row. Leave skipped questions blank.</footer></section><button type="button">Print preview</button>';
+ q('button',t).onclick=()=>{document.body.classList.add('print4');try{window.print()}finally{document.body.classList.remove('print4')}};q('#paper').prepend(t)
  }
- new MutationObserver(ticket).observe(q('#paper'),{childList:true});
+ new MutationObserver(()=>{
+  ticket();const slip=q('#paper .slip63');
+  if(!slip||slip.dataset.ready)return;
+  slip.dataset.ready='true';
+  const phases=block(slip,'','phases4');slip.prepend(phases);
+  const labels=['Questions selected','Paper assembled',q('#subject').selectedIndex?'Data formatted':'Maths typeset','Preview ready'];
+  if(q('#ticket3'))labels.push('Ticket issued');
+  labels.forEach((name,i)=>{const tag=block(phases,name,'phase4');tag.style.setProperty('--i',i)});
+  reveal(slip)
+ }).observe(q('#paper'),{childList:true});
  q('#engine65').setAttribute('role','status');
  return
 }
@@ -102,7 +136,17 @@ if(id==='nassau'){
  intro.innerHTML='<h3>Dashboard archive</h3><p>10,194 order lines · 15 products · 3 divisions · Jan 2024–Dec 2025. Overall gross margin was 65.91%. The source does not identify a currency.</p>'+steps(['Overview','Profitability','Factories'])+'<a id="still3" target="_blank" rel="noopener"><img loading="lazy" alt=""></a><p>Open an image at full size. These are saved views from the project repository.</p>';
  selectGroup(intro,i=>{let img=q('img',intro);img.src=q('#still3').href='ns-'+['overview','after','factory'][i]+'.webp';img.alt=['Sales and profit overview','Profitability trends by period','Factory and product map'][i]});
  const calc=block(intro,'<h3>What changes the margin?</h3><p>Hypothetical product · baseline price 100, unit cost 60, quantity 100.</p>'+['Selling price','Unit cost','Quantity'].map((s,i)=>'<label>'+s+' <b></b><input type="range" min="0" max="'+[200,200,500][i]+'" value="'+[100,60,100][i]+'"></label>').join('')+'<output role="status"></output><button>Restore baseline</button>');
+ const plot=block(calc,'<p>Revenue, cost and profit · same scale</p>'+['Revenue','Cost','Gross profit'].map(k=>'<div class="bar4"><span>'+k+'</span><b></b><div><i></i></div></div>').join('')+'<p class="break4"></p><label>Gross margin · −100% to 100%<meter min="-100" max="100" low="0" high="40" optimum="70"></meter></label><small></small>','plot4');
+ q('output',calc).before(plot);
  const sliders=all('input',calc);calc.oninput=()=>{let [price,cost,n]=sliders.map(s=>{s.previousElementSibling.textContent=s.value;return +s.value}),sales=price*n,profit=sales-cost*n;
+ const max=Math.max(sales,cost*n,1),margin=sales?profit*100/sales:null;
+ all('.bar4',plot).forEach((row,i)=>{
+ const value=[sales,cost*n,profit][i];q('b',row).textContent=value.toLocaleString('en-US');
+ row.classList.toggle('loss4',value<0);const bar=q('i',row);bar.style.width=Math.abs(value)*50/max+'%';
+ bar.style.left=(value<0?50+value*50/max:50)+'%'});
+ q('.break4',plot).textContent=n?'Break-even price '+cost+' · '+(price===cost?'At cost':Math.abs(price-cost)+(price>cost?' above':' below')+' cost per unit'):'No units sold. Break-even price is unavailable.';
+ const gauge=q('meter',plot);gauge.parentElement.hidden=margin===null;
+ gauge.value=Math.max(-100,margin??0);q('small',plot).textContent=margin===null?'No margin at zero revenue.':margin.toFixed(2)+'% · '+(margin<-100?'Meter stops at −100%. ':'')+'Baseline 40%.';
  q('output',calc).innerHTML='Revenue <strong>'+sales+'</strong> · Gross profit <strong>'+profit+'</strong><br>Margin '+(sales?(profit/sales*100).toFixed(2)+'% · Δ '+(profit/sales*100-40).toFixed(2)+' pp':'undefined (zero sales)')+'<br>Change in profit from baseline '+(profit-4000)};
  q('button',calc).onclick=()=>{sliders.forEach(s=>s.value=s.defaultValue);calc.oninput()};calc.oninput()
 }
@@ -110,11 +154,18 @@ if(id==='sentinelx'){
  const input=q('#risk'),label=input.closest('label');
  intro.innerHTML='<h3>Analyst desk · read-only</h3><p>The hosted dashboard requires sign-in. Compare three synthetic records from the training CSV. These are dataset labels, not live predictions.</p>'+steps(['Routine','New device','Burst'])+'<output role="status"></output><a href="'+base+'/blob/main/ml/data/security_events.csv">Inspect dataset ↗</a>';
  const records=[[0,8,0,0,1,3,0],[2,18,1,0,1,10,0],[21,4,0,0,5,48,1]];
- input.max=25;intro.append(label,q('#why'));
- selectGroup(intro,i=>{const [f,h,d,ip,n,r,y]=records[i];input.value=f;input.oninput();q('output',intro).innerHTML='<strong>'+ (y?'Anomaly label · review':'Normal label')+'</strong><br>'+h+':00 · '+f+' failed attempts · '+n+' location(s) · request frequency '+r+'<br>New device '+(d?'yes':'no')+' · New IP '+(ip?'yes':'no')+'<p>'+['Few signals here call for review. A normal label is not proof of safety.','A new device without repeated failures may be an ordinary change.','High frequency and several locations warrant a closer look. Check context before acting.'][i]+'</p>Move the slider to test a separate five-failure rule. It does not rerun the forest.'})
+ input.max=25;
+ const strip=block(intro,'<b>Event timeline · independent examples</b><ol>'+[0,2,1].map(j=>'<li>'+String(records[j][1]).padStart(2,'0')+':00<br>'+['Routine','New device','Burst'][j]+'</li>').join('')+'</ol>','timeline4');
+ q('output',intro).before(strip);
+ intro.append(label,q('#why'));
+ const rule=block(intro,'<strong></strong><meter min="0" max="25" low="5" high="5" optimum="0" aria-label="Failures, review threshold five"></meter><p>Illustrative rule only. The six recorded features stay fixed when you move this slider. Only the failure count in the example rule changes.</p>','rule4');
+ label.before(rule);
+ function updateRule(){q('strong',rule).textContent=(+input.value>=5?'Review threshold met':'Below threshold')+' · '+input.value+' failures';q('meter',rule).value=input.value;rule.classList.toggle('alert4',+input.value>=5)}
+ input.addEventListener('input',updateRule);
+ selectGroup(intro,i=>{const [f,h,d,ip,n,r,y]=records[i];input.value=f;input.oninput();updateRule();all('li',strip).forEach((el,k)=>el.setAttribute('aria-current',[0,2,1][k]===i?'true':'false'));q('output',intro).innerHTML='<b class="factor4">'+['Single location','Unfamiliar device','High frequency · Five locations'][i]+'</b><strong>CSV · '+ (y?'Anomaly label · review':'Normal label')+'</strong><br>'+h+':00 · '+f+' failed attempts · '+n+' location(s) · request frequency '+r+'<br>New device '+(d?'yes':'no')+' · New IP '+(ip?'yes':'no')+'<p>'+['Few signals here call for review. A normal label is not proof of safety.','A new device without repeated failures may be an ordinary change.','High frequency and several locations warrant a closer look. Check context before acting.'][i]+'</p>Move the slider to test a separate five-failure rule. It does not rerun the forest.'})
 }
 if(id==='edupro'){
- intro.innerHTML='<h3>Did personalisation help?</h3><p>3,000 learners · 60 courses. Train on 7,992 transactions through 17 Oct 2025. Hold back 2,008 later transactions. Of 1,141 test learners, 350 lacked prior history, leaving 791 for comparison.</p>'+[['Precision@5 · popular',4.30],['Precision@5 · personalised',4.25],['HitRate@5 · popular',19.85],['HitRate@5 · personalised',20.10]].map(([t,v])=>'<label>'+t+' · '+v.toFixed(2)+'%<progress max="100" value="'+v+'"></progress></label>').join('')+'<p>Scale 0–100%. Popularity led by 0.05 percentage points on precision. Personalisation reached slightly more learners with at least one relevant course. Neither difference establishes statistical significance.</p><h3>Change the learner</h3><p>Illustrated examples, independent of the trained model.</p>'+steps(['New student','Python learner','Visual thinker'])+'<output role="status"></output>';
+ intro.innerHTML='<h3>Did personalisation help?</h3><p>3,000 learners · 60 courses. Train on 7,992 transactions through 17 Oct 2025. Hold back 2,008 later transactions. Of 1,141 test learners, 350 lacked prior history, leaving 791 for comparison.</p>'+[['Precision@5 · popular',4.30],['Precision@5 · personalised',4.25],['HitRate@5 · popular',19.85],['HitRate@5 · personalised',20.10]].map(([t,v])=>'<label>'+t+' · '+v.toFixed(2)+'%<progress max="100" value="'+v+'"></progress></label>').join('')+'<p>Scale 0–100%.</p><p class="delta4"><strong>Popularity leads by 0.05 percentage points on Precision@5.</strong></p><p>Precision@5 is the average share of the five suggestions that were relevant. HitRate@5 is the share of learners with at least one relevant suggestion. The test excludes learners without earlier history.</p><p> Personalisation reached slightly more learners with at least one relevant course. Neither difference establishes statistical significance.</p><h3>Change the learner</h3><p>Illustrated examples, independent of the trained model.</p>'+steps(['New student','Python learner','Visual thinker'])+'<output role="status"></output>';
  selectGroup(intro,i=>q('output',intro).innerHTML='Popular · Python, Excel, SQL<br><strong>Personalised · '+['Python, Excel, SQL','Pandas, Python, SQL','Plotly, Design, Excel'][i]+'</strong><br>'+['No history yet. Use the general list.','Previously completed programming courses increase the weight of data tools.','Recent visualisation courses favour charts and design.'][i])
 }
 if(id==='esccholar'){
@@ -125,16 +176,19 @@ if(id==='council'){
  q('details',studio)?.remove();
  intro.innerHTML='<h3>Take the floor</h3><p>Scripted demonstration · no microphone or live model. Open the original app above to use its question editor.</p><label>Debate topic<select><option>Ship an exam update today?</option><option>Personalise a course shortlist?</option></select></label><div class="voice3">'+['Atlas','Ember','Nova'].map((n,i)=>'<span style="--c:'+['#2b52a5','#993529','#662b91'][i]+'">'+n+'</span>').join('')+'</div><button id="speak3">Start discussion</button><button id="cut3" disabled>Interrupt</button><button id="clear3">Restart</button><div role="log"></div>';
  const start=q('#speak3'),cut=q('#cut3'),topic=q('select',intro),log=q('[role=log]',intro);let turn=0,timer,cutIn=false;
- function stop(){clearTimeout(timer);timer=null}
+ function stop(){clearTimeout(timer);timer=null;intro.classList.remove('playing4')}
  function reset(){stop();log.replaceChildren();turn=0;cutIn=false;cut.disabled=true;start.textContent='Start discussion';all('span',intro).forEach(s=>s.classList.remove('talk3'))}
  function next(){
+ intro.classList.toggle('playing4',turn<3);
  const a=topic.selectedIndex,lines=a?['Try a small ranking experiment.','What if popular courses already perform better?',cutIn?'For new users, start with popularity and ask for interests.':'Compare both methods on later enrolments.','Keep the baseline until the ranking earns its place.']:['Release to one small class first.','What happens if the printed key changes?',cutIn?'With an exam tomorrow, freeze this version and test a copy.':'Print a proof and verify the key before enabling it.','Keep a rollback copy and review the proof with a teacher.'];
  all('span',intro).forEach((s,i)=>s.classList.toggle('talk3',i===turn));
  block(log,'<strong>'+['Atlas · Builder','Ember · Skeptic','Nova · Tutor','Summary'][turn]+'</strong> — '+lines[turn],'line3');
+ all('.line3',log).forEach(x=>x.removeAttribute('aria-current'));log.lastChild.setAttribute('aria-current','true');
+ log.lastChild.style.setProperty('--speaker',all('.voice3 span',intro)[turn]?.style.getPropertyValue('--c')||'var(--accent3)');reveal(log.lastChild);
  turn++;cut.disabled=cutIn||turn>2;start.textContent=turn===4?'Replay':'Pause';if(turn<4)timer=setTimeout(next,4000);else stop()
  }
- start.onclick=()=>{if(timer){stop();start.textContent='Resume';return}if(turn===4)reset();next()};
- cut.onclick=()=>{stop();cutIn=true;turn=2;block(log,topic.selectedIndex?'You · What about new users?':'You · The exam is tomorrow.','line3');next()};
+ start.onclick=()=>{if(timer){stop();start.textContent='Resume';return}if(turn===4)reset();if(turn){intro.classList.add('playing4');timer=setTimeout(next,2200);start.textContent='Pause'}else next()};
+ cut.onclick=()=>{stop();cutIn=true;turn=2;block(log,topic.selectedIndex?'You · What about new users?':'You · The exam is tomorrow.','line3 interrupt4');next()};
  q('#clear3').onclick=topic.onchange=reset;addEventListener('pagehide',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)start.click()})
 }
 })();

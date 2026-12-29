@@ -155,7 +155,7 @@
  @media(hover:hover){
   body:not(.still) #work .gallery article.running:is(:hover,:focus-within) .stage video{scale:1.065}
   body:not(.still) #work .gallery article:hover h3 a{color:var(--tint)}
-  body:not(.still) :is(#work .out,.filters,.case .links,.case .controls) :is(a,button):is(:hover,:focus-visible){
+  body:not(.still) :is(#work .out,.case .links,.case .controls) :is(a,button):is(:hover,:focus-visible){
    translate:var(--pull,0px) -4px;scale:1.045;color:#090815!important;
    background:radial-gradient(circle at var(--spot,50% 50%),white,var(--tint,#c4b3ff) 130%)!important;
    box-shadow:0 6px 22px -5px color-mix(in srgb,var(--tint,#bdaaff) 46%,transparent)

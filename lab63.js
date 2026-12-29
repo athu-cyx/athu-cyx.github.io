@@ -83,6 +83,7 @@ function generate(adapt=false){
  q('#review71').onclick=()=>{sheet.scrollIntoView({block:'start'});if(!quiet())rows.forEach((r,n)=>r.animate([{opacity:.6,boxShadow:'inset 0 3px #835eff'},{opacity:1,boxShadow:'inset 0 -3px #61e9db'}],{delay:n*300,duration:340}))};
  q('#reset71').onclick=()=>generate();
  q('#adaptive63').onclick=()=>generate(true);
+ if(!quiet())result.querySelector('.report63').animate([{opacity:.7,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:540,easing:'ease-out'});
  result.tabIndex=-1;result.focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'})
  }read()
  };

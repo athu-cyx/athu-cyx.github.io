@@ -266,6 +266,10 @@ window.addEventListener('pagehide',cancel);
  const state=new MutationObserver(activity);
  state.observe(thread,{subtree:true,childList:true,attributeFilter:['data-wait']});
  state.observe(mic,{attributeFilter:['aria-pressed']});
+ // Build decorative artwork once, just before the assistant enters the viewport.
+ const prepare=new IntersectionObserver((entries,io)=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ io.disconnect();
  const signal=document.createElement('div');signal.className='signal';signal.ariaHidden='true';
  signal.innerHTML='<svg viewBox="0 0 1400 400" preserveAspectRatio="none"><defs><linearGradient id="aurA"><stop stop-color="#6cbbff"/><stop offset=".19" stop-color="#965dfa"/><stop offset=".73" stop-color="#7251fa"/><stop offset="1" stop-color="#e480fa"/></linearGradient></defs><g stroke="url(#aurA)">'+Array.from({length:34},(_,i)=>'<path opacity="'+(i%8?.33:.88)+'"/>').join('')+'</g></svg>';
  root.prepend(signal);
@@ -306,5 +310,7 @@ window.addEventListener('pagehide',cancel);
  },{rootMargin:'-64px 0px -6% 0px'});
  [get('small'),head,get('.lead'),prompts,get('#ask65'),get('.voiceLine'),get('.privacy')].forEach(el=>reveal.observe(el));
  document.addEventListener('visibilitychange',queue);
+ },{rootMargin:'850px 0px'});
+ prepare.observe(root);
  window.visualViewport?.addEventListener('resize',()=>{if(document.activeElement===get('#question65')&&window.visualViewport.height<innerHeight*.8)get('#ask65').scrollIntoView({block:'nearest'})});
 })();
