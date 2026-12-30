@@ -1,5 +1,33 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><script>try{document.documentElement.classList.toggle('dark',(localStorage.getItem('atharva-mode')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')}catch{}</script><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CloudShift — Atharva Sawarkar</title><meta content="Replay an exam portal outage and find a recovery plan under $310 a month." name="description"/><link href="atharva.png" rel="icon"/><link href="studies.css?v=403" rel="stylesheet"/><script defer="" src="lens.js?v=403"></script><link href="https://athu-cyx.github.io/cloudshift.html" rel="canonical"/><link href="nova.css" rel="stylesheet"/><script defer="" src="nova.js"></script><meta content="#0b0915" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="https://athu-cyx.github.io/cloudshift.jpg" property="og:image"/><meta content="https://athu-cyx.github.io/cloudshift.html" property="og:url"/><meta content="CloudShift — Atharva Sawarkar" property="og:title"/><meta content="Replay an exam portal outage and find a recovery plan under $310 a month." property="og:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "CloudShift \u2014 Atharva Sawarkar", "url": "https://athu-cyx.github.io/cloudshift.html"}</script><link rel="stylesheet" href="v3.css?v=401"><script defer src="v3.js?v=406"></script></head>
+<html lang="en"><head><meta charset="utf-8"/><script>try{document.documentElement.classList.toggle('dark',(localStorage.getItem('atharva-mode')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')}catch{}</script><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CloudShift — Atharva Sawarkar</title><meta content="Replay an exam portal outage and find a recovery plan under $310 a month." name="description"/><link href="atharva.png" rel="icon"/><link href="studies.css?v=403" rel="stylesheet"/><script defer="" src="lens.js?v=403"></script><link href="https://athu-cyx.github.io/cloudshift.html" rel="canonical"/><link href="nova.css" rel="stylesheet"/><script defer="" src="nova.js"></script><meta content="#0b0915" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="https://athu-cyx.github.io/cloudshift.jpg" property="og:image"/><meta content="https://athu-cyx.github.io/cloudshift.html" property="og:url"/><meta content="CloudShift — Atharva Sawarkar" property="og:title"/><meta content="Replay an exam portal outage and find a recovery plan under $310 a month." property="og:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "CloudShift \u2014 Atharva Sawarkar", "url": "https://athu-cyx.github.io/cloudshift.html"}</script><link rel="stylesheet" href="v3.css?v=401"><script defer src="v3.js?v=406"></script><style>
+/* Keep chapter jumps aligned with the sticky header on short screens. */
+.case #engineering{scroll-margin-top:8px}
+@media(max-width:850px){
+ .case.film article .chapter{scroll-margin-top:env(safe-area-inset-top,0px);padding-top:clamp(32px,6svh,54px)}
+ .case.film .copy .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin:18px auto 0;gap:9px}
+ .case.film .copy .links a{width:100%;font-size:14px;min-height:44px;padding:10px 5px;line-height:1.2}
+ .case.film .copy .links a:first-child{grid-column:1/-1}
+ .case.film #engineering [data-step]{min-height:44px}
+ .case.film #engineering #decision{line-height:1.55}
+ .case.film #engineering h2{overflow-wrap:anywhere}
+ .case.film article .chapter.onscreen :is(.cue,h2,p){transition-duration:.44s;transition-delay:0s}
+ .case.film .jump summary,.case.film .jump a{display:flex;align-items:center;justify-content:center}
+ .case.film .jump summary:after{content:"＋";margin-left:8px}
+ .case.film .jump[open] summary:after{content:"−"}
+}
+@media(prefers-reduced-motion:reduce){.case.film article .chapter.onscreen :is(.cue,h2,p){transition:none}}
+
+
+@media(hover:none){
+ .case #engineering button[data-step][aria-pressed=false]:hover{background:var(--panel);color:var(--fg)}
+}
+.case #engineering button[data-step][aria-pressed=true]{box-shadow:inset 0 -3px #0003}
+@media(max-width:400px){
+ .case #engineering [data-step]{width:calc(50% - 14px);margin:4px;padding:10px 4px}
+ .case #engineering .flow3 [data-step]{width:100%;margin:4px 0}
+}
+</style>
+</head>
 <body data-case="cloudshift" class="case film" style="--tint:#68e6bf;--tone:#096553;--lit:#68e6bf"><a class="skip" href="#main">Skip to content</a><figure><div class="screen"><video aria-label="CloudShift interface recording" controls="" loop="" muted="" playsinline="" poster="cloudshift.jpg" src="cloudshift-film.mp4"></video></div>
 <figcaption>Results day · Incident lab and 3D Studio</figcaption></figure><header><a aria-label="Atharva Sawarkar home" href="./">AS<i>.</i></a><a href="./#work">← All projects</a><div class="controls"><button class="toggle">Play</button><button class="full">Full screen</button><button aria-label="Switch theme" id="switch">◐</button></div></header>
 <main id="main"><div class="cover"><div class="copy"><div class="category">Cloud reliability</div><h1 style="font-size:min(14vw,8rem)">CloudShift<i>.</i></h1><p>The queue grew 15 seconds before the outage. What failed first?</p><div class="links"><a href="https://athu-cyx.github.io/CloudShift/" rel="noopener" target="_blank">Launch lab <i aria-hidden="true" class="diagonal"></i></a><a href="https://github.com/athu-cyx/CloudShift" rel="noopener" target="_blank">GitHub <i aria-hidden="true" class="diagonal"></i></a><a href="https://athu-cyx.github.io/CloudShift/studio.html" rel="noopener" target="_blank">3D Studio <i aria-hidden="true" class="diagonal"></i></a></div></div></div>
